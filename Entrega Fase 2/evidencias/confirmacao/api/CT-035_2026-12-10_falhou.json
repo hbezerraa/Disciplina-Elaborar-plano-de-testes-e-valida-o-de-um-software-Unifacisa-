@@ -1,0 +1,65 @@
+{
+  "id": "CT-035",
+  "requisitos": "RN08, RF06",
+  "titulo": "Paciente não agenda pelo portal com 1h59 de antecedência",
+  "tecnica": "Análise de valor limite (um passo abaixo de 2 horas)",
+  "precondicoes": "Paciente QA com conta, logado; médico de teste com agenda em todos os dias; horário calculado no momento do teste.",
+  "passos": [
+    "Calcular o horário atual + 1h59min30s",
+    "POST /api/consultas como paciente com esse horário"
+  ],
+  "esperado": "422 \"Agende com pelo menos 2 horas de antecedência\"; nenhuma consulta criada.",
+  "executadoEm": "2026-12-10 21:47:54",
+  "duracaoMs": 321,
+  "situacao": "Falhou",
+  "obtido": "Antecedência no envio: 1h59min30s (consulta às 10/12/2026, 23:47). Resposta: 201 (consulta criada).",
+  "falha": "esperado 422, recebido 201\n\n201 !== 422\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:47:54",
+      "conta": "qa.paciente.121100475406@teste.dev",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "medicoId": "6b1b483af01808f583021695",
+        "inicio": "2026-12-11T02:47:24.623Z"
+      },
+      "status": 201,
+      "ms": 20,
+      "resposta": {
+        "_id": "6b1b483af01808f5830216a3",
+        "paciente": {
+          "_id": "6b1b483af01808f583021697",
+          "nome": "QA Paciente 121100475405",
+          "cpf": "383.887.776-45",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1b483af01808f583021695",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-11T02:47:24.623Z",
+        "fim": "2026-12-11T03:02:24.623Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1b483af01808f58302169c",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-11T00:47:54.633Z",
+        "updatedAt": "2026-12-11T00:47:54.633Z",
+        "__v": 0
+      }
+    }
+  ]
+}

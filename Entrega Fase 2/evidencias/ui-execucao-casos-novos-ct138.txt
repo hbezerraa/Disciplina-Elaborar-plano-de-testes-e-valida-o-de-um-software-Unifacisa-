@@ -1,0 +1,5 @@
+Bateria de interface iniciada em 2026-12-10 15:11:45 contra http://localhost:8080
+✖ CT-138 · Ao abrir o assistente com o servidor fora do ar, a tela avisa a falha em vez de mostrar a conversa vazia (29.8 s)
+    nenhum aviso de falha ao carregar a conversa | tela mostra a conversa como vazia ("Comece com uma das sugestões abaixo.") para quem tem 50 mensagens
+
+Fim: 15:12:17. 1 falhou.

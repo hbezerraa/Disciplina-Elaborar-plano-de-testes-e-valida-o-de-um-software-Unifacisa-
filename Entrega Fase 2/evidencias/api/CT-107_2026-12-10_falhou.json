@@ -1,0 +1,358 @@
+{
+  "id": "CT-107",
+  "requisitos": "Permissões (linha 9), RN13, RF08",
+  "titulo": "Matriz, linha 9 — iniciar, registrar prontuário e finalizar: só o médico da consulta",
+  "tecnica": "Tabela de decisão (ação × perfil)",
+  "precondicoes": "Consulta de hoje confirmada no médico de teste, de paciente QA com conta; Dra. Helena como outro médico.",
+  "passos": [
+    "PATCH /iniciar, PUT /prontuario e PATCH /finalizar com admin, secretária, paciente dono, outro médico e o médico da consulta"
+  ],
+  "esperado": "Admin, secretária, paciente e outro médico: 403 em todas as ações. Médico da consulta: 200 nas três.",
+  "executadoEm": "2026-12-10 14:27:50",
+  "duracaoMs": 272,
+  "situacao": "Falhou",
+  "obtido": "Administrador — iniciar: 403; Administrador — prontuário: 403; Administrador — finalizar: 403; Secretária — iniciar: 403; Secretária — prontuário: 403; Secretária — finalizar: 403; Paciente dono — iniciar: 403; Paciente dono — prontuário: 403; Paciente dono — finalizar: 403; Médico da consulta — iniciar: 200; Outro médico — iniciar: 403; Outro médico — prontuário: 200 (esperado 403); Outro médico — finalizar: 403; Médico da consulta — prontuário: 200; Médico da consulta — finalizar: 200.",
+  "falha": "1 combinação(ões) fora da matriz: Outro médico/prontuário\n\n1 !== 0\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:51",
+      "conta": "admin",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/iniciar",
+      "corpo": {},
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "admin",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/prontuario",
+      "corpo": {
+        "diagnostico": "Registro de teste da matriz",
+        "atestadoDias": 0
+      },
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "admin",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/finalizar",
+      "corpo": {},
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/iniciar",
+      "corpo": {},
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "joana",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/prontuario",
+      "corpo": {
+        "diagnostico": "Registro de teste da matriz",
+        "atestadoDias": 0
+      },
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/finalizar",
+      "corpo": {},
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "qa.paciente.121017274814@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/iniciar",
+      "corpo": {},
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "qa.paciente.121017274814@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/prontuario",
+      "corpo": {
+        "diagnostico": "Registro de teste da matriz",
+        "atestadoDias": 0
+      },
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "qa.paciente.121017274814@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/finalizar",
+      "corpo": {},
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/iniciar",
+      "corpo": {},
+      "status": 200,
+      "ms": 8,
+      "resposta": {
+        "_id": "6b1ae117f5c5644793384ce5",
+        "paciente": {
+          "_id": "6b1ae116f5c5644793384cd5",
+          "nome": "QA Paciente 121017274813",
+          "cpf": "659.856.823-40",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:42:00.000Z",
+        "fim": "2026-12-10T17:57:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:51.104Z",
+        "updatedAt": "2026-12-10T17:27:51.163Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "helena",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/iniciar",
+      "corpo": {},
+      "status": 403,
+      "ms": 6,
+      "resposta": {
+        "erro": "Consulta de outro paciente ou médico"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "helena",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/prontuario",
+      "corpo": {
+        "diagnostico": "Registro de teste da matriz",
+        "atestadoDias": 0
+      },
+      "status": 200,
+      "ms": 7,
+      "resposta": {
+        "_id": "6b1ae117f5c5644793384ce5",
+        "paciente": {
+          "_id": "6b1ae116f5c5644793384cd5",
+          "nome": "QA Paciente 121017274813",
+          "cpf": "659.856.823-40",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:42:00.000Z",
+        "fim": "2026-12-10T17:57:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "",
+          "anamnese": "",
+          "diagnostico": "Registro de teste da matriz",
+          "conduta": "",
+          "prescricao": [],
+          "atestadoDias": 0,
+          "registradoPor": "6b1ae0b312b16e0232b25397",
+          "registradoEm": "2026-12-10T17:27:51.175Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:51.104Z",
+        "updatedAt": "2026-12-10T17:27:51.175Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "helena",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/finalizar",
+      "corpo": {},
+      "status": 403,
+      "ms": 7,
+      "resposta": {
+        "erro": "Consulta de outro paciente ou médico"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/prontuario",
+      "corpo": {
+        "diagnostico": "Faringite viral",
+        "atestadoDias": 0
+      },
+      "status": 200,
+      "ms": 7,
+      "resposta": {
+        "_id": "6b1ae117f5c5644793384ce5",
+        "paciente": {
+          "_id": "6b1ae116f5c5644793384cd5",
+          "nome": "QA Paciente 121017274813",
+          "cpf": "659.856.823-40",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:42:00.000Z",
+        "fim": "2026-12-10T17:57:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "",
+          "anamnese": "",
+          "diagnostico": "Faringite viral",
+          "conduta": "",
+          "prescricao": [],
+          "atestadoDias": 0,
+          "registradoPor": "6b1ae0c0f5c56447933843ca",
+          "registradoEm": "2026-12-10T17:27:51.189Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:51.104Z",
+        "updatedAt": "2026-12-10T17:27:51.190Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae117f5c5644793384ce5/finalizar",
+      "corpo": {},
+      "status": 200,
+      "ms": 12,
+      "resposta": {
+        "_id": "6b1ae117f5c5644793384ce5",
+        "paciente": {
+          "_id": "6b1ae116f5c5644793384cd5",
+          "nome": "QA Paciente 121017274813",
+          "cpf": "659.856.823-40",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:42:00.000Z",
+        "fim": "2026-12-10T17:57:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "REALIZADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "",
+          "anamnese": "",
+          "diagnostico": "Faringite viral",
+          "conduta": "",
+          "prescricao": [],
+          "atestadoDias": 0,
+          "registradoPor": "6b1ae0c0f5c56447933843ca",
+          "registradoEm": "2026-12-10T17:27:51.189Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:51.104Z",
+        "updatedAt": "2026-12-10T17:27:51.197Z",
+        "__v": 0
+      }
+    }
+  ]
+}

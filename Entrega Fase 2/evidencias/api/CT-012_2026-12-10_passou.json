@@ -1,0 +1,124 @@
+{
+  "id": "CT-012",
+  "requisitos": "RN03, RF14",
+  "titulo": "Troca da própria senha exige a senha atual correta",
+  "tecnica": "Partição de equivalência (senha atual certa / errada)",
+  "precondicoes": "Secretária QA criada pelo admin e logada.",
+  "passos": [
+    "PUT /api/perfil/senha com senhaAtual errada e novaSenha NovaSenha2026",
+    "PUT /api/perfil/senha com a senhaAtual correta e novaSenha NovaSenha2026",
+    "Login com a senha nova e com a antiga"
+  ],
+  "esperado": "Senha atual errada: 400 \"Senha atual incorreta\". Senha atual certa: 204. Depois disso a senha nova entra (200) e a antiga é recusada (401).",
+  "executadoEm": "2026-12-10 14:26:21",
+  "duracaoMs": 506,
+  "situacao": "Passou",
+  "obtido": "Senha atual errada: 400 \"Senha atual incorreta\". Senha atual certa: 204. Login com a nova: 200; com a antiga: 401.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Secretária Teste",
+        "email": "qa.secretaria.121017262013@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 201,
+      "ms": 76,
+      "resposta": {
+        "nome": "QA Secretária Teste",
+        "email": "qa.secretaria.121017262013@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "_id": "6b1ae0bef5c56447933842c3",
+        "agenda": [],
+        "createdAt": "2026-12-10T17:26:22.033Z",
+        "updatedAt": "2026-12-10T17:26:22.033Z"
+      }
+    },
+    {
+      "hora": "14:26:22",
+      "conta": "qa.secretaria.121017262013@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/perfil/senha",
+      "corpo": {
+        "senhaAtual": "Errada@2026",
+        "novaSenha": "NovaSenha2026"
+      },
+      "status": 400,
+      "ms": 74,
+      "resposta": {
+        "erro": "Senha atual incorreta"
+      }
+    },
+    {
+      "hora": "14:26:22",
+      "conta": "qa.secretaria.121017262013@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/perfil/senha",
+      "corpo": {
+        "senhaAtual": "QaTeste@2026",
+        "novaSenha": "NovaSenha2026"
+      },
+      "status": 204,
+      "ms": 141,
+      "resposta": null
+    },
+    {
+      "hora": "14:26:22",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "qa.secretaria.121017262013@teste.dev",
+        "senha": "NovaSenha2026"
+      },
+      "status": 200,
+      "ms": 71,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1ae0bef5c56447933842c3",
+          "nome": "QA Secretária Teste",
+          "email": "qa.secretaria.121017262013@teste.dev",
+          "perfil": "SECRETARIA",
+          "telefone": "",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-10T17:26:22.033Z",
+          "updatedAt": "2026-12-10T17:26:22.320Z"
+        }
+      }
+    },
+    {
+      "hora": "14:26:22",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "qa.secretaria.121017262013@teste.dev",
+        "senha": "QaTeste@2026"
+      },
+      "status": 401,
+      "ms": 71,
+      "resposta": {
+        "erro": "E-mail ou senha inválidos"
+      }
+    }
+  ]
+}

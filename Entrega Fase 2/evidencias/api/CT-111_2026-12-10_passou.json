@@ -1,0 +1,137 @@
+{
+  "id": "CT-111",
+  "requisitos": "Permissões (linha 13), RN17",
+  "titulo": "Matriz, linha 13 — relatório financeiro: só o administrador",
+  "tecnica": "Tabela de decisão (ação × perfil)",
+  "precondicoes": "Tokens dos quatro perfis.",
+  "passos": [
+    "GET /api/relatorios/financeiro e /financeiro.pdf com cada perfil"
+  ],
+  "esperado": "Administrador: 200. Secretária, médico e paciente: 403 na tela e no PDF.",
+  "executadoEm": "2026-12-10 14:27:51",
+  "duracaoMs": 31,
+  "situacao": "Passou",
+  "obtido": "Administrador — financeiro: 200; Secretária — financeiro: 403; Secretária — financeiro em PDF: 403; Médico — financeiro: 403; Médico — financeiro em PDF: 403; Paciente — financeiro: 403; Paciente — financeiro em PDF: 403.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:51",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2026-11-09&fim=2026-12-06",
+      "status": 200,
+      "ms": 11,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-11-09",
+          "fim": "2026-12-06"
+        },
+        "receita": 16250,
+        "atendimentos": 64,
+        "ticketMedio": 253.90625,
+        "porMedico": [
+          {
+            "medico": "Dr. Ricardo Alves",
+            "atendimentos": 16,
+            "receita": 5600
+          },
+          {
+            "medico": "Dra. Helena Costa",
+            "atendimentos": 27,
+            "receita": 5400
+          },
+          {
+            "medico": "Dra. Marina Duarte",
+            "atendimentos": 21,
+            "receita": 5250
+          }
+        ],
+        "porConvenio": [
+          {
+            "convenio": "Particular",
+            "atendimentos": 25,
+            "receita": 6650
+          },
+          {
+            "convenio": "Plano Saúde Vida",
+            "atendimentos": 21,
+            "receita": 5200
+          },
+          {
+            "convenio": "Bem Estar Saúde",
+            "atendimentos": 18,
+            "receita": 4400
+          }
+        ]
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2026-11-09&fim=2026-12-06",
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro.pdf?inicio=2026-11-09&fim=2026-12-06",
+      "status": 403,
+      "ms": 5,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "helena",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2026-11-09&fim=2026-12-06",
+      "status": 403,
+      "ms": 4,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "helena",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro.pdf?inicio=2026-11-09&fim=2026-12-06",
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2026-11-09&fim=2026-12-06",
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro.pdf?inicio=2026-11-09&fim=2026-12-06",
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    }
+  ]
+}

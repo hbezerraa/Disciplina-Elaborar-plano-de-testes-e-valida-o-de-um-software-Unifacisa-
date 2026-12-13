@@ -1,0 +1,66 @@
+{
+  "id": "CT-043",
+  "requisitos": "RN10, RF05",
+  "titulo": "Primeira consulta usa o valor do médico e o convênio do paciente",
+  "tecnica": "Partição de equivalência (tipo Primeira consulta)",
+  "precondicoes": "Logado como joana.lima; Fernanda Rocha Alves (Plano Saúde Vida) e Dr. Ricardo Alves (R$ 350,00).",
+  "passos": [
+    "POST /api/consultas para Fernanda com o Dr. Ricardo numa terça ou quinta livre às 14:00, tipo PRIMEIRA"
+  ],
+  "esperado": "201 com valor 350, convênio \"Plano Saúde Vida\" e tipo PRIMEIRA.",
+  "executadoEm": "2026-12-10 14:26:25",
+  "duracaoMs": 25,
+  "situacao": "Passou",
+  "obtido": "201; valor 350; convênio \"Plano Saúde Vida\"; tipo PRIMEIRA.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:25",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0b312b16e0232b253a9",
+        "medicoId": "6b1ae0b312b16e0232b25399",
+        "inicio": "2026-12-29T17:00:00.000Z",
+        "tipo": "PRIMEIRA"
+      },
+      "status": 201,
+      "ms": 19,
+      "resposta": {
+        "_id": "6b1ae0c1f5c5644793384508",
+        "paciente": {
+          "_id": "6b1ae0b312b16e0232b253a9",
+          "nome": "Fernanda Rocha Alves",
+          "cpf": "123.458.934-60",
+          "dataNascimento": "1985-07-21T15:00:00.000Z",
+          "telefone": "(83) 99901-1003",
+          "convenio": "Plano Saúde Vida",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0b312b16e0232b25399",
+          "nome": "Dr. Ricardo Alves",
+          "crm": "CRM/PB 20456",
+          "especialidade": "Cardiologia"
+        },
+        "inicio": "2026-12-29T17:00:00.000Z",
+        "fim": "2026-12-29T17:40:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 350,
+        "convenio": "Plano Saúde Vida",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:25.937Z",
+        "updatedAt": "2026-12-10T17:26:25.937Z",
+        "__v": 0
+      }
+    }
+  ]
+}

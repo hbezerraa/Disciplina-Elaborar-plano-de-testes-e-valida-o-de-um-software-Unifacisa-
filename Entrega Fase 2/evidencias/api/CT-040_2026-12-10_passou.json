@@ -1,0 +1,35 @@
+{
+  "id": "CT-040",
+  "requisitos": "RN09, RF06",
+  "titulo": "Paciente com 3 consultas futuras agendadas não marca a 4ª",
+  "tecnica": "Análise de valor limite (um acima do máximo)",
+  "precondicoes": "Paciente QA com conta e 3 consultas futuras com status Agendada.",
+  "passos": [
+    "Logado como o paciente, POST /api/consultas para uma 4ª data futura"
+  ],
+  "esperado": "422 \"O paciente já tem 3 consultas futuras\".",
+  "executadoEm": "2026-12-10 14:26:25",
+  "duracaoMs": 214,
+  "situacao": "Passou",
+  "obtido": "4ª consulta: 422 \"O paciente já tem 3 consultas futuras\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:25",
+      "conta": "qa.paciente.121017262322@teste.dev",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "medicoId": "6b1ae0c0f5c56447933843ca",
+        "inicio": "2027-01-05T13:15:00.000Z"
+      },
+      "status": 422,
+      "ms": 7,
+      "resposta": {
+        "erro": "O paciente já tem 3 consultas futuras"
+      }
+    }
+  ]
+}

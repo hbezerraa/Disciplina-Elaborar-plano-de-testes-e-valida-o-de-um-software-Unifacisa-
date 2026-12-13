@@ -1,0 +1,27 @@
+{
+  "id": "CT-121",
+  "requisitos": "RNF04",
+  "titulo": "Assistente virtual acessível: nomes, contraste, região viva e uso só pelo teclado",
+  "tecnica": "Verificação WCAG 2.1 AA (1.4.3, 2.1.1, 2.4.7, 4.1.2, 4.1.3)",
+  "precondicoes": "Dados iniciais; ana.souza; Chrome 1280 × 800.",
+  "passos": [
+    "Entrar como ana.souza e abrir Assistente virtual",
+    "Só pelo teclado: Tab até a sugestão \"Quais médicos atendem aqui?\" e acionar com Enter",
+    "Só pelo teclado: Tab até o campo de mensagem, digitar \"Qual o horário de funcionamento?\" e enviar com Enter",
+    "Com as respostas na tela, listar os nomes acessíveis, medir o contraste e conferir se a área de mensagens é uma região viva (aria-live)",
+    "Registrar o indicador de foco das paradas"
+  ],
+  "esperado": "As duas perguntas enviadas e respondidas só com o teclado; campo de mensagem e botões com nome acessível; contraste mínimo atendido (inclusive nos balões); respostas anunciadas por região viva; foco sempre visível.",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 14:34:12",
+  "duracaoMs": 4418,
+  "situacao": "Passou",
+  "obtido": "Sugestão acionada com Enter → resposta: \"Nossos médicos: Dr. Ricardo Alves (Cardiologia); Dra. Helena Costa (Clínica Geral); Dra. M…\". Pergunta digitada e enviada com Enter → resposta: \"A clínica funciona de segunda a sexta, das 7h às 19h. Os horários de cada médico aparecem …\". Tela Assistente virtual (com conversa) — controles e nomes acessíveis: button \"13\", link \"AB Ana Beatriz Souza Paciente\", button \"Sair\", button \"Limpar conversa\", link \"Início\", link \"Minhas consultas\", link \"Agendar consulta\", link \"Assistente virtual\", button \"Quando é minha próxima consulta?\", button \"Como cancelo uma consulta?\", button \"Quais médicos atendem aqui?\", button \"Qual o horário de funcionamento?\", button \"Como pego minha receita?\", textbox \"Escreva sua pergunta…\" [nome vindo só do placeholder], button \"Enviar\". Contraste: 33 textos medidos; abaixo do mínimo: nenhum. Área de mensagens com aria-live=\"polite\". Campo de mensagem: textbox \"Escreva sua pergunta…\". Paradas de foco no fluxo: 14; sem indicador visível: 0.",
+  "falha": null,
+  "observacoes": [
+    "O campo de mensagem não tem rótulo visível: o nome acessível vem do placeholder, que some quando o usuário começa a digitar. Atende ao requisito de nome acessível, mas é recomendável um rótulo (WCAG 3.3.2)."
+  ],
+  "telas": [
+    "telas/CT-121_assistente-conversa.png"
+  ]
+}

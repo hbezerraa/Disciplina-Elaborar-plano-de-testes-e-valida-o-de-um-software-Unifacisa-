@@ -1,0 +1,8 @@
+# Arquivos gerados localmente
+node_modules/
+jmeter.log
+*.log.bak
+# O resultado bruto do stress passa de 90 MB; no repositório fica a versão compactada (stress.jtl.zip)
+jmeter/resultados/stress.jtl
+# Cache do Python
+__pycache__/

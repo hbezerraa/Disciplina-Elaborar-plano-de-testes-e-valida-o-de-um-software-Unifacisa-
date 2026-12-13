@@ -1,0 +1,16 @@
+{
+  "inicio": "2026-12-10 15:53:14",
+  "fim": "2026-12-10 15:53:20",
+  "navegador": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "totais": {
+    "Falhou": 1
+  },
+  "casos": [
+    {
+      "id": "CT-149",
+      "titulo": "Filtro de médico da tela de Relatórios oferece médico desativado que tem consultas no período",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 15:53:14"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "CT-014",
+  "requisitos": "RF02, RN03",
+  "titulo": "Redefinição de senha pelo administrador segue a regra de senha",
+  "tecnica": "Partição de equivalência (senha fraca / senha válida)",
+  "precondicoes": "Logado como admin; secretária QA criada no teste.",
+  "passos": [
+    "POST /api/usuarios/{id}/senha com novaSenha 123",
+    "POST /api/usuarios/{id}/senha com novaSenha Redefinida2026",
+    "Login da secretária QA com Redefinida2026"
+  ],
+  "esperado": "Senha 123: 400 \"Senha fraca...\". Senha válida: 204 e o login com ela funciona (200).",
+  "executadoEm": "2026-12-10 14:26:22",
+  "duracaoMs": 230,
+  "situacao": "Passou",
+  "obtido": "Senha 123: 400 \"Senha fraca: mínimo de 8 caracteres, com maiúscula, minúscula e número\". Senha Redefinida2026: 204. Login: 200.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:22",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Secretária Teste",
+        "email": "qa.secretaria.121017262015@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 201,
+      "ms": 76,
+      "resposta": {
+        "nome": "QA Secretária Teste",
+        "email": "qa.secretaria.121017262015@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "_id": "6b1ae0bef5c56447933842d3",
+        "agenda": [],
+        "createdAt": "2026-12-10T17:26:22.912Z",
+        "updatedAt": "2026-12-10T17:26:22.912Z"
+      }
+    },
+    {
+      "hora": "14:26:22",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios/6b1ae0bef5c56447933842d3/senha",
+      "corpo": {
+        "novaSenha": "123"
+      },
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "Senha fraca: mínimo de 8 caracteres, com maiúscula, minúscula e número"
+      }
+    },
+    {
+      "hora": "14:26:22",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios/6b1ae0bef5c56447933842d3/senha",
+      "corpo": {
+        "novaSenha": "Redefinida2026"
+      },
+      "status": 204,
+      "ms": 78,
+      "resposta": null
+    },
+    {
+      "hora": "14:26:22",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "qa.secretaria.121017262015@teste.dev",
+        "senha": "Redefinida2026"
+      },
+      "status": 200,
+      "ms": 73,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1ae0bef5c56447933842d3",
+          "nome": "QA Secretária Teste",
+          "email": "qa.secretaria.121017262015@teste.dev",
+          "perfil": "SECRETARIA",
+          "telefone": "",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-10T17:26:22.912Z",
+          "updatedAt": "2026-12-10T17:26:22.992Z"
+        }
+      }
+    }
+  ]
+}

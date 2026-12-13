@@ -1,0 +1,23 @@
+{
+  "id": "CT-134",
+  "requisitos": "RN19, RF13",
+  "titulo": "Mensagem antiga do assistente mostra data e hora (dd/mm/aaaa hh:mm), não só a hora",
+  "tecnica": "Partição de equivalência (classe: mensagem de outro dia no histórico)",
+  "precondicoes": "Caso criado na sessão SE-01. Dados iniciais recém-restaurados (o seed cria para ana.souza uma conversa de dois dias antes); Chrome 1280 × 800.",
+  "passos": [
+    "GET /api/chat como ana.souza e anotar a data de criação da primeira mensagem (\"Oi\")",
+    "Entrar como ana.souza e abrir Assistente virtual",
+    "Ler o horário exibido no balão da mensagem \"Oi\""
+  ],
+  "esperado": "O balão mostra a data e a hora da mensagem no horário de Brasília, no formato dd/mm/aaaa hh:mm (por exemplo, 08/12/2026 14:52), como pede a RN19.",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 21:50:21",
+  "duracaoMs": 2652,
+  "situacao": "Falhou",
+  "obtido": "Mensagem \"Oi\" criada em 08/12/2026 21:48 (API). Horário exibido no balão: \"21:48\".",
+  "falha": "balão mostra \"21:48\" em vez de \"08/12/2026 21:48\": sem a data, a mensagem de outro dia parece de hoje",
+  "observacoes": [],
+  "telas": [
+    "telas/CT-134_assistente-mensagem-antiga.png"
+  ]
+}

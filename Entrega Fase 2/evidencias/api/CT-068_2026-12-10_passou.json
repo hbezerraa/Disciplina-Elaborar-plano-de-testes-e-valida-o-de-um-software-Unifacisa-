@@ -1,0 +1,37 @@
+{
+  "id": "CT-068",
+  "requisitos": "RN13, RN11",
+  "titulo": "Prontuário não pode ser gravado fora do atendimento",
+  "tecnica": "Transição de estados (prontuário com a consulta ainda Confirmada)",
+  "precondicoes": "Consulta de hoje confirmada, ainda não iniciada, no médico de teste.",
+  "passos": [
+    "PUT /api/consultas/{id}/prontuario como o médico da consulta"
+  ],
+  "esperado": "422 \"O prontuário só pode ser registrado durante o atendimento\".",
+  "executadoEm": "2026-12-10 14:27:45",
+  "duracaoMs": 348,
+  "situacao": "Passou",
+  "obtido": "422 \"O prontuário só pode ser registrado durante o atendimento\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:45",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae111f5c56447933848e6/prontuario",
+      "corpo": {
+        "queixa": "Lombalgia",
+        "diagnostico": "Lombalgia mecânica",
+        "conduta": "Alongamento",
+        "atestadoDias": 0
+      },
+      "status": 422,
+      "ms": 7,
+      "resposta": {
+        "erro": "O prontuário só pode ser registrado durante o atendimento"
+      }
+    }
+  ]
+}

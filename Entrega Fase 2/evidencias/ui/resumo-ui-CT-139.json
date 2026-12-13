@@ -1,0 +1,16 @@
+{
+  "inicio": "2026-12-10 15:30:22",
+  "fim": "2026-12-10 15:30:27",
+  "navegador": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "totais": {
+    "Falhou": 1
+  },
+  "casos": [
+    {
+      "id": "CT-139",
+      "titulo": "Secretária não vê o prontuário na tela de detalhe da consulta",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 15:30:23"
+    }
+  ]
+}

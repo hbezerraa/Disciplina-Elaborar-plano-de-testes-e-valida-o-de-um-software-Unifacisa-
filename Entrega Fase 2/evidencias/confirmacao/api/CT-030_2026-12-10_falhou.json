@@ -1,0 +1,65 @@
+{
+  "id": "CT-030",
+  "requisitos": "RN07",
+  "titulo": "Consulta que terminaria 1 minuto depois do fim do bloco é recusada",
+  "tecnica": "Análise de valor limite (um passo para fora: 11:31 + 30 min = 12:01)",
+  "precondicoes": "Logado como joana.lima; ficha QA; Dra. Helena (bloco 08:00–12:00, 30 min).",
+  "passos": [
+    "POST /api/consultas com a Dra. Helena às 11:31 de um dia útil livre"
+  ],
+  "esperado": "422 \"Horário fora da agenda do médico\"; nenhuma consulta criada.",
+  "executadoEm": "2026-12-10 21:47:54",
+  "duracaoMs": 26,
+  "situacao": "Falhou",
+  "obtido": "201: consulta criada de 28/12/2026, 11:31 até 28/12/2026, 12:01, depois do fim do bloco.",
+  "falha": "esperado 422, recebido 201\n\n201 !== 422\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:47:54",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1b483af01808f58302165f",
+        "medicoId": "6b1b483488e79c8d3518721d",
+        "inicio": "2026-12-28T14:31:00.000Z"
+      },
+      "status": 201,
+      "ms": 19,
+      "resposta": {
+        "_id": "6b1b483af01808f583021665",
+        "paciente": {
+          "_id": "6b1b483af01808f58302165f",
+          "nome": "QA Paciente 121100475402",
+          "cpf": "985.400.401-58",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1b483488e79c8d3518721d",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-28T14:31:00.000Z",
+        "fim": "2026-12-28T15:01:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 200,
+        "convenio": "Particular",
+        "criadaPor": "6b1b483488e79c8d35187223",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-11T00:47:54.262Z",
+        "updatedAt": "2026-12-11T00:47:54.262Z",
+        "__v": 0
+      }
+    }
+  ]
+}

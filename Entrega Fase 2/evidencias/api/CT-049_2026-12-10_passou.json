@@ -1,0 +1,38 @@
+{
+  "id": "CT-049",
+  "requisitos": "RN10",
+  "titulo": "Retorno com consulta realizada 31 dias antes é recusado",
+  "tecnica": "Análise de valor limite (um dia além do prazo) — regra 2 da tabela de decisão",
+  "precondicoes": "Outra ficha QA com consulta realizada hoje no médico de teste.",
+  "passos": [
+    "Realizar a consulta de hoje (horário H)",
+    "POST /api/consultas tipo RETORNO para H + 31 dias, mesmo médico"
+  ],
+  "esperado": "422 \"Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias\".",
+  "executadoEm": "2026-12-10 14:26:48",
+  "duracaoMs": 91,
+  "situacao": "Passou",
+  "obtido": "Consulta realizada em 10/12/2026, 14:30. Retorno em 10/01/2027, 14:30: 422 \"Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:48",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0d8f5c56447933845a0",
+        "medicoId": "6b1ae0c0f5c56447933843ca",
+        "inicio": "2027-01-10T17:30:00.000Z",
+        "tipo": "RETORNO"
+      },
+      "status": 422,
+      "ms": 9,
+      "resposta": {
+        "erro": "Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias"
+      }
+    }
+  ]
+}

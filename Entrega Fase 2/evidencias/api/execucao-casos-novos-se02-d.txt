@@ -1,0 +1,11 @@
+✔ CT-146 · Médico que informa o medicoId de outro médico recebe só o próprio relatório de consultas (242.7289ms)
+✔ CT-147 · Mudar o valor do médico e o convênio do paciente não altera o financeiro de um período passado (134.9865ms)
+✔ CT-148 · Prontuário não pode ser alterado depois que a consulta é finalizada (165.2104ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 628.9666

@@ -1,0 +1,222 @@
+{
+  "id": "CT-079",
+  "requisitos": "RF11, RN15",
+  "titulo": "Marcar uma notificação como lida atualiza o contador; a de outro usuário não é encontrada",
+  "tecnica": "Partição de equivalência (notificação própria × de outro usuário)",
+  "precondicoes": "Carlos Eduardo Lima e Ana Beatriz Souza com notificações não lidas.",
+  "passos": [
+    "Como Carlos: GET /api/notificacoes/contagem; PATCH /api/notificacoes/{uma de Carlos}/lida; contagem de novo",
+    "Como Carlos: PATCH /api/notificacoes/{uma da Ana}/lida"
+  ],
+  "esperado": "Própria: 200, lida = true, contador diminui 1 na hora. De outro usuário: 404 \"Notificação não encontrada\", e a notificação da Ana continua não lida.",
+  "executadoEm": "2026-12-10 14:27:46",
+  "duracaoMs": 168,
+  "situacao": "Passou",
+  "obtido": "Própria: 200, lida true; contador 2 → 1. Da Ana: 404 \"Notificação não encontrada\"; continua não lida: sim.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:47",
+      "conta": "carlos",
+      "metodo": "GET",
+      "caminho": "/notificacoes/contagem",
+      "status": 200,
+      "ms": 4,
+      "resposta": {
+        "naoLidas": 2
+      }
+    },
+    {
+      "hora": "14:27:47",
+      "conta": "carlos",
+      "metodo": "GET",
+      "caminho": "/notificacoes?naoLidas=true",
+      "status": 200,
+      "ms": 4,
+      "resposta": [
+        {
+          "_id": "6b1ae0b6f5c564479338428f",
+          "usuario": "6b1ae0b312b16e0232b253a7",
+          "tipo": "LEMBRETE",
+          "titulo": "Lembrete de consulta",
+          "mensagem": "Você tem consulta com Dra. Helena Costa em 11/12/2026, 08:00.",
+          "lida": false,
+          "consulta": "6b1ae0b312b16e0232b25481",
+          "createdAt": "2026-12-10T17:26:14.101Z",
+          "updatedAt": "2026-12-10T17:26:14.101Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae0b6f5c5644793384287",
+          "usuario": "6b1ae0b312b16e0232b253a7",
+          "tipo": "LEMBRETE",
+          "titulo": "Lembrete de consulta",
+          "mensagem": "Você tem consulta com Dra. Helena Costa em 10/12/2026, 16:00.",
+          "lida": false,
+          "consulta": "6b1ae0b312b16e0232b25476",
+          "createdAt": "2026-12-10T17:26:14.088Z",
+          "updatedAt": "2026-12-10T17:26:14.088Z",
+          "__v": 0
+        }
+      ]
+    },
+    {
+      "hora": "14:27:47",
+      "conta": "carlos",
+      "metodo": "PATCH",
+      "caminho": "/notificacoes/6b1ae0b6f5c564479338428f/lida",
+      "corpo": {},
+      "status": 200,
+      "ms": 5,
+      "resposta": {
+        "_id": "6b1ae0b6f5c564479338428f",
+        "usuario": "6b1ae0b312b16e0232b253a7",
+        "tipo": "LEMBRETE",
+        "titulo": "Lembrete de consulta",
+        "mensagem": "Você tem consulta com Dra. Helena Costa em 11/12/2026, 08:00.",
+        "lida": true,
+        "consulta": "6b1ae0b312b16e0232b25481",
+        "createdAt": "2026-12-10T17:26:14.101Z",
+        "updatedAt": "2026-12-10T17:27:47.063Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:47",
+      "conta": "carlos",
+      "metodo": "GET",
+      "caminho": "/notificacoes/contagem",
+      "status": 200,
+      "ms": 3,
+      "resposta": {
+        "naoLidas": 1
+      }
+    },
+    {
+      "hora": "14:27:47",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/notificacoes?naoLidas=true",
+      "status": 200,
+      "ms": 4,
+      "resposta": [
+        {
+          "_id": "6b1ae0c1f5c56447933844bc",
+          "usuario": "6b1ae0b312b16e0232b253a3",
+          "tipo": "CONSULTA",
+          "titulo": "Consulta agendada",
+          "mensagem": "Sua consulta com Dra. Helena Costa foi agendada para 04/01/2027, 08:00.",
+          "lida": false,
+          "consulta": "6b1ae0c1f5c56447933844b6",
+          "createdAt": "2026-12-10T17:26:25.773Z",
+          "updatedAt": "2026-12-10T17:26:25.773Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae0b412b16e0232b25485",
+          "usuario": "6b1ae0b312b16e0232b253a3",
+          "tipo": "CONSULTA",
+          "titulo": "Consulta agendada",
+          "mensagem": "Sua consulta foi registrada pela recepção.",
+          "lida": false,
+          "createdAt": "2026-12-10T14:26:11.870Z",
+          "__v": 0,
+          "updatedAt": "2026-12-10T17:26:12.001Z"
+        },
+        {
+          "_id": "6b1ae0b412b16e0232b25486",
+          "usuario": "6b1ae0b312b16e0232b253a3",
+          "tipo": "LEMBRETE",
+          "titulo": "Lembrete de consulta",
+          "mensagem": "Você tem uma consulta nas próximas 24 horas.",
+          "lida": false,
+          "createdAt": "2026-12-10T11:26:11.870Z",
+          "__v": 0,
+          "updatedAt": "2026-12-10T17:26:12.001Z"
+        },
+        {
+          "_id": "6b1ae0b412b16e0232b25487",
+          "usuario": "6b1ae0b312b16e0232b253a3",
+          "tipo": "CONSULTA",
+          "titulo": "Consulta agendada",
+          "mensagem": "Sua consulta foi registrada pela recepção.",
+          "lida": false,
+          "createdAt": "2026-12-10T08:26:11.870Z",
+          "__v": 0,
+          "updatedAt": "2026-12-10T17:26:12.001Z"
+        },
+        "... mais 11 itens (total 15)"
+      ]
+    },
+    {
+      "hora": "14:27:47",
+      "conta": "carlos",
+      "metodo": "PATCH",
+      "caminho": "/notificacoes/6b1ae0c1f5c56447933844bc/lida",
+      "corpo": {},
+      "status": 404,
+      "ms": 4,
+      "resposta": {
+        "erro": "Notificação não encontrada"
+      }
+    },
+    {
+      "hora": "14:27:47",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/notificacoes?naoLidas=true",
+      "status": 200,
+      "ms": 4,
+      "resposta": [
+        {
+          "_id": "6b1ae0c1f5c56447933844bc",
+          "usuario": "6b1ae0b312b16e0232b253a3",
+          "tipo": "CONSULTA",
+          "titulo": "Consulta agendada",
+          "mensagem": "Sua consulta com Dra. Helena Costa foi agendada para 04/01/2027, 08:00.",
+          "lida": false,
+          "consulta": "6b1ae0c1f5c56447933844b6",
+          "createdAt": "2026-12-10T17:26:25.773Z",
+          "updatedAt": "2026-12-10T17:26:25.773Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae0b412b16e0232b25485",
+          "usuario": "6b1ae0b312b16e0232b253a3",
+          "tipo": "CONSULTA",
+          "titulo": "Consulta agendada",
+          "mensagem": "Sua consulta foi registrada pela recepção.",
+          "lida": false,
+          "createdAt": "2026-12-10T14:26:11.870Z",
+          "__v": 0,
+          "updatedAt": "2026-12-10T17:26:12.001Z"
+        },
+        {
+          "_id": "6b1ae0b412b16e0232b25486",
+          "usuario": "6b1ae0b312b16e0232b253a3",
+          "tipo": "LEMBRETE",
+          "titulo": "Lembrete de consulta",
+          "mensagem": "Você tem uma consulta nas próximas 24 horas.",
+          "lida": false,
+          "createdAt": "2026-12-10T11:26:11.870Z",
+          "__v": 0,
+          "updatedAt": "2026-12-10T17:26:12.001Z"
+        },
+        {
+          "_id": "6b1ae0b412b16e0232b25487",
+          "usuario": "6b1ae0b312b16e0232b253a3",
+          "tipo": "CONSULTA",
+          "titulo": "Consulta agendada",
+          "mensagem": "Sua consulta foi registrada pela recepção.",
+          "lida": false,
+          "createdAt": "2026-12-10T08:26:11.870Z",
+          "__v": 0,
+          "updatedAt": "2026-12-10T17:26:12.001Z"
+        },
+        "... mais 11 itens (total 15)"
+      ]
+    }
+  ]
+}

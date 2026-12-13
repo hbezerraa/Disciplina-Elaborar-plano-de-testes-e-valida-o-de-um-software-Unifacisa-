@@ -1,0 +1,30 @@
+{
+  "id": "CT-124",
+  "requisitos": "RNF07, RN10",
+  "titulo": "Mensagens de erro claras e visíveis perto da ação ou do campo",
+  "tecnica": "Suposição de erro (ações inválidas comuns) com verificação de posição da mensagem",
+  "precondicoes": "Dados iniciais; luiza.costa sem consultas com a Dra. Marina; joana.lima; token da ana.souza vencido, assinado com a chave do ambiente de teste.",
+  "passos": [
+    "Celular (390 × 844), como luiza.costa: Agendar consulta com Dra. Marina Duarte em 14/12/2026, tipo Retorno, e clicar em Confirmar agendamento sem escolher horário",
+    "Escolher o primeiro horário e confirmar (retorno sem consulta anterior com a médica)",
+    "Computador (1280 × 800), como joana.lima: Novo paciente com nome \"Jo\", CPF \"123\" e telefone \"12\"; salvar",
+    "Abrir /consultas com a sessão vencida",
+    "Em cada caso, registrar o texto da mensagem, se aparece na área visível sem rolar e se o campo com problema fica identificado"
+  ],
+  "esperado": "Mensagens em português que dizem o que corrigir, exibidas na área visível junto do botão ou do campo que causou o erro; campos inválidos identificados (por exemplo aria-invalid e texto ao lado do campo); sessão vencida explicada na tela de login (\"Sessão expirada. Faça login novamente\").",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 14:35:03",
+  "duracaoMs": 9034,
+  "situacao": "Falhou",
+  "obtido": "Celular, sem horário: \"Escolha um horário\" — fora da área visível após o clique (mensagem a -122 px do topo; tela de 844 px; 822 px do botão). Celular, retorno sem consulta anterior: \"Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias\" — fora da área visível após o clique (-142 px; null px do botão). Ficha inválida: \"Dados inválidos nome: de 3 a 120 caracteres cpf: CPF inválido telefone: formato (83) 99999-9999\" — fora da área visível após o clique em Salvar (-215 px; 836 px do botão). Campos: nome sem marcação de erro; cpf sem marcação de erro (texto ao lado: \"Somente números ou 000.000.000-00\"); tel sem marcação de erro. Sessão vencida: o sistema voltou para /login sem aviso de sessão expirada (texto da tela: \"Entrar Use o e-mail e a senha fornecidos pela clínica. E-mail Senha Entrar Esqueceu a senha? Procure a recepção ou o adm…\").",
+  "falha": "mensagem \"Escolha um horário\" fica fora da área visível no celular | mensagem \"Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias\" fica fora da área visível no celular | mensagem da ficha fica fora da área visível ao salvar | campos com erro não identificados (nome, cpf, tel) | sessão vencida leva ao login sem nenhuma explicação",
+  "observacoes": [],
+  "telas": [
+    "telas/CT-124_390-sem-horario.png",
+    "telas/CT-124_390-retorno-recusado.png",
+    "telas/CT-124_390-mensagem-no-topo.png",
+    "telas/CT-124_1280-ficha-invalida.png",
+    "telas/CT-124_1280-ficha-mensagem-no-topo.png",
+    "telas/CT-124_sessao-vencida.png"
+  ]
+}

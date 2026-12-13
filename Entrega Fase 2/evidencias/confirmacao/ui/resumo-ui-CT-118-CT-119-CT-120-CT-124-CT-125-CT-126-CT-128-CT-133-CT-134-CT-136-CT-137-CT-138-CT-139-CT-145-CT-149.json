@@ -1,0 +1,100 @@
+{
+  "inicio": "2026-12-10 21:48:57",
+  "fim": "2026-12-10 21:52:27",
+  "navegador": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "totais": {
+    "Falhou": 15
+  },
+  "casos": [
+    {
+      "id": "CT-118",
+      "titulo": "Login acessível: nomes, contraste, ordem de foco e uso só pelo teclado",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:48:57"
+    },
+    {
+      "id": "CT-119",
+      "titulo": "Agendar consulta só pelo teclado, com nomes acessíveis, contraste e foco visível",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:49:02"
+    },
+    {
+      "id": "CT-120",
+      "titulo": "Notificações acessíveis: nome do sino, contraste e marcação só pelo teclado",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:49:10"
+    },
+    {
+      "id": "CT-124",
+      "titulo": "Mensagens de erro claras e visíveis perto da ação ou do campo",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:49:20"
+    },
+    {
+      "id": "CT-125",
+      "titulo": "Datas, horas e valores exibidos na interface no formato e fuso corretos",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:49:31"
+    },
+    {
+      "id": "CT-126",
+      "titulo": "Contador do sino acompanha na hora as notificações marcadas como lidas",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:49:36"
+    },
+    {
+      "id": "CT-128",
+      "titulo": "Cada perfil vê na tela só o menu, as rotas e os botões que a matriz permite",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:49:42"
+    },
+    {
+      "id": "CT-134",
+      "titulo": "Mensagem antiga do assistente mostra data e hora (dd/mm/aaaa hh:mm), não só a hora",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:50:21"
+    },
+    {
+      "id": "CT-133",
+      "titulo": "Mensagem acima de 500 caracteres no assistente: a tela avisa o motivo perto do campo",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:50:24"
+    },
+    {
+      "id": "CT-136",
+      "titulo": "Com o servidor fora do ar, o assistente avisa em português claro e libera o envio",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:50:29"
+    },
+    {
+      "id": "CT-137",
+      "titulo": "No celular (390 px), o foco do teclado não passa por itens escondidos do menu",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:51:34"
+    },
+    {
+      "id": "CT-138",
+      "titulo": "Ao abrir o assistente com o servidor fora do ar, a tela avisa a falha em vez de mostrar a conversa vazia",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:51:42"
+    },
+    {
+      "id": "CT-139",
+      "titulo": "Secretária não vê o prontuário na tela de detalhe da consulta",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:52:12"
+    },
+    {
+      "id": "CT-145",
+      "titulo": "Período recusado na tela de Relatórios não deixa à mostra os números de outro período",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:52:15"
+    },
+    {
+      "id": "CT-149",
+      "titulo": "Filtro de médico da tela de Relatórios oferece médico desativado que tem consultas no período",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 21:52:21"
+    }
+  ]
+}

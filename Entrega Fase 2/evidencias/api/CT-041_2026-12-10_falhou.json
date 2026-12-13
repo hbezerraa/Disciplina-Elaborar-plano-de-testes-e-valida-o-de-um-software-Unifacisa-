@@ -1,0 +1,200 @@
+{
+  "id": "CT-041",
+  "requisitos": "RN09, RF06",
+  "titulo": "Consulta confirmada também conta no limite de 3 consultas futuras",
+  "tecnica": "Tabela de decisão (status das consultas futuras: agendada × confirmada)",
+  "precondicoes": "Dados iniciais: Ana Souza tem 3 consultas futuras ativas (2 agendadas e 1 confirmada); logada como ana.souza.",
+  "passos": [
+    "Conferir as consultas futuras da Ana",
+    "POST /api/consultas como Ana para a Dra. Helena em um dia útil livre às 08:00"
+  ],
+  "esperado": "422 \"O paciente já tem 3 consultas futuras\"; nenhuma consulta criada.",
+  "executadoEm": "2026-12-10 14:26:25",
+  "duracaoMs": 102,
+  "situacao": "Falhou",
+  "obtido": "Ana tinha 3 consultas futuras ativas (agendada, confirmada, agendada). Nova tentativa: 201 (4ª consulta criada).",
+  "falha": "esperado 422, recebido 201\n\n201 !== 422\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:25",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/consultas",
+      "status": 200,
+      "ms": 11,
+      "resposta": [
+        {
+          "_id": "6b1ae0b312b16e0232b253bd",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253a1",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25397",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-12T12:30:00.000Z",
+          "fim": "2026-10-12T13:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.957Z",
+          "updatedAt": "2026-12-10T17:26:11.957Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253bf",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253a1",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25397",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-13T14:00:00.000Z",
+          "fim": "2026-10-13T14:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.957Z",
+          "updatedAt": "2026-12-10T17:26:11.957Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253c2",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253a1",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25399",
+            "nome": "Dr. Ricardo Alves",
+            "crm": "CRM/PB 20456",
+            "especialidade": "Cardiologia"
+          },
+          "inicio": "2026-10-13T15:00:00.000Z",
+          "fim": "2026-10-13T15:40:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 350,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.958Z",
+          "updatedAt": "2026-12-10T17:26:11.958Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253df",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253a1",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25397",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-22T12:00:00.000Z",
+          "fim": "2026-10-22T12:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.959Z",
+          "updatedAt": "2026-12-10T17:26:11.959Z"
+        },
+        "... mais 19 itens (total 23)"
+      ]
+    },
+    {
+      "hora": "14:26:25",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "medicoId": "6b1ae0b312b16e0232b25397",
+        "inicio": "2027-01-04T11:00:00.000Z"
+      },
+      "status": 201,
+      "ms": 17,
+      "resposta": {
+        "_id": "6b1ae0c1f5c56447933844b6",
+        "paciente": {
+          "_id": "6b1ae0b312b16e0232b253a1",
+          "nome": "Ana Beatriz Souza",
+          "cpf": "123.456.700-88",
+          "dataNascimento": "1990-03-14T15:00:00.000Z",
+          "telefone": "(83) 99901-1001",
+          "convenio": "Plano Saúde Vida",
+          "alergias": "Dipirona"
+        },
+        "medico": {
+          "_id": "6b1ae0b312b16e0232b25397",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2027-01-04T11:00:00.000Z",
+        "fim": "2027-01-04T11:30:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 200,
+        "convenio": "Plano Saúde Vida",
+        "criadaPor": "6b1ae0b312b16e0232b253a3",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:25.767Z",
+        "updatedAt": "2026-12-10T17:26:25.767Z",
+        "__v": 0
+      }
+    }
+  ]
+}

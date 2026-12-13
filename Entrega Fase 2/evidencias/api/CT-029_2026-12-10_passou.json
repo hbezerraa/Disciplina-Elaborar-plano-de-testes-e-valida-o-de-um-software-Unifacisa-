@@ -1,0 +1,65 @@
+{
+  "id": "CT-029",
+  "requisitos": "RN07",
+  "titulo": "Consulta que termina exatamente no fim do bloco da agenda é aceita",
+  "tecnica": "Análise de valor limite (início + duração = fim do bloco)",
+  "precondicoes": "Logado como joana.lima; ficha QA; Dra. Helena (bloco 08:00–12:00, 30 min).",
+  "passos": [
+    "POST /api/consultas com a Dra. Helena às 11:30 de um dia útil livre (termina às 12:00)"
+  ],
+  "esperado": "201; consulta de 11:30 às 12:00.",
+  "executadoEm": "2026-12-10 14:26:24",
+  "duracaoMs": 26,
+  "situacao": "Passou",
+  "obtido": "201; 25/12/2026, 11:30 até 25/12/2026, 12:00.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:24",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0c0f5c564479338431b",
+        "medicoId": "6b1ae0b312b16e0232b25397",
+        "inicio": "2026-12-25T14:30:00.000Z"
+      },
+      "status": 201,
+      "ms": 19,
+      "resposta": {
+        "_id": "6b1ae0c0f5c5644793384321",
+        "paciente": {
+          "_id": "6b1ae0c0f5c564479338431b",
+          "nome": "QA Paciente 121017262302",
+          "cpf": "115.225.879-69",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0b312b16e0232b25397",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-25T14:30:00.000Z",
+        "fim": "2026-12-25T15:00:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 200,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:24.222Z",
+        "updatedAt": "2026-12-10T17:26:24.222Z",
+        "__v": 0
+      }
+    }
+  ]
+}

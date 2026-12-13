@@ -1,0 +1,32 @@
+{
+  "id": "CT-055",
+  "requisitos": "RN11",
+  "titulo": "Iniciar atendimento de consulta não confirmada é recusado",
+  "tecnica": "Transição de estados (Agendada → Em atendimento, inválida)",
+  "precondicoes": "Consulta de hoje agendada (sem confirmação) no médico de teste.",
+  "passos": [
+    "PATCH /api/consultas/{id}/iniciar como o médico de teste"
+  ],
+  "esperado": "422 \"Só consultas confirmadas podem ser iniciadas\"; a consulta continua AGENDADA.",
+  "executadoEm": "2026-12-10 14:26:49",
+  "duracaoMs": 54,
+  "situacao": "Passou",
+  "obtido": "422 \"Só consultas confirmadas podem ser iniciadas\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:49",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae0d9f5c564479338469f/iniciar",
+      "corpo": {},
+      "status": 422,
+      "ms": 7,
+      "resposta": {
+        "erro": "Só consultas confirmadas podem ser iniciadas"
+      }
+    }
+  ]
+}

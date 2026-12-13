@@ -1,0 +1,61 @@
+{
+  "id": "CT-018",
+  "requisitos": "RN05, RNF01",
+  "titulo": "CPF com letras ou vazio é recusado",
+  "tecnica": "Partição de equivalência (classes inválidas: formato e vazio)",
+  "precondicoes": "Logado como joana.lima.",
+  "passos": [
+    "POST /api/pacientes com CPF 123.ABC.789-0",
+    "POST /api/pacientes com CPF vazio"
+  ],
+  "esperado": "400 nos dois casos, com a mensagem \"cpf: CPF inválido\".",
+  "executadoEm": "2026-12-10 14:26:23",
+  "duracaoMs": 8,
+  "situacao": "Passou",
+  "obtido": "Com letras: 400 (cpf: CPF inválido). Vazio: 400 (cpf: CPF inválido).",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Paciente Ficha 12101726234",
+        "cpf": "123.ABC.789-0",
+        "dataNascimento": "1990-05-10",
+        "telefone": "(83) 99999-0001"
+      },
+      "status": 400,
+      "ms": 4,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "cpf: CPF inválido"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Paciente Ficha 12101726235",
+        "cpf": "",
+        "dataNascimento": "1990-05-10",
+        "telefone": "(83) 99999-0001"
+      },
+      "status": 400,
+      "ms": 4,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "cpf: CPF inválido"
+        ]
+      }
+    }
+  ]
+}

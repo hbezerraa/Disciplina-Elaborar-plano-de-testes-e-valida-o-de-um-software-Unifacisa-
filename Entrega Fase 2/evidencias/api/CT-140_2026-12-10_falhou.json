@@ -1,0 +1,226 @@
+{
+  "id": "CT-140",
+  "requisitos": "RF09, RN14",
+  "titulo": "Texto do atestado termina a data sem pontuação solta",
+  "tecnica": "Verificação de conteúdo de documento (frase do atestado)",
+  "precondicoes": "Caso criado na sessão SE-02. Dados iniciais; consulta realizada com dias de atestado; logado como administrador (pode baixar documentos pela matriz).",
+  "passos": [
+    "Procurar, entre as consultas realizadas, uma com atestado (GET /api/consultas/{id}/atestado.pdf com 200)",
+    "Extrair o texto do PDF e ler a frase \"a partir de ...\""
+  ],
+  "esperado": "A frase termina com a data seguida de ponto final (\"a partir de dd/mm/aaaa.\"), sem vírgula ou ponto soltos.",
+  "executadoEm": "2026-12-10 15:32:51",
+  "duracaoMs": 261,
+  "situacao": "Falhou",
+  "obtido": "Atestado da consulta de Miguel Duarte Neves em 14/10/2026 15:40: \"necessita de 3 dia(s) de afastamento de suas atividades a partir de 14/10/2026,.\".",
+  "falha": "pontuação solta depois da data: \"necessita de 3 dia(s) de afastamento de suas atividades a partir de 14/10/2026,.\"",
+  "observacoes": [],
+  "anexos": [
+    "pdf/CT-140_1.pdf"
+  ],
+  "chamadas": [
+    {
+      "hora": "15:32:51",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas",
+      "status": 200,
+      "ms": 47,
+      "resposta": [
+        {
+          "_id": "6b1aef18d0a3489dc7ef54f8",
+          "paciente": {
+            "_id": "6b1aef18d0a3489dc7ef54dc",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1aef18d0a3489dc7ef54d2",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-12T12:30:00.000Z",
+          "fim": "2026-10-12T13:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1aef18d0a3489dc7ef54d8",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T18:27:36.604Z",
+          "updatedAt": "2026-12-10T18:27:36.604Z"
+        },
+        {
+          "_id": "6b1aef18d0a3489dc7ef54f9",
+          "paciente": {
+            "_id": "6b1aef18d0a3489dc7ef54f4",
+            "nome": "Helena Vitória Ramos",
+            "cpf": "123.465.636-17",
+            "dataNascimento": "2021-08-01T15:00:00.000Z",
+            "telefone": "(83) 99901-1009",
+            "convenio": "Bem Estar Saúde",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1aef18d0a3489dc7ef54d6",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-10-12T16:40:00.000Z",
+          "fim": "2026-10-12T17:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "FALTOU",
+          "motivo": "",
+          "valor": 250,
+          "convenio": "Bem Estar Saúde",
+          "criadaPor": "6b1aef18d0a3489dc7ef54d8",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T18:27:36.605Z",
+          "updatedAt": "2026-12-10T18:27:36.605Z"
+        },
+        {
+          "_id": "6b1aef18d0a3489dc7ef54fc",
+          "paciente": {
+            "_id": "6b1aef18d0a3489dc7ef54e8",
+            "nome": "Luíza Martins Costa",
+            "cpf": "123.460.051-00",
+            "dataNascimento": "1962-01-30T15:00:00.000Z",
+            "telefone": "(83) 99901-1004",
+            "convenio": "Particular",
+            "alergias": "Penicilina"
+          },
+          "medico": {
+            "_id": "6b1aef18d0a3489dc7ef54d4",
+            "nome": "Dr. Ricardo Alves",
+            "crm": "CRM/PB 20456",
+            "especialidade": "Cardiologia"
+          },
+          "inicio": "2026-10-13T11:40:00.000Z",
+          "fim": "2026-10-13T12:20:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "FALTOU",
+          "motivo": "",
+          "valor": 350,
+          "convenio": "Particular",
+          "criadaPor": "6b1aef18d0a3489dc7ef54d8",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T18:27:36.605Z",
+          "updatedAt": "2026-12-10T18:27:36.605Z"
+        },
+        {
+          "_id": "6b1aef18d0a3489dc7ef54fa",
+          "paciente": {
+            "_id": "6b1aef18d0a3489dc7ef54dc",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1aef18d0a3489dc7ef54d2",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-13T14:00:00.000Z",
+          "fim": "2026-10-13T14:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1aef18d0a3489dc7ef54d8",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T18:27:36.605Z",
+          "updatedAt": "2026-12-10T18:27:36.605Z"
+        },
+        "... mais 194 itens (total 198)"
+      ]
+    },
+    {
+      "hora": "15:32:51",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1aef18d0a3489dc7ef54f8/atestado.pdf",
+      "status": 404,
+      "ms": 9,
+      "resposta": {
+        "erro": "Consulta sem atestado"
+      }
+    },
+    {
+      "hora": "15:32:51",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1aef18d0a3489dc7ef54fa/atestado.pdf",
+      "status": 404,
+      "ms": 17,
+      "resposta": {
+        "erro": "Consulta sem atestado"
+      }
+    },
+    {
+      "hora": "15:32:51",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1aef18d0a3489dc7ef54fd/atestado.pdf",
+      "status": 404,
+      "ms": 8,
+      "resposta": {
+        "erro": "Consulta sem atestado"
+      }
+    },
+    {
+      "hora": "15:32:51",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1aef18d0a3489dc7ef54ff/atestado.pdf",
+      "status": 404,
+      "ms": 7,
+      "resposta": {
+        "erro": "Consulta sem atestado"
+      }
+    },
+    {
+      "hora": "15:32:51",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1aef18d0a3489dc7ef54fe/atestado.pdf",
+      "status": 404,
+      "ms": 7,
+      "resposta": {
+        "erro": "Consulta sem atestado"
+      }
+    },
+    {
+      "hora": "15:32:51",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1aef18d0a3489dc7ef5500/atestado.pdf",
+      "status": 200,
+      "ms": 20,
+      "resposta": {
+        "pdf": "2284 bytes",
+        "arquivo": "pdf/CT-140_1.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nAtestado médico\nPaciente: Miguel Duarte Neves\nCPF: 123.461.168-66\nData da consulta: 14/10/2026, 15:40\nAtesto, para os devidos fins, que Miguel Duarte Neves esteve sob meus cuidados nesta\ndata e necessita de 3 dia(s) de afastamento de suas atividades a partir de 14/10/2026,.\nDra. Marina Duarte\nCRM/PB 30789 · Pediatria\nDocumento emitido eletronicamente em 10/12/2026, 15:32 · Código 6b1aef18d0a3489dc7ef5500"
+      }
+    }
+  ]
+}

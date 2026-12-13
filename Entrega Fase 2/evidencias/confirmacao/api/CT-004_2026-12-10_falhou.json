@@ -1,0 +1,194 @@
+{
+  "id": "CT-004",
+  "requisitos": "RF02, RN04",
+  "titulo": "Administrador desativa e reativa uma conta de acesso",
+  "tecnica": "Transição de estados (conta ativa → inativa → ativa)",
+  "precondicoes": "Logado como admin; secretária QA criada no próprio teste.",
+  "passos": [
+    "Criar a secretária QA e fazer login com ela",
+    "PATCH /api/usuarios/{id}/ativo com {\"ativo\": false}",
+    "Tentar login com a conta desativada",
+    "PATCH /api/usuarios/{id}/ativo com {\"ativo\": true} e repetir o login"
+  ],
+  "esperado": "Desativação e reativação respondem 200 com o campo ativo alterado; com a conta inativa o login é recusado (401/403); depois de reativada o login volta a funcionar (200).",
+  "executadoEm": "2026-12-10 21:47:52",
+  "duracaoMs": 306,
+  "situacao": "Falhou",
+  "obtido": "Login inicial 200. Desativar: 200 (ativo = false). Login com a conta inativa: 200, com token. Reativar: 200 (ativo = true). Login após reativar: 200.",
+  "falha": "login com conta inativa: esperado 401/403, recebido 200",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:47:52",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Secretária Teste",
+        "email": "qa.secretaria.12110047521@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 201,
+      "ms": 77,
+      "resposta": {
+        "nome": "QA Secretária Teste",
+        "email": "qa.secretaria.12110047521@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "_id": "6b1b4839f01808f583021628",
+        "agenda": [],
+        "createdAt": "2026-12-11T00:47:53.072Z",
+        "updatedAt": "2026-12-11T00:47:53.072Z"
+      }
+    },
+    {
+      "hora": "21:47:53",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "qa.secretaria.12110047521@teste.dev",
+        "senha": "QaTeste@2026"
+      },
+      "status": 200,
+      "ms": 71,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1b4839f01808f583021628",
+          "nome": "QA Secretária Teste",
+          "email": "qa.secretaria.12110047521@teste.dev",
+          "perfil": "SECRETARIA",
+          "telefone": "",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-11T00:47:53.072Z",
+          "updatedAt": "2026-12-11T00:47:53.072Z"
+        }
+      }
+    },
+    {
+      "hora": "21:47:53",
+      "conta": "admin",
+      "metodo": "PATCH",
+      "caminho": "/usuarios/6b1b4839f01808f583021628/ativo",
+      "corpo": {
+        "ativo": false
+      },
+      "status": 200,
+      "ms": 10,
+      "resposta": {
+        "_id": "6b1b4839f01808f583021628",
+        "nome": "QA Secretária Teste",
+        "email": "qa.secretaria.12110047521@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "",
+        "ativo": false,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "agenda": [],
+        "createdAt": "2026-12-11T00:47:53.072Z",
+        "updatedAt": "2026-12-11T00:47:53.151Z"
+      }
+    },
+    {
+      "hora": "21:47:53",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "qa.secretaria.12110047521@teste.dev",
+        "senha": "QaTeste@2026"
+      },
+      "status": 200,
+      "ms": 70,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1b4839f01808f583021628",
+          "nome": "QA Secretária Teste",
+          "email": "qa.secretaria.12110047521@teste.dev",
+          "perfil": "SECRETARIA",
+          "telefone": "",
+          "ativo": false,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-11T00:47:53.072Z",
+          "updatedAt": "2026-12-11T00:47:53.151Z"
+        }
+      }
+    },
+    {
+      "hora": "21:47:53",
+      "conta": "admin",
+      "metodo": "PATCH",
+      "caminho": "/usuarios/6b1b4839f01808f583021628/ativo",
+      "corpo": {
+        "ativo": true
+      },
+      "status": 200,
+      "ms": 7,
+      "resposta": {
+        "_id": "6b1b4839f01808f583021628",
+        "nome": "QA Secretária Teste",
+        "email": "qa.secretaria.12110047521@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "agenda": [],
+        "createdAt": "2026-12-11T00:47:53.072Z",
+        "updatedAt": "2026-12-11T00:47:53.230Z"
+      }
+    },
+    {
+      "hora": "21:47:53",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "qa.secretaria.12110047521@teste.dev",
+        "senha": "QaTeste@2026"
+      },
+      "status": 200,
+      "ms": 71,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1b4839f01808f583021628",
+          "nome": "QA Secretária Teste",
+          "email": "qa.secretaria.12110047521@teste.dev",
+          "perfil": "SECRETARIA",
+          "telefone": "",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-11T00:47:53.072Z",
+          "updatedAt": "2026-12-11T00:47:53.230Z"
+        }
+      }
+    }
+  ]
+}

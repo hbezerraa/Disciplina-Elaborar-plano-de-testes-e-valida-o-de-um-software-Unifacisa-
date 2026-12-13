@@ -1,0 +1,25 @@
+{
+  "id": "CT-120",
+  "requisitos": "RNF04",
+  "titulo": "Notificações acessíveis: nome do sino, contraste e marcação só pelo teclado",
+  "tecnica": "Verificação WCAG 2.1 AA (1.4.3, 2.1.1, 2.4.7, 4.1.2)",
+  "precondicoes": "Dados iniciais; ana.souza com notificações não lidas; Chrome 1280 × 800.",
+  "passos": [
+    "Entrar como ana.souza e abrir Notificações",
+    "Listar os nomes acessíveis (inclusive o botão do sino no topo) e medir o contraste",
+    "Percorrer a tela com Tab registrando o indicador de foco",
+    "Só pelo teclado: Tab até o primeiro \"Marcar como lida\" e acionar com Enter",
+    "Só pelo teclado: Tab até \"Somente não lidas\", marcar e desmarcar com a barra de espaço"
+  ],
+  "esperado": "Todos os botões com nome que diga a ação — o sino, por exemplo, \"Notificações, 14 não lidas\", e não só um número; contraste mínimo atendido; notificação marcada e filtro alternado só pelo teclado; foco sempre visível.",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 21:49:10",
+  "duracaoMs": 10298,
+  "situacao": "Falhou",
+  "obtido": "Tela Notificações — controles e nomes acessíveis: button \"14\", link \"AB Ana Beatriz Souza Paciente\", button \"Sair\", checkbox \"Somente não lidas\", button \"Marcar todas como lidas\", link \"Início\", link \"Minhas consultas\", link \"Agendar consulta\", link \"Assistente virtual\", button \"Marcar como lida\" ×14. Contraste: 72 textos medidos; abaixo do mínimo: nenhum. Botão do sino: papel button, nome acessível \"14\". Tab percorreu 10 paradas; sem indicador visível: 0. \"Marcar como lida\" acionado com Enter: não lidas na lista 14 → 13. \"Somente não lidas\" com a barra de espaço: marcou sim, desmarcou sim.",
+  "falha": "o botão do sino tem nome acessível \"14\", que não diz a função",
+  "observacoes": [],
+  "telas": [
+    "telas/CT-120_notificacoes-filtro.png"
+  ]
+}

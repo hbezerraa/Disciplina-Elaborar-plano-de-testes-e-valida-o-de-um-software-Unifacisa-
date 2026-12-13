@@ -1,0 +1,69 @@
+{
+  "id": "CT-009",
+  "requisitos": "RN02, RNF01",
+  "titulo": "E-mail de acesso é único, sem diferenciar maiúsculas e minúsculas",
+  "tecnica": "Partição de equivalência (e-mail repetido escrito em maiúsculas)",
+  "precondicoes": "Logado como admin; joana.lima@medagenda.dev já existe.",
+  "passos": [
+    "POST /api/usuarios (secretária) com o e-mail JOANA.LIMA@MEDAGENDA.DEV",
+    "POST /api/auth/login com ANA.SOUZA@EMAIL.DEV e a senha correta"
+  ],
+  "esperado": "Cadastro recusado com 409 \"E-mail já cadastrado\"; login com o e-mail em maiúsculas aceito (200).",
+  "executadoEm": "2026-12-10 14:26:21",
+  "duracaoMs": 78,
+  "situacao": "Passou",
+  "obtido": "Cadastro: 409 \"E-mail já cadastrado\". Login em maiúsculas: 200.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Joana Repetida",
+        "email": "JOANA.LIMA@MEDAGENDA.DEV",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 409,
+      "ms": 5,
+      "resposta": {
+        "erro": "E-mail já cadastrado"
+      }
+    },
+    {
+      "hora": "14:26:21",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "ANA.SOUZA@EMAIL.DEV",
+        "senha": "Paciente@2026"
+      },
+      "status": 200,
+      "ms": 73,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1ae0b312b16e0232b253a3",
+          "nome": "Ana Beatriz Souza",
+          "email": "ana.souza@email.dev",
+          "perfil": "PACIENTE",
+          "telefone": "(83) 99901-1001",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "paciente": "6b1ae0b312b16e0232b253a1",
+          "agenda": [],
+          "createdAt": "2026-12-10T17:26:11.853Z",
+          "updatedAt": "2026-12-10T17:26:11.853Z"
+        }
+      }
+    }
+  ]
+}

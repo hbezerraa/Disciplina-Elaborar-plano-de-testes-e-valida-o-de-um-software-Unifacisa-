@@ -1,0 +1,278 @@
+{
+  "id": "CT-024",
+  "requisitos": "RF04, RN07",
+  "titulo": "Lista de médicos ativos e horários livres de uma data",
+  "tecnica": "Partição de equivalência (data com horários ocupados)",
+  "precondicoes": "Logado como ana.souza; Ana tem consulta futura com a Dra. Helena Costa.",
+  "passos": [
+    "GET /api/medicos",
+    "Pegar a data da próxima consulta da Ana com a Dra. Helena",
+    "GET /api/medicos/{Helena}/horarios?data=<essa data>",
+    "Comparar com os blocos 08:00–12:00 e 14:00–18:00 de 30 minutos, menos as consultas ativas do dia"
+  ],
+  "esperado": "200; lista com Dra. Helena Costa, Dr. Ricardo Alves e Dra. Marina Duarte, sem senha; horários de 30 em 30 minutos dentro dos blocos, sem o horário já ocupado pela Ana.",
+  "executadoEm": "2026-12-10 14:26:23",
+  "duracaoMs": 289,
+  "situacao": "Passou",
+  "obtido": "Médicos: Dr. QA Cadastro, Dr. Ricardo Alves, Dra. Helena Costa, Dra. Marina Duarte. Horários livres em 2026-12-14: 14 (esperados 14); o horário da Ana (10:00) não aparece como livre.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:23",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/medicos",
+      "status": 200,
+      "ms": 6,
+      "resposta": [
+        {
+          "_id": "6b1ae0bdf5c56447933842b0",
+          "nome": "Dr. QA Cadastro",
+          "crm": "CRM/PB 54321",
+          "especialidade": "Dermatologia",
+          "valorConsulta": 220,
+          "duracaoConsulta": 30,
+          "agenda": [
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "12:00"
+            }
+          ]
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b25399",
+          "nome": "Dr. Ricardo Alves",
+          "crm": "CRM/PB 20456",
+          "especialidade": "Cardiologia",
+          "valorConsulta": 350,
+          "duracaoConsulta": 40,
+          "agenda": [
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "17:00"
+            },
+            {
+              "diaSemana": 4,
+              "inicio": "08:00",
+              "fim": "17:00"
+            }
+          ]
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b25397",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral",
+          "valorConsulta": 200,
+          "duracaoConsulta": 30,
+          "agenda": [
+            {
+              "diaSemana": 1,
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "diaSemana": 1,
+              "inicio": "14:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "14:00",
+              "fim": "18:00"
+            },
+            "... mais 6 itens (total 10)"
+          ]
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b2539b",
+          "nome": "Dra. Marina Duarte",
+          "crm": "CRM/PB 30789",
+          "especialidade": "Pediatria",
+          "valorConsulta": 250,
+          "duracaoConsulta": 20,
+          "agenda": [
+            {
+              "diaSemana": 1,
+              "inicio": "13:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 3,
+              "inicio": "13:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 5,
+              "inicio": "13:00",
+              "fim": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/consultas",
+      "status": 200,
+      "ms": 16,
+      "resposta": [
+        {
+          "_id": "6b1ae0b312b16e0232b253bd",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253a1",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25397",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-12T12:30:00.000Z",
+          "fim": "2026-10-12T13:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.957Z",
+          "updatedAt": "2026-12-10T17:26:11.957Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253bf",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253a1",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25397",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-13T14:00:00.000Z",
+          "fim": "2026-10-13T14:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.957Z",
+          "updatedAt": "2026-12-10T17:26:11.957Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253c2",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253a1",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25399",
+            "nome": "Dr. Ricardo Alves",
+            "crm": "CRM/PB 20456",
+            "especialidade": "Cardiologia"
+          },
+          "inicio": "2026-10-13T15:00:00.000Z",
+          "fim": "2026-10-13T15:40:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 350,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.958Z",
+          "updatedAt": "2026-12-10T17:26:11.958Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253df",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253a1",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25397",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-22T12:00:00.000Z",
+          "fim": "2026-10-22T12:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.959Z",
+          "updatedAt": "2026-12-10T17:26:11.959Z"
+        },
+        "... mais 19 itens (total 23)"
+      ]
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/medicos/6b1ae0b312b16e0232b25397/horarios?data=2026-12-14",
+      "status": 200,
+      "ms": 9,
+      "resposta": {
+        "data": "2026-12-14",
+        "duracao": 30,
+        "horarios": [
+          "2026-12-14T11:00:00.000Z",
+          "2026-12-14T11:30:00.000Z",
+          "2026-12-14T12:00:00.000Z",
+          "2026-12-14T12:30:00.000Z",
+          "... mais 10 itens (total 14)"
+        ]
+      }
+    }
+  ]
+}

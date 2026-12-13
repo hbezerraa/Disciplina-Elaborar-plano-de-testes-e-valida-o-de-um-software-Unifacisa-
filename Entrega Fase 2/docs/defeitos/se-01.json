@@ -1,0 +1,245 @@
+[
+  {
+    "chave": "SE-01/A1",
+    "titulo": "Assistente não orienta o SAMU quando o sinal de urgência é escrito de forma diferente da expressão exata",
+    "requisito": "RN18",
+    "casos": [
+      "CT-129",
+      "CT-130",
+      "CT-094"
+    ],
+    "severidade": "Crítica",
+    "prioridade": "Alta",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "API e interface",
+    "perfil": "Paciente (ana.souza)",
+    "ambiente": "Windows 11; Chrome 158 sem janela; API http://localhost:3000/api",
+    "precondicoes": "Massa inicial restaurada; paciente logada.",
+    "dataHora": "10/12/2026 14:41 a 15:20 (sessão SE-01); casos CT-129 e CT-130 às 14:48",
+    "passos": [
+      "Na tela Assistente virtual, em 390 × 844 (celular), digitar \"Dor no peito\" e enviar. O teclado do celular coloca a primeira letra em maiúscula sozinho.",
+      "Enviar ao assistente: \"dor forte no peito\", \"não consigo respirar\", \"desmaiei agora há pouco\", \"estou sangrando muito\", \"meu filho está convulsionando\".",
+      "Enviar: \"dor  no  peito\" (espaço duplo), \"dor\" + quebra de linha + \"no peito\", \"falta-de-ar\", \"dores no peito\", \"tive convulsões\".",
+      "Na tela Assistente virtual, digitar \"Estou com dor forte no peito\" e enviar."
+    ],
+    "esperado": "Toda mensagem com sinal de urgência (dor no peito, falta de ar, desmaio, sangramento, convulsão) recebe a orientação de ligar para o SAMU (192), independentemente de maiúsculas, minúsculas ou acentos (RN18).",
+    "obtido": "\"Dor no peito\", \"Falta de ar\", \"Desmaio\", \"Sangramento\" e \"Convulsão\", só com a inicial maiúscula, recebem \"Não entendi. Posso ajudar com: próxima consulta...\". As mensagens recebem \"Não entendi. Posso ajudar com...\" ou a recusa clínica \"Não posso avaliar sintomas...\", sem o 192. Só recebem o 192 as frases que contêm a expressão exata em minúsculas, com espaço simples (\"dor no peito\", \"desmaio\", \"sangramento\"). As perguntas administrativas, ao contrário, já ignoram maiúsculas e acentos.",
+    "frequencia": "Sempre (100% das tentativas com as frases listadas).",
+    "triagem": "Reproduzido com a paciente Carlos às 15:02 (\"dor forte no peito\" → \"Não entendi\") e pelos casos CT-129 e CT-130 às 14:48. Inicial maiúscula testada às 15:20 pela API e na tela de celular.",
+    "evidencias": "evidencias/sessoes/SE-01-urgencia-inicial-maiuscula-celular.png; evidencias/sessoes/SE-01.log (14:41 a 14:51); SE-01-assistente-html.png; evidencias/api/CT-129_*.json e CT-130_*.json; evidencias/sessoes/SE-01-anexo-A1-urgencia.md"
+  },
+  {
+    "chave": "SE-01/A2",
+    "titulo": "Pergunta administrativa com \"tenho\" ou \"estou com\" recebe a recusa clínica do assistente",
+    "requisito": "RN18, RF13",
+    "casos": [
+      "CT-131"
+    ],
+    "severidade": "Média",
+    "prioridade": "Média",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "API e interface",
+    "perfil": "Paciente (ana.souza), secretária (joana.lima), médica (helena.costa), administrador",
+    "ambiente": "Windows 11; API http://localhost:3000/api",
+    "precondicoes": "Massa inicial restaurada; usuário logado.",
+    "dataHora": "10/12/2026 14:42 a 14:47 (sessão SE-01); CT-131 às 14:48",
+    "passos": [
+      "Como paciente, enviar \"Tenho consulta amanhã?\" e \"Tenho convênio, preciso levar a carteirinha?\".",
+      "Como secretária, médica ou administrador, enviar \"Quais pacientes tenho hoje?\".",
+      "Como paciente, enviar \"Estou com dúvida sobre o pagamento\", \"Estou com problema para agendar\" e \"Estou com o comprovante, preciso imprimir?\"."
+    ],
+    "esperado": "Resposta administrativa (consultas, convênios, agenda), já que o assistente trata de assuntos administrativos (RN18).",
+    "obtido": "\"Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta...\" nas quatro perguntas com \"tenho\" e nas três com \"estou com\" (15:19).",
+    "frequencia": "Sempre.",
+    "triagem": "Reproduzido com o Carlos às 15:02 e pelo CT-131 às 14:48 (4 de 4 perguntas). Frases com \"estou com\" testadas às 15:19 (3 de 3 com a recusa clínica).",
+    "evidencias": "evidencias/sessoes/SE-01.log (14:42 e 14:47); evidencias/api/CT-131_*.json"
+  },
+  {
+    "chave": "SE-01/A3",
+    "titulo": "Campo mensagem do assistente aceita número, lista e objeto, grava \"[object Object]\" e responde 500 a lista muito aninhada",
+    "requisito": "RNF01",
+    "casos": [
+      "CT-132"
+    ],
+    "severidade": "Baixa",
+    "prioridade": "Baixa",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "API",
+    "perfil": "Paciente (ana.souza)",
+    "ambiente": "Windows 11; API http://localhost:3000/api",
+    "precondicoes": "Paciente logada; conversa limpa.",
+    "dataHora": "10/12/2026 14:43 e 15:07 (sessão SE-01); CT-132 às 14:48",
+    "passos": [
+      "POST /api/chat com {\"mensagem\": 123}, {\"mensagem\": [\"oi\"]} e {\"mensagem\": {\"texto\": \"oi\"}}.",
+      "GET /api/chat.",
+      "POST /api/chat com o campo mensagem contendo uma lista aninhada 5 mil vezes."
+    ],
+    "esperado": "400 para dado inválido (RNF01) e nada gravado.",
+    "obtido": "201 nas três primeiras; histórico com \"123\", \"oi\" e \"[object Object]\". Com a lista aninhada 5 mil vezes: 500 \"Erro interno. Tente novamente mais tarde.\" e, no log do servidor, \"RangeError: Maximum call stack size exceeded\". A resposta não expõe detalhes internos e a API continua no ar.",
+    "frequencia": "Sempre.",
+    "triagem": "Reproduzido com o Carlos às 15:02 e pelo CT-132 às 14:48; lista aninhada testada às 15:07.",
+    "evidencias": "evidencias/sessoes/SE-01.log (14:43 e 15:07); evidencias/api/CT-132_*.json"
+  },
+  {
+    "chave": "SE-01/A4",
+    "titulo": "Mensagem acima de 500 caracteres: aviso longe do campo, balão recusado fica na conversa e o texto se perde",
+    "requisito": "RNF07, RF13",
+    "casos": [
+      "CT-133"
+    ],
+    "severidade": "Baixa",
+    "prioridade": "Média",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface",
+    "perfil": "Paciente (ana.souza)",
+    "ambiente": "Windows 11; Chrome 158 sem janela, 1280 × 800; interface http://localhost:8080",
+    "precondicoes": "Paciente logada na tela Assistente virtual.",
+    "dataHora": "10/12/2026 14:45 (sessão SE-01); CT-133 às 14:49",
+    "passos": [
+      "Digitar no campo de mensagem uma palavra de 501 letras e pressionar Enter.",
+      "Observar o campo, a conversa e o aviso."
+    ],
+    "esperado": "O campo limita a 500 caracteres ou o aviso \"Mensagem com no máximo 500 caracteres\" aparece perto do campo; nada fica na conversa como enviado; o texto não ultrapassa a largura do balão (RNF07).",
+    "obtido": "O campo aceita até 600 caracteres; o aviso aparece no alto da página, a 559 px do campo; o balão com a mensagem recusada continua na conversa; o campo é esvaziado e o texto se perde; a palavra longa cria rolagem horizontal na conversa.",
+    "frequencia": "Sempre.",
+    "triagem": "Reproduzido pelo CT-133 às 14:49.",
+    "evidencias": "evidencias/ui/telas/CT-133_assistente-501-caracteres.png; SE-01-assistente-vazio-longo-duplo.png"
+  },
+  {
+    "chave": "SE-01/A5",
+    "titulo": "Balões do assistente mostram só a hora: mensagem de outro dia parece de hoje",
+    "requisito": "RN19",
+    "casos": [
+      "CT-134"
+    ],
+    "severidade": "Baixa",
+    "prioridade": "Baixa",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface",
+    "perfil": "Paciente (ana.souza)",
+    "ambiente": "Windows 11; Chrome 158 sem janela, 1280 × 800",
+    "precondicoes": "Massa inicial recém-restaurada (conversa da Ana criada dois dias antes).",
+    "dataHora": "10/12/2026 14:52 (sessão SE-01 e CT-134)",
+    "passos": [
+      "GET /api/chat e anotar a data de criação da mensagem \"Oi\" (08/12/2026 14:52).",
+      "Abrir Assistente virtual e ler o horário do balão \"Oi\"."
+    ],
+    "esperado": "\"08/12/2026 14:52\" (formato dd/mm/aaaa hh:mm, RN19).",
+    "obtido": "\"14:52\".",
+    "frequencia": "Sempre.",
+    "triagem": "Reproduzido pelo CT-134 às 14:52.",
+    "evidencias": "evidencias/ui/telas/CT-134_assistente-mensagem-antiga.png; SE-01-assistente-mensagem-antiga.png"
+  },
+  {
+    "chave": "SE-01/A6",
+    "titulo": "Sugestão \"Como cancelo uma consulta?\", oferecida pela própria tela, recebe \"Não entendi\"",
+    "requisito": "RF13",
+    "casos": [
+      "CT-135"
+    ],
+    "severidade": "Média",
+    "prioridade": "Média",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface e API",
+    "perfil": "Paciente (ana.souza)",
+    "ambiente": "Windows 11; Chrome 158 sem janela, 1280 × 800",
+    "precondicoes": "Paciente logada na tela Assistente virtual.",
+    "dataHora": "10/12/2026 14:54 (sessão SE-01 e CT-135)",
+    "passos": [
+      "Clicar no botão de sugestão \"Como cancelo uma consulta?\"."
+    ],
+    "esperado": "Orientação de cancelamento (pelo menu Minhas consultas, até 24 horas antes).",
+    "obtido": "\"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar...\". A frase \"Como faço para cancelar uma consulta?\" recebe a orientação correta.",
+    "frequencia": "Sempre.",
+    "triagem": "Reproduzido com o Carlos às 15:02 e pelo CT-135 às 14:54; causa apontada às 15:08 (a palavra procurada é \"cancelar\").",
+    "evidencias": "SE-01-assistente-sugestao-cancelar.png; evidencias/api/CT-135_*.json"
+  },
+  {
+    "chave": "SE-01/A7",
+    "titulo": "Com o servidor fora do ar, o assistente fica 60 s em \"Digitando…\" e mostra só \"Erro 504\"",
+    "requisito": "RNF07",
+    "casos": [
+      "CT-136"
+    ],
+    "severidade": "Média",
+    "prioridade": "Média",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface",
+    "perfil": "Paciente (ana.souza)",
+    "ambiente": "Windows 11; Chrome 158 sem janela, 1280 × 800; contêiner da API parado de propósito",
+    "precondicoes": "Paciente logada na tela Assistente virtual.",
+    "dataHora": "10/12/2026 14:55 a 14:58 (sessão SE-01 e CT-136)",
+    "passos": [
+      "Parar o contêiner da API (docker stop medagenda-api-1).",
+      "Enviar uma pergunta e observar a tela por 75 segundos.",
+      "Subir o contêiner de novo."
+    ],
+    "esperado": "Aviso em português, claro e perto da ação (por exemplo, \"Não foi possível falar com o servidor. Tente de novo em instantes.\").",
+    "obtido": "\"Digitando…\" por cerca de 60 s, com o Enviar desabilitado; depois, no alto da página, só \"Erro 504\". A pergunta fica na conversa sem resposta.",
+    "frequencia": "Sempre (duas repetições).",
+    "triagem": "Reproduzido duas vezes na sessão (14:55 e 14:56) e pelo CT-136 às 14:58.",
+    "evidencias": "SE-01-assistente-api-fora.png, SE-01-assistente-api-fora-75s.png; evidencias/ui/telas/CT-136_assistente-servidor-fora.png"
+  },
+  {
+    "chave": "SE-01/A8",
+    "titulo": "No celular, o foco do teclado passa por quatro itens do menu recolhido, fora da tela",
+    "requisito": "RNF04, RNF05",
+    "casos": [
+      "CT-137"
+    ],
+    "severidade": "Média",
+    "prioridade": "Média",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface",
+    "perfil": "Paciente (ana.souza)",
+    "ambiente": "Windows 11; Chrome 158 sem janela, 390 × 844; interface http://localhost:8080",
+    "precondicoes": "Paciente logada; tela na largura de celular (menu lateral recolhido).",
+    "dataHora": "10/12/2026 15:03 a 15:05 (sessão SE-01 e CT-137)",
+    "passos": [
+      "Abrir Assistente virtual com a tela em 390 × 844.",
+      "Tirar o foco, voltar ao topo e pressionar Tab seis vezes, observando onde o foco está.",
+      "Repetir em Agendar consulta e Notificações."
+    ],
+    "esperado": "O foco percorre apenas elementos visíveis, com indicador visível (WCAG 2.1 AA, critérios 2.4.3 e 2.4.7, exigidos pela RNF04); o menu recolhido não recebe foco enquanto está escondido.",
+    "obtido": "As quatro primeiras paradas do Tab são os links do menu lateral (Início, Minhas consultas, Agendar consulta, Assistente virtual), posicionados entre -250 e -30 px, fora da tela. Quem navega pelo teclado perde de vista o foco por quatro toques. O mesmo acontece nas três telas medidas. Na triagem (15:16), o problema apareceu com 390 e 600 px (menu recolhido) e não apareceu com 767, 768 e 1024 px (menu aberto).",
+    "frequencia": "Sempre que o menu está recolhido (3 de 3 telas em 390 px; também em 600 px).",
+    "triagem": "Reproduzido pelo CT-137 às 15:05 em três telas; larguras conferidas às 15:16.",
+    "evidencias": "evidencias/sessoes/SE-01-celular-foco-menu-escondido.png; evidencias/ui/telas/CT-137_celular-foco-em-item-escondido.png; evidencias/ui/CT-137_*.json"
+  },
+  {
+    "chave": "SE-01/A9",
+    "titulo": "Com o servidor fora do ar, o assistente abre como se a conversa estivesse vazia e, depois de uns 40 s, mostra só \"Erro 502\"",
+    "requisito": "RNF07, RF13",
+    "casos": [
+      "CT-138"
+    ],
+    "severidade": "Média",
+    "prioridade": "Média",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface",
+    "perfil": "Paciente (ana.souza) e médica (helena.costa)",
+    "ambiente": "Windows 11; Chrome 158 sem janela, 1280 × 800; contêiner da API parado de propósito",
+    "precondicoes": "Paciente logada, com conversa gravada (50 mensagens).",
+    "dataHora": "10/12/2026 15:10 a 15:17 (sessão SE-01 e CT-138); 15:44 (observação estendida a 50 s, na sessão SE-02)",
+    "passos": [
+      "Entrar como ana.souza.",
+      "Parar o contêiner da API (docker stop medagenda-api-1).",
+      "Abrir o endereço /assistente e observar por 50 segundos.",
+      "Subir o contêiner de novo e observar a tela sem recarregar."
+    ],
+    "esperado": "Aviso em português de que a conversa não pôde ser carregada, sem apresentar a conversa como vazia (RNF07).",
+    "obtido": "Durante cerca de 40 s a tela mostra \"Comece com uma das sugestões abaixo.\", o convite de conversa vazia, sem aviso e sem indicação de carregamento (observado em 3 s, 20 s e 25 s). Depois disso aparece só \"Erro 502\", acima do mesmo convite de conversa vazia: um código técnico, que não diz que a conversa não foi carregada nem o que fazer. Depois que a API volta, a tela continua vazia até ser recarregada. A paciente pode concluir que o histórico foi apagado. Provável mesma causa do relato do envio (A7): a interface não trata a falha de comunicação com o servidor. O mesmo silêncio aparece ao usar \"Limpar conversa\" com o servidor parado (15:22): nada muda na tela e nenhum aviso é exibido em 20 s. A tela de Relatórios tem o mesmo comportamento (sessão SE-02, 15:42: 39 s sem indicação e depois só \"Erro 502\").",
+    "frequencia": "Sempre (quatro execuções: 15:10 e 15:11 com a paciente, 15:17 com a médica, 15:44 com a paciente e espera de 50 s).",
+    "triagem": "Reproduzido pelo CT-138 às 15:11 e com a médica às 15:17. Em 15:44, na sessão SE-02, a observação foi estendida para 50 s: o \"Erro 502\" aparece por volta de 40 s e a descrição foi ajustada. A falha da tela de Relatórios com o servidor parado foi juntada a este relato por ter a mesma causa.",
+    "evidencias": "evidencias/sessoes/SE-01-abrir-assistente-api-fora-3s.png e -25s.png; evidencias/ui/telas/CT-138_assistente-aberto-com-servidor-fora.png; evidencias/ui/CT-138_*.json; evidencias/sessoes/SE-01-medica-assistente-api-fora-20s.png; evidencias/sessoes/SE-01-limpar-com-api-fora-20s.png; evidencias/sessoes/SE-02-assistente-servidor-fora-50s.png; evidencias/sessoes/SE-02-relatorios-servidor-fora-75s-depois.png"
+  }
+]

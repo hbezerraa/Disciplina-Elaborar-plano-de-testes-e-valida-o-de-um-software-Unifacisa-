@@ -1,0 +1,194 @@
+{
+  "id": "CT-034",
+  "requisitos": "RN07, RF04, RF07",
+  "titulo": "Horário de consulta cancelada volta a ficar livre",
+  "tecnica": "Transição de estados (Agendada → Cancelada libera o horário)",
+  "precondicoes": "Logado como joana.lima; duas fichas QA.",
+  "passos": [
+    "Agendar a primeira ficha com a Dra. Helena às 16:00 de um dia útil livre",
+    "Cancelar a consulta informando o motivo",
+    "Consultar os horários livres do dia e agendar a segunda ficha às 16:00"
+  ],
+  "esperado": "Depois do cancelamento, 16:00 aparece nos horários livres e o novo agendamento responde 201.",
+  "executadoEm": "2026-12-10 14:26:24",
+  "duracaoMs": 100,
+  "situacao": "Passou",
+  "obtido": "Agendamento: 201. 16:00 livre antes do cancelamento: não. Cancelamento: 200. 16:00 livre depois: sim. Novo agendamento: 201.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:24",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0c0f5c5644793384397",
+        "medicoId": "6b1ae0b312b16e0232b25397",
+        "inicio": "2027-01-01T19:00:00.000Z"
+      },
+      "status": 201,
+      "ms": 18,
+      "resposta": {
+        "_id": "6b1ae0c0f5c564479338439f",
+        "paciente": {
+          "_id": "6b1ae0c0f5c5644793384397",
+          "nome": "QA Paciente 121017262310",
+          "cpf": "262.139.820-00",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0b312b16e0232b25397",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2027-01-01T19:00:00.000Z",
+        "fim": "2027-01-01T19:30:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 200,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:24.403Z",
+        "updatedAt": "2026-12-10T17:26:24.403Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:26:24",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/medicos/6b1ae0b312b16e0232b25397/horarios?data=2027-01-01",
+      "status": 200,
+      "ms": 6,
+      "resposta": {
+        "data": "2027-01-01",
+        "duracao": 30,
+        "horarios": [
+          "2027-01-01T11:00:00.000Z",
+          "2027-01-01T11:30:00.000Z",
+          "2027-01-01T12:00:00.000Z",
+          "2027-01-01T12:30:00.000Z",
+          "... mais 11 itens (total 15)"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:24",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae0c0f5c564479338439f/cancelar",
+      "corpo": {
+        "motivo": "Paciente pediu para remarcar"
+      },
+      "status": 200,
+      "ms": 20,
+      "resposta": {
+        "_id": "6b1ae0c0f5c564479338439f",
+        "paciente": {
+          "_id": "6b1ae0c0f5c5644793384397",
+          "nome": "QA Paciente 121017262310",
+          "cpf": "262.139.820-00",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0b312b16e0232b25397",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2027-01-01T19:00:00.000Z",
+        "fim": "2027-01-01T19:30:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CANCELADA",
+        "motivo": "",
+        "valor": 200,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "Paciente pediu para remarcar",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:24.403Z",
+        "updatedAt": "2026-12-10T17:26:24.426Z",
+        "__v": 0,
+        "canceladaPor": "6b1ae0b312b16e0232b2539d"
+      }
+    },
+    {
+      "hora": "14:26:24",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/medicos/6b1ae0b312b16e0232b25397/horarios?data=2027-01-01",
+      "status": 200,
+      "ms": 15,
+      "resposta": {
+        "data": "2027-01-01",
+        "duracao": 30,
+        "horarios": [
+          "2027-01-01T11:00:00.000Z",
+          "2027-01-01T11:30:00.000Z",
+          "2027-01-01T12:00:00.000Z",
+          "2027-01-01T12:30:00.000Z",
+          "... mais 12 itens (total 16)"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:24",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0c0f5c5644793384399",
+        "medicoId": "6b1ae0b312b16e0232b25397",
+        "inicio": "2027-01-01T19:00:00.000Z"
+      },
+      "status": 201,
+      "ms": 31,
+      "resposta": {
+        "_id": "6b1ae0c0f5c56447933843bc",
+        "paciente": {
+          "_id": "6b1ae0c0f5c5644793384399",
+          "nome": "QA Paciente 121017262311",
+          "cpf": "635.386.388-88",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0b312b16e0232b25397",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2027-01-01T19:00:00.000Z",
+        "fim": "2027-01-01T19:30:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 200,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:24.464Z",
+        "updatedAt": "2026-12-10T17:26:24.464Z",
+        "__v": 0
+      }
+    }
+  ]
+}

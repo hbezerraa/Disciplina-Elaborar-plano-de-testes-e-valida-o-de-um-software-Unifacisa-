@@ -1,0 +1,135 @@
+{
+  "id": "CT-090",
+  "requisitos": "RN17, RNF01",
+  "titulo": "Relatório financeiro aceita até 1 ano e recusa período maior",
+  "tecnica": "Análise de valor limite (1 ano; 1 ano + 1 dia; 1 ano + 2 dias)",
+  "precondicoes": "Logado como admin.",
+  "passos": [
+    "GET /api/relatorios/financeiro?inicio=2025-12-10&fim=2026-12-10",
+    "GET /api/relatorios/financeiro?inicio=2025-12-09&fim=2026-12-10",
+    "GET /api/relatorios/financeiro?inicio=2025-12-08&fim=2026-12-10"
+  ],
+  "esperado": "1 ano: 200. 1 ano + 1 dia: 400 \"Período máximo de 1 ano\". 1 ano + 2 dias: 400.",
+  "executadoEm": "2026-12-10 14:27:48",
+  "duracaoMs": 35,
+  "situacao": "Falhou",
+  "obtido": "10/12/2025 a 10/12/2026: 200. 09/12/2025 a 10/12/2026: 200. 08/12/2025 a 10/12/2026: 400 \"Período máximo de 1 ano\".",
+  "falha": "1 ano + 1 dia: esperado 400, recebido 200\n\n200 !== 400\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:48",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2025-12-10&fim=2026-12-10",
+      "status": 200,
+      "ms": 15,
+      "resposta": {
+        "periodo": {
+          "inicio": "2025-12-10",
+          "fim": "2026-12-10"
+        },
+        "receita": 37200,
+        "atendimentos": 152,
+        "ticketMedio": 244.73684210526315,
+        "porMedico": [
+          {
+            "medico": "Dra. Helena Costa",
+            "atendimentos": 78,
+            "receita": 15600
+          },
+          {
+            "medico": "Dr. Ricardo Alves",
+            "atendimentos": 31,
+            "receita": 10850
+          },
+          {
+            "medico": "Dra. Marina Duarte",
+            "atendimentos": 43,
+            "receita": 10750
+          }
+        ],
+        "porConvenio": [
+          {
+            "convenio": "Plano Saúde Vida",
+            "atendimentos": 60,
+            "receita": 14750
+          },
+          {
+            "convenio": "Particular",
+            "atendimentos": 50,
+            "receita": 12400
+          },
+          {
+            "convenio": "Bem Estar Saúde",
+            "atendimentos": 42,
+            "receita": 10050
+          }
+        ]
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2025-12-09&fim=2026-12-10",
+      "status": 200,
+      "ms": 17,
+      "resposta": {
+        "periodo": {
+          "inicio": "2025-12-09",
+          "fim": "2026-12-10"
+        },
+        "receita": 37200,
+        "atendimentos": 152,
+        "ticketMedio": 244.73684210526315,
+        "porMedico": [
+          {
+            "medico": "Dra. Helena Costa",
+            "atendimentos": 78,
+            "receita": 15600
+          },
+          {
+            "medico": "Dr. Ricardo Alves",
+            "atendimentos": 31,
+            "receita": 10850
+          },
+          {
+            "medico": "Dra. Marina Duarte",
+            "atendimentos": 43,
+            "receita": 10750
+          }
+        ],
+        "porConvenio": [
+          {
+            "convenio": "Plano Saúde Vida",
+            "atendimentos": 60,
+            "receita": 14750
+          },
+          {
+            "convenio": "Particular",
+            "atendimentos": 50,
+            "receita": 12400
+          },
+          {
+            "convenio": "Bem Estar Saúde",
+            "atendimentos": 42,
+            "receita": 10050
+          }
+        ]
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2025-12-08&fim=2026-12-10",
+      "status": 400,
+      "ms": 2,
+      "resposta": {
+        "erro": "Período máximo de 1 ano"
+      }
+    }
+  ]
+}

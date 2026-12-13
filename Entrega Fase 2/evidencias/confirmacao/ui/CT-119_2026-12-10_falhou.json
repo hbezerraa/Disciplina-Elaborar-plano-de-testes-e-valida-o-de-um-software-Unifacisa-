@@ -1,0 +1,28 @@
+{
+  "id": "CT-119",
+  "requisitos": "RNF04, RN07",
+  "titulo": "Agendar consulta só pelo teclado, com nomes acessíveis, contraste e foco visível",
+  "tecnica": "Verificação WCAG 2.1 AA (1.4.3, 2.1.1, 2.4.3, 2.4.7, 4.1.2) num fluxo completo de agendamento",
+  "precondicoes": "Dados iniciais; paciente carlos.lima (uma consulta futura); Chrome 1280 × 800.",
+  "passos": [
+    "Entrar como carlos.lima e abrir Agendar consulta",
+    "Só pelo teclado: Tab até Médico e escolher Dra. Helena Costa com a seta para baixo; Tab até Data e digitar 14/12/2026",
+    "Com os horários livres na tela, listar os nomes acessíveis e medir o contraste",
+    "Tab até o primeiro horário livre e acionar com Enter; conferir se o horário escolhido é informado como selecionado à tecnologia assistiva",
+    "Tab até Confirmar agendamento e acionar com Enter",
+    "Conferir o indicador de foco de cada parada e, pela API, a consulta criada"
+  ],
+  "esperado": "Todos os campos e botões com nome acessível; contraste mínimo atendido; o agendamento é concluído só com o teclado, com foco sempre visível; o horário escolhido é exposto como selecionado (por exemplo aria-pressed=\"true\"), não só pela cor; a consulta é criada para o dia e horário escolhidos e aparece a mensagem de sucesso.",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 21:49:02",
+  "duracaoMs": 7324,
+  "situacao": "Falhou",
+  "obtido": "Tela Agendar consulta (com horários) — controles e nomes acessíveis: button \"1\", link \"CE Carlos Eduardo Lima Paciente\", button \"Sair\", link \"Início\", link \"Minhas consultas\", link \"Agendar consulta\", link \"Assistente virtual\", combobox \"Médico\", Date \"Data\", combobox \"Tipo\", textbox \"Motivo da consulta\", button \"Confirmar agendamento\", button \"Mostrar seletor de datas Mostrar seletor de datas\", button \"hh:mm\" (horário livre) ×14, option \"Selecione…\", option \"Dr. Ricardo Alves · Cardiologia\", option \"Dra. Helena Costa · Clínica Geral\", option \"Dra. Marina Duarte · Pediatria\", option \"Primeira consulta\", option \"Retorno (até 30 dias)\", spinbutton \"Dia Dia\", spinbutton \"Mês Mês\", spinbutton \"Ano Ano\". Contraste: 39 textos medidos; abaixo do mínimo: nenhum. Horário 08:00 escolhido com Enter: classe \"horario escolhido\"; na árvore de acessibilidade o botão é button \"08:00\" com estados nenhum (sem pressed, checked ou selected). Paradas de foco no fluxo: ⌂ Início → ▦ Minhas consultas → + Agendar consulta → ✦ Assistente virtual → 1 → CE Carlos Eduardo Lima Paciente → Sair → Médico → Data → Data → Tipo → Motivo da consulta → 08:00 → 08:30 → 09:00 → 09:30 → 10:30 → 11:00 → 11:30 → 14:00 → 14:30 → 15:30 → 16:00 → 16:30 → 17:00 → 17:30 → Confirmar agendamento; sem indicador visível: 0. Consulta criada só com o teclado: 14/12/2026 08:00 com Dra. Helena Costa, situação AGENDADA; mensagem \"Consulta agendada com sucesso.\".",
+  "falha": "horário escolhido indicado só pela cor: nenhum estado selecionado exposto (aria-pressed/aria-checked ausentes)",
+  "observacoes": [],
+  "telas": [
+    "telas/CT-119_agendar-horarios.png",
+    "telas/CT-119_agendar-foco-confirmar.png",
+    "telas/CT-119_agendar-sucesso.png"
+  ]
+}

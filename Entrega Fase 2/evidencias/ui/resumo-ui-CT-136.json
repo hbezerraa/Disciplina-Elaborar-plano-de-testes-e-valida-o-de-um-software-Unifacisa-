@@ -1,0 +1,16 @@
+{
+  "inicio": "2026-12-10 14:58:33",
+  "fim": "2026-12-10 14:59:40",
+  "navegador": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "totais": {
+    "Falhou": 1
+  },
+  "casos": [
+    {
+      "id": "CT-136",
+      "titulo": "Com o servidor fora do ar, o assistente avisa em português claro e libera o envio",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 14:58:33"
+    }
+  ]
+}

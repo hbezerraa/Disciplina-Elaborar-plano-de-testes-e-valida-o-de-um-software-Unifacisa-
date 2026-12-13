@@ -1,0 +1,62 @@
+{
+  "id": "CT-067",
+  "requisitos": "RF07, RNF01",
+  "titulo": "Cancelamento sem motivo é recusado",
+  "tecnica": "Partição de equivalência (motivo vazio)",
+  "precondicoes": "Consulta agendada no médico de teste; logado como joana.lima.",
+  "passos": [
+    "PATCH /api/consultas/{id}/cancelar sem informar o motivo"
+  ],
+  "esperado": "400 informando que o motivo é obrigatório; a consulta continua AGENDADA.",
+  "executadoEm": "2026-12-10 21:48:34",
+  "duracaoMs": 50,
+  "situacao": "Falhou",
+  "obtido": "Sem motivo: 200, consulta cancelada com motivo \"\".",
+  "falha": "esperado 400, recebido 200\n\n200 !== 400\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:34",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1b4862f01808f5830217e9/cancelar",
+      "corpo": {},
+      "status": 200,
+      "ms": 12,
+      "resposta": {
+        "_id": "6b1b4862f01808f5830217e9",
+        "paciente": {
+          "_id": "6b1b4862f01808f5830217e1",
+          "nome": "QA Paciente 121100481608",
+          "cpf": "509.225.511-03",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1b483af01808f583021695",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-15T00:49:00.000Z",
+        "fim": "2026-12-15T01:04:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CANCELADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1b483488e79c8d35187223",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-11T00:48:34.264Z",
+        "updatedAt": "2026-12-11T00:48:34.279Z",
+        "__v": 0,
+        "canceladaPor": "6b1b483488e79c8d35187223"
+      }
+    }
+  ]
+}

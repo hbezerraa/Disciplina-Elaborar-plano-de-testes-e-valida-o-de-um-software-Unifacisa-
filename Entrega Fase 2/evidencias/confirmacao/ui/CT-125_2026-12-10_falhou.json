@@ -1,0 +1,26 @@
+{
+  "id": "CT-125",
+  "requisitos": "RN19",
+  "titulo": "Datas, horas e valores exibidos na interface no formato e fuso corretos",
+  "tecnica": "Particionamento por tela (lista, detalhe, início, notificações) comparado à hora de Brasília calculada da API",
+  "precondicoes": "Dados iniciais; ana.souza com consultas futuras.",
+  "passos": [
+    "Pela API, pegar a próxima consulta ativa da ana.souza e calcular data e hora de Brasília",
+    "Na interface, como ana.souza: conferir a tela Início, a lista Minhas consultas, o detalhe da consulta e a lista de Notificações",
+    "Comparar data, hora e valor exibidos com o esperado"
+  ],
+  "esperado": "Em todas as telas, data e hora de Brasília no formato dd/mm/aaaa hh:mm (sem vírgula, sem hora UTC) e valor no formato R$ 200,00.",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 21:49:31",
+  "duracaoMs": 5767,
+  "situacao": "Falhou",
+  "obtido": "Consulta de referência: Dra. Helena Costa, 14/12/2026 10:00 (Brasília), R$ 200,00. Minhas consultas (lista): \"14/12/2026 13:00\" (esperado \"14/12/2026 10:00\"). Detalhe da consulta (título): \"14/12/2026, 10:00\" (esperado \"14/12/2026 10:00\"). Início (próximas consultas): \"14/12/2026, 10:00\" (esperado \"14/12/2026 10:00\"). Notificações (data de envio): \"10/12/2026, 18:48\". Valor na lista: \"R$ 200,00\" (esperado \"R$ 200,00\").",
+  "falha": "Minhas consultas (lista) mostra \"14/12/2026 13:00\" em vez de \"14/12/2026 10:00\" | Detalhe da consulta (título) mostra \"14/12/2026, 10:00\" em vez de \"14/12/2026 10:00\" | Início (próximas consultas) mostra \"14/12/2026, 10:00\" em vez de \"14/12/2026 10:00\" | Notificações mostram \"10/12/2026, 18:48\", fora do formato dd/mm/aaaa hh:mm",
+  "observacoes": [],
+  "telas": [
+    "telas/CT-125_inicio.png",
+    "telas/CT-125_minhas-consultas.png",
+    "telas/CT-125_detalhe.png",
+    "telas/CT-125_notificacoes.png"
+  ]
+}

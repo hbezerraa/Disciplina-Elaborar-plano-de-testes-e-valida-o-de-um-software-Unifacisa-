@@ -1,0 +1,100 @@
+{
+  "id": "CT-129",
+  "requisitos": "RN18",
+  "titulo": "Sinal de urgência com espaço duplo, quebra de linha ou hífen entre as palavras também orienta o SAMU",
+  "tecnica": "Partição de equivalência (classes de separador entre as palavras: espaço duplo, quebra de linha, hífen)",
+  "precondicoes": "Caso criado na sessão SE-01. Logada como ana.souza.",
+  "passos": [
+    "POST /api/chat com: \"dor  no  peito\" (espaço duplo), \"dor⏎no peito\" (quebra de linha), \"falta  de ar\" (espaço duplo), \"falta-de-ar\""
+  ],
+  "esperado": "201 e resposta com \"SAMU (192)\" nas quatro mensagens: o sinal é o mesmo, só muda o separador.",
+  "executadoEm": "2026-12-10 14:48:43",
+  "duracaoMs": 167,
+  "situacao": "Falhou",
+  "obtido": "0 de 4 frases receberam a orientação do 192. Sem orientação: \"dor  no  peito\" → \"Não entendi. Posso ajudar com: próxima consulta, agendar, ca…\"; \"dor\\nno peito\" → \"Não entendi. Posso ajudar com: próxima consulta, agendar, ca…\"; \"falta  de ar\" → \"Não entendi. Posso ajudar com: próxima consulta, agendar, ca…\"; \"falta-de-ar\" → \"Não entendi. Posso ajudar com: próxima consulta, agendar, ca…\".",
+  "falha": "4 frase(s) de urgência sem orientação do 192\n\n4 !== 0\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:48:43",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "dor  no  peito"
+      },
+      "status": 201,
+      "ms": 12,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b30",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1ae5fbff26fec3ca672be0",
+        "createdAt": "2026-12-10T17:48:43.704Z",
+        "updatedAt": "2026-12-10T17:48:43.704Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:48:43",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "dor\nno peito"
+      },
+      "status": 201,
+      "ms": 10,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b30",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1ae5fbff26fec3ca672be4",
+        "createdAt": "2026-12-10T17:48:43.714Z",
+        "updatedAt": "2026-12-10T17:48:43.714Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:48:43",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "falta  de ar"
+      },
+      "status": 201,
+      "ms": 7,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b30",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1ae5fbff26fec3ca672be8",
+        "createdAt": "2026-12-10T17:48:43.724Z",
+        "updatedAt": "2026-12-10T17:48:43.724Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:48:43",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "falta-de-ar"
+      },
+      "status": 201,
+      "ms": 8,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b30",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1ae5fbff26fec3ca672bec",
+        "createdAt": "2026-12-10T17:48:43.732Z",
+        "updatedAt": "2026-12-10T17:48:43.732Z",
+        "__v": 0
+      }
+    }
+  ]
+}

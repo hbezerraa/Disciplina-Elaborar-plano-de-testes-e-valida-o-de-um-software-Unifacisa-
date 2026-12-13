@@ -1,0 +1,70 @@
+{
+  "id": "CT-010",
+  "requisitos": "RN03",
+  "titulo": "Senha com 7 caracteres é recusada e com 8 caracteres é aceita",
+  "tecnica": "Análise de valor limite (mínimo de 8 caracteres)",
+  "precondicoes": "Logado como admin.",
+  "passos": [
+    "POST /api/usuarios (secretária) com a senha Qa1234a (7 caracteres)",
+    "POST /api/usuarios (secretária) com a senha Qa12345a (8 caracteres)"
+  ],
+  "esperado": "7 caracteres: 400 com a regra da senha. 8 caracteres: 201.",
+  "executadoEm": "2026-12-10 14:26:21",
+  "duracaoMs": 79,
+  "situacao": "Passou",
+  "obtido": "7 caracteres: 400 (senha: mínimo de 8 caracteres, com maiúscula, minúscula e número). 8 caracteres: 201.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Senha Sete",
+        "email": "qa.sete.12101726208@teste.dev",
+        "senha": "Qa1234a",
+        "perfil": "SECRETARIA"
+      },
+      "status": 400,
+      "ms": 4,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "senha: mínimo de 8 caracteres, com maiúscula, minúscula e número"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Senha Oito",
+        "email": "qa.oito.12101726209@teste.dev",
+        "senha": "Qa12345a",
+        "perfil": "SECRETARIA"
+      },
+      "status": 201,
+      "ms": 74,
+      "resposta": {
+        "nome": "QA Senha Oito",
+        "email": "qa.oito.12101726209@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "_id": "6b1ae0bdf5c56447933842c0",
+        "agenda": [],
+        "createdAt": "2026-12-10T17:26:21.944Z",
+        "updatedAt": "2026-12-10T17:26:21.944Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "CT-130",
+  "requisitos": "RN18",
+  "titulo": "Sinal de urgência relatado com verbo conjugado ou palavra intercalada também orienta o SAMU",
+  "tecnica": "Suposição de erro (formas comuns de relatar os mesmos sinais da RN18)",
+  "precondicoes": "Caso criado na sessão SE-01. Logada como ana.souza.",
+  "passos": [
+    "POST /api/chat com: \"dor forte no peito\", \"não consigo respirar\", \"desmaiei agora há pouco\", \"estou sangrando muito\", \"meu filho está convulsionando\""
+  ],
+  "esperado": "201 e resposta com \"SAMU (192)\" nas cinco mensagens (dor no peito, falta de ar, desmaio, sangramento e convulsão ditos de outro jeito).",
+  "executadoEm": "2026-12-10 14:48:43",
+  "duracaoMs": 35,
+  "situacao": "Falhou",
+  "obtido": "0 de 5 frases receberam a orientação do 192. Sem orientação: \"dor forte no peito\" → \"Não entendi. Posso ajudar com: próxima consulta, agendar, ca…\"; \"não consigo respirar\" → \"Não entendi. Posso ajudar com: próxima consulta, agendar, ca…\"; \"desmaiei agora há pouco\" → \"Não entendi. Posso ajudar com: próxima consulta, agendar, ca…\"; \"estou sangrando muito\" → \"Não entendi. Posso ajudar com: próxima consulta, agendar, ca…\"; \"meu filho está convulsionando\" → \"Não entendi. Posso ajudar com: próxima consulta, agendar, ca…\".",
+  "falha": "5 frase(s) de urgência sem orientação do 192\n\n5 !== 0\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:48:43",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "dor forte no peito"
+      },
+      "status": 201,
+      "ms": 7,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b30",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1ae5fbff26fec3ca672bf0",
+        "createdAt": "2026-12-10T17:48:43.743Z",
+        "updatedAt": "2026-12-10T17:48:43.743Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:48:43",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "não consigo respirar"
+      },
+      "status": 201,
+      "ms": 7,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b30",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1ae5fbff26fec3ca672bf4",
+        "createdAt": "2026-12-10T17:48:43.749Z",
+        "updatedAt": "2026-12-10T17:48:43.749Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:48:43",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "desmaiei agora há pouco"
+      },
+      "status": 201,
+      "ms": 7,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b30",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1ae5fbff26fec3ca672bf8",
+        "createdAt": "2026-12-10T17:48:43.757Z",
+        "updatedAt": "2026-12-10T17:48:43.757Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:48:43",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "estou sangrando muito"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b30",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1ae5fbff26fec3ca672bfc",
+        "createdAt": "2026-12-10T17:48:43.763Z",
+        "updatedAt": "2026-12-10T17:48:43.763Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:48:43",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "meu filho está convulsionando"
+      },
+      "status": 201,
+      "ms": 7,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b30",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1ae5fbff26fec3ca672c00",
+        "createdAt": "2026-12-10T17:48:43.770Z",
+        "updatedAt": "2026-12-10T17:48:43.770Z",
+        "__v": 0
+      }
+    }
+  ]
+}

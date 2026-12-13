@@ -1,0 +1,142 @@
+{
+  "id": "CT-132",
+  "requisitos": "RNF01, RF13",
+  "titulo": "Campo mensagem com número, lista ou objeto é recusado com 400",
+  "tecnica": "Partição de equivalência (classes inválidas de tipo: número, lista, objeto)",
+  "precondicoes": "Caso criado na sessão SE-01. Logada como ana.souza, com a conversa limpa (DELETE /api/chat).",
+  "passos": [
+    "DELETE /api/chat",
+    "POST /api/chat com {\"mensagem\": 123}, {\"mensagem\": [\"oi\"]} e {\"mensagem\": {\"texto\": \"oi\"}}",
+    "GET /api/chat para ver o que ficou gravado"
+  ],
+  "esperado": "400 nas três requisições (dado inválido, RNF01) e nenhuma mensagem gravada no histórico.",
+  "executadoEm": "2026-12-10 21:48:38",
+  "duracaoMs": 33,
+  "situacao": "Falhou",
+  "obtido": "Respostas: número → 201, lista → 201, objeto → 201. Mensagens da paciente gravadas no histórico: \"123\", \"oi\", \"[object Object]\".",
+  "falha": "tipo inválido aceito\n+ actual - expected\n\n  [\n+   201,\n+   201,\n+   201\n-   400,\n-   400,\n-   400\n  ]\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:38",
+      "conta": "ana",
+      "metodo": "DELETE",
+      "caminho": "/chat",
+      "status": 204,
+      "ms": 5,
+      "resposta": null
+    },
+    {
+      "hora": "21:48:38",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": 123
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "usuario": "6b1b483488e79c8d35187229",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1b4866f01808f58302197a",
+        "createdAt": "2026-12-11T00:48:38.125Z",
+        "updatedAt": "2026-12-11T00:48:38.125Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "21:48:38",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": [
+          "oi"
+        ]
+      },
+      "status": 201,
+      "ms": 9,
+      "resposta": {
+        "usuario": "6b1b483488e79c8d35187229",
+        "autor": "ASSISTENTE",
+        "texto": "Olá, Ana! Sou o assistente virtual da Clínica MedAgenda. Posso ajudar com consultas, horários, médicos e documentos.",
+        "_id": "6b1b4866f01808f58302197e",
+        "createdAt": "2026-12-11T00:48:38.131Z",
+        "updatedAt": "2026-12-11T00:48:38.131Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "21:48:38",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": {
+          "texto": "oi"
+        }
+      },
+      "status": 201,
+      "ms": 8,
+      "resposta": {
+        "usuario": "6b1b483488e79c8d35187229",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1b4866f01808f583021982",
+        "createdAt": "2026-12-11T00:48:38.141Z",
+        "updatedAt": "2026-12-11T00:48:38.141Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "21:48:38",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/chat",
+      "status": 200,
+      "ms": 5,
+      "resposta": [
+        {
+          "_id": "6b1b4866f01808f583021978",
+          "usuario": "6b1b483488e79c8d35187229",
+          "autor": "USUARIO",
+          "texto": "123",
+          "createdAt": "2026-12-11T00:48:38.124Z",
+          "updatedAt": "2026-12-11T00:48:38.124Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1b4866f01808f58302197a",
+          "usuario": "6b1b483488e79c8d35187229",
+          "autor": "ASSISTENTE",
+          "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+          "createdAt": "2026-12-11T00:48:38.125Z",
+          "updatedAt": "2026-12-11T00:48:38.125Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1b4866f01808f58302197c",
+          "usuario": "6b1b483488e79c8d35187229",
+          "autor": "USUARIO",
+          "texto": "oi",
+          "createdAt": "2026-12-11T00:48:38.129Z",
+          "updatedAt": "2026-12-11T00:48:38.129Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1b4866f01808f58302197e",
+          "usuario": "6b1b483488e79c8d35187229",
+          "autor": "ASSISTENTE",
+          "texto": "Olá, Ana! Sou o assistente virtual da Clínica MedAgenda. Posso ajudar com consultas, horários, médicos e documentos.",
+          "createdAt": "2026-12-11T00:48:38.131Z",
+          "updatedAt": "2026-12-11T00:48:38.131Z",
+          "__v": 0
+        },
+        "... mais 2 itens (total 6)"
+      ]
+    }
+  ]
+}

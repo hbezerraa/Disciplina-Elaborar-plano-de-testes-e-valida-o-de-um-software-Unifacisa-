@@ -1,0 +1,47 @@
+{
+  "id": "CT-087",
+  "requisitos": "RN16",
+  "titulo": "Período sem consultas mostra total zero e taxas de 0,0%",
+  "tecnica": "Análise de valor limite (período vazio, sem divisão por zero)",
+  "precondicoes": "Logado como admin; janeiro de 2025 não tem consultas.",
+  "passos": [
+    "GET /api/relatorios/consultas?inicio=2025-01-01&fim=2025-01-31"
+  ],
+  "esperado": "200 com total 0, taxa de faltas 0 e taxa de cancelamento 0.",
+  "executadoEm": "2026-12-10 14:27:47",
+  "duracaoMs": 5,
+  "situacao": "Passou",
+  "obtido": "200; total 0; taxa de faltas 0; taxa de cancelamento 0.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:47",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/consultas?inicio=2025-01-01&fim=2025-01-31",
+      "status": 200,
+      "ms": 5,
+      "resposta": {
+        "periodo": {
+          "inicio": "2025-01-01",
+          "fim": "2025-01-31"
+        },
+        "total": 0,
+        "porStatus": {
+          "AGENDADA": 0,
+          "CONFIRMADA": 0,
+          "EM_ATENDIMENTO": 0,
+          "REALIZADA": 0,
+          "CANCELADA": 0,
+          "FALTOU": 0
+        },
+        "taxaFaltas": 0,
+        "taxaCancelamento": 0,
+        "porMedico": [],
+        "consultas": []
+      }
+    }
+  ]
+}

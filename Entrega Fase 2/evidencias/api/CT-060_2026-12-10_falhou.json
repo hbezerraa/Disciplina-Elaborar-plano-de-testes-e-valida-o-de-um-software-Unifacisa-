@@ -1,0 +1,105 @@
+{
+  "id": "CT-060",
+  "requisitos": "RN11",
+  "titulo": "Cancelar consulta com falta registrada é recusado",
+  "tecnica": "Transição de estados (Faltou → Cancelada, inválida)",
+  "precondicoes": "Consulta do médico de teste com falta registrada; logado como joana.lima.",
+  "passos": [
+    "PATCH /api/consultas/{id}/cancelar com motivo"
+  ],
+  "esperado": "422; a consulta continua FALTOU.",
+  "executadoEm": "2026-12-10 14:27:27",
+  "duracaoMs": 16541,
+  "situacao": "Falhou",
+  "obtido": "200; situação FALTOU → CANCELADA.",
+  "falha": "esperado 422, recebido 200\n\n200 !== 422\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:44",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae0fff5c56447933847ba/falta",
+      "corpo": {},
+      "status": 200,
+      "ms": 11,
+      "resposta": {
+        "_id": "6b1ae0fff5c56447933847ba",
+        "paciente": {
+          "_id": "6b1ae0fff5c56447933847b4",
+          "nome": "QA Paciente 121017264812",
+          "cpf": "781.243.308-08",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:27:42.741Z",
+        "fim": "2026-12-10T17:42:42.741Z",
+        "tipo": "PRIMEIRA",
+        "status": "FALTOU",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:27.747Z",
+        "updatedAt": "2026-12-10T17:27:44.253Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:44",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae0fff5c56447933847ba/cancelar",
+      "corpo": {
+        "motivo": "Teste de estado final"
+      },
+      "status": 200,
+      "ms": 15,
+      "resposta": {
+        "_id": "6b1ae0fff5c56447933847ba",
+        "paciente": {
+          "_id": "6b1ae0fff5c56447933847b4",
+          "nome": "QA Paciente 121017264812",
+          "cpf": "781.243.308-08",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:27:42.741Z",
+        "fim": "2026-12-10T17:42:42.741Z",
+        "tipo": "PRIMEIRA",
+        "status": "CANCELADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "Teste de estado final",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:27.747Z",
+        "updatedAt": "2026-12-10T17:27:44.264Z",
+        "__v": 0,
+        "canceladaPor": "6b1ae0b312b16e0232b2539d"
+      }
+    }
+  ]
+}

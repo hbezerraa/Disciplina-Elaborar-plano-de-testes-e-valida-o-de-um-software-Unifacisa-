@@ -1,0 +1,150 @@
+{
+  "id": "CT-105",
+  "requisitos": "Permissões (linha 7), RF07",
+  "titulo": "Matriz, linha 7 — confirmar consulta e registrar falta: admin e secretária",
+  "tecnica": "Tabela de decisão (ação × perfil)",
+  "precondicoes": "Consultas agendadas no médico de teste para pacientes QA (um deles com conta).",
+  "passos": [
+    "PATCH /api/consultas/{id}/confirmar e /falta com cada perfil"
+  ],
+  "esperado": "Administrador e secretária: 200 ao confirmar. Médico (inclusive o da consulta) e paciente (inclusive o dono): 403 ao confirmar e ao registrar falta.",
+  "executadoEm": "2026-12-10 14:27:50",
+  "duracaoMs": 357,
+  "situacao": "Passou",
+  "obtido": "Médico da consulta — confirmar: 403; Médico da consulta — registrar falta: 403; Paciente dono — confirmar: 403; Paciente dono — registrar falta: 403; Administrador — confirmar: 200; Secretária — confirmar: 200.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:50",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae116f5c5644793384c3c/confirmar",
+      "corpo": {},
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:50",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae116f5c5644793384c3c/falta",
+      "corpo": {},
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:50",
+      "conta": "qa.paciente.121017274808@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae116f5c5644793384c3c/confirmar",
+      "corpo": {},
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:50",
+      "conta": "qa.paciente.121017274808@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae116f5c5644793384c3c/falta",
+      "corpo": {},
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:50",
+      "conta": "admin",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae116f5c5644793384c12/confirmar",
+      "corpo": {},
+      "status": 200,
+      "ms": 13,
+      "resposta": {
+        "_id": "6b1ae116f5c5644793384c12",
+        "paciente": {
+          "_id": "6b1ae116f5c5644793384c04",
+          "nome": "QA Paciente 121017274807",
+          "cpf": "143.306.601-72",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-16T17:28:00.000Z",
+        "fim": "2026-12-16T17:43:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CONFIRMADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:50.373Z",
+        "updatedAt": "2026-12-10T17:27:50.473Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:50",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae116f5c5644793384c27/confirmar",
+      "corpo": {},
+      "status": 200,
+      "ms": 11,
+      "resposta": {
+        "_id": "6b1ae116f5c5644793384c27",
+        "paciente": {
+          "_id": "6b1ae116f5c5644793384c04",
+          "nome": "QA Paciente 121017274807",
+          "cpf": "143.306.601-72",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-16T17:43:00.000Z",
+        "fim": "2026-12-16T17:58:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CONFIRMADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:50.402Z",
+        "updatedAt": "2026-12-10T17:27:50.484Z",
+        "__v": 0
+      }
+    }
+  ]
+}

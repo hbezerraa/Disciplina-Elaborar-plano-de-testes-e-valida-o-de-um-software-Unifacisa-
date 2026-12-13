@@ -1,0 +1,75 @@
+{
+  "id": "CT-070",
+  "requisitos": "RN13",
+  "titulo": "Atestado com -1 dia é recusado",
+  "tecnica": "Análise de valor limite (abaixo do mínimo 0)",
+  "precondicoes": "Consulta de hoje em atendimento com o médico de teste.",
+  "passos": [
+    "PUT /api/consultas/{id}/prontuario com atestadoDias = -1"
+  ],
+  "esperado": "400 \"atestadoDias: de 0 a 15\"; nada gravado.",
+  "executadoEm": "2026-12-10 14:27:45",
+  "duracaoMs": 57,
+  "situacao": "Falhou",
+  "obtido": "200: prontuário gravado com atestadoDias = -1.",
+  "falha": "esperado 400, recebido 200\n\n200 !== 400\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:45",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae111f5c5644793384932/prontuario",
+      "corpo": {
+        "queixa": "Lombalgia",
+        "diagnostico": "Lombalgia mecânica",
+        "conduta": "Alongamento",
+        "atestadoDias": -1
+      },
+      "status": 200,
+      "ms": 7,
+      "resposta": {
+        "_id": "6b1ae111f5c5644793384932",
+        "paciente": {
+          "_id": "6b1ae111f5c5644793384928",
+          "nome": "QA Paciente 121017274503",
+          "cpf": "804.371.691-97",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:38:00.000Z",
+        "fim": "2026-12-10T17:53:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "Lombalgia",
+          "anamnese": "",
+          "diagnostico": "Lombalgia mecânica",
+          "conduta": "Alongamento",
+          "prescricao": [],
+          "atestadoDias": -1,
+          "registradoPor": "6b1ae0c0f5c56447933843ca",
+          "registradoEm": "2026-12-10T17:27:45.744Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:45.717Z",
+        "updatedAt": "2026-12-10T17:27:45.745Z",
+        "__v": 0
+      }
+    }
+  ]
+}

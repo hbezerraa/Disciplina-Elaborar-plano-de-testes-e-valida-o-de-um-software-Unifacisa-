@@ -1,0 +1,25 @@
+{
+  "id": "CT-133",
+  "requisitos": "RNF07, RF13",
+  "titulo": "Mensagem acima de 500 caracteres no assistente: a tela avisa o motivo perto do campo",
+  "tecnica": "Análise de valor limite (501 caracteres, um acima do máximo) e verificação de usabilidade",
+  "precondicoes": "Caso criado na sessão SE-01. Dados iniciais; ana.souza com a conversa limpa; Chrome 1280 × 800.",
+  "passos": [
+    "Entrar como ana.souza e abrir Assistente virtual",
+    "Digitar no campo de mensagem uma palavra de 501 letras, sem espaço, e enviar com Enter",
+    "Observar o campo, os balões e as mensagens de erro na tela; conferir na API (GET /api/chat) o que foi gravado"
+  ],
+  "esperado": "O campo não aceita mais de 500 caracteres ou, ao enviar, aparece perto do campo a mensagem \"Mensagem com no máximo 500 caracteres\"; nenhum balão fica na tela como enviado sem ter sido aceito; o texto longo não ultrapassa a largura do balão.",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 14:49:29",
+  "duracaoMs": 6037,
+  "situacao": "Falhou",
+  "obtido": "Campo com maxlength=600; aceitou 501 caracteres. Depois do Enter: 1 balão(ões) na tela; aviso do limite exibido (Mensagem com no máximo 500 caracteres), a 559 px do campo de mensagem; campo esvaziado (o texto digitado se perde); mensagens gravadas na API: 0; rolagem horizontal na conversa: sim.",
+  "falha": "aviso do limite longe do campo de mensagem (559 px, no alto da página) | balão da mensagem recusada fica na tela como se tivesse sido enviada | palavra longa estoura a largura do balão (rolagem horizontal)",
+  "observacoes": [
+    "O campo aceita até 600 caracteres, mas a API recusa acima de 500."
+  ],
+  "telas": [
+    "telas/CT-133_assistente-501-caracteres.png"
+  ]
+}

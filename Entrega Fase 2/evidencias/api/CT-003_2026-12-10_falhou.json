@@ -1,0 +1,91 @@
+{
+  "id": "CT-003",
+  "requisitos": "RN04, RF01",
+  "titulo": "Conta desativada não consegue entrar no sistema",
+  "tecnica": "Partição de equivalência (conta inativa)",
+  "precondicoes": "Dados iniciais restaurados; pedro.santos@medagenda.dev está desativado na carga inicial.",
+  "passos": [
+    "Conferir como administrador que a conta de Pedro Santos está com ativo = false",
+    "POST /api/auth/login com pedro.santos@medagenda.dev e Secretaria@2026"
+  ],
+  "esperado": "Login recusado (401 ou 403) com mensagem em português; nenhum token emitido.",
+  "executadoEm": "2026-12-10 14:26:20",
+  "duracaoMs": 157,
+  "situacao": "Falhou",
+  "obtido": "Conta de Pedro com ativo = false. Login respondeu 200 e emitiu token de sessão.",
+  "falha": "esperado 401/403, recebido 200",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:20",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/usuarios?perfil=SECRETARIA",
+      "status": 200,
+      "ms": 10,
+      "resposta": [
+        {
+          "_id": "6b1ae0b312b16e0232b2539d",
+          "nome": "Joana Lima",
+          "email": "joana.lima@medagenda.dev",
+          "perfil": "SECRETARIA",
+          "telefone": "(83) 98822-3001",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-10T17:26:11.779Z",
+          "updatedAt": "2026-12-10T17:26:11.779Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b2539f",
+          "nome": "Pedro Santos",
+          "email": "pedro.santos@medagenda.dev",
+          "perfil": "SECRETARIA",
+          "telefone": "(83) 98822-3002",
+          "ativo": false,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-10T17:26:11.781Z",
+          "updatedAt": "2026-12-10T17:26:11.781Z"
+        }
+      ]
+    },
+    {
+      "hora": "14:26:20",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "pedro.santos@medagenda.dev",
+        "senha": "Secretaria@2026"
+      },
+      "status": 200,
+      "ms": 73,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1ae0b312b16e0232b2539f",
+          "nome": "Pedro Santos",
+          "email": "pedro.santos@medagenda.dev",
+          "perfil": "SECRETARIA",
+          "telefone": "(83) 98822-3002",
+          "ativo": false,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-10T17:26:11.781Z",
+          "updatedAt": "2026-12-10T17:26:11.781Z"
+        }
+      }
+    }
+  ]
+}

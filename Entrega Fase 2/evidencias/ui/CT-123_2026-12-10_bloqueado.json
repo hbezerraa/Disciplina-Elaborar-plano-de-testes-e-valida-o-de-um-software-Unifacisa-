@@ -1,0 +1,22 @@
+{
+  "id": "CT-123",
+  "requisitos": "RNF05",
+  "titulo": "Interface no Firefox em 1280 px e 390 px de largura",
+  "tecnica": "Teste de compatibilidade por partição (navegador × largura de tela)",
+  "precondicoes": "Firefox atual instalado; dados iniciais; contas ana.souza e joana.lima.",
+  "passos": [
+    "No Firefox, com a janela em 1280 px de largura, repetir as telas do CT-122 (paciente e secretária)",
+    "Ativar o modo de design responsivo (Ctrl+Shift+M) em 390 × 844 e repetir as mesmas telas",
+    "Em 390 px, abrir o menu pelo botão ☰, escolher Minhas consultas e conferir se o menu fecha",
+    "Registrar uma captura por tela e anotar qualquer diferença em relação ao Chrome"
+  ],
+  "esperado": "Mesmo comportamento do CT-122: telas sem erro, sem rolagem horizontal e sem conteúdo cortado; menu funcionando em 390 px.",
+  "ambiente": "Firefox (não disponível no computador de testes)",
+  "executadoEm": "2026-12-10 14:35:03",
+  "duracaoMs": 0,
+  "situacao": "Bloqueado",
+  "obtido": "",
+  "falha": "Firefox não está instalado no computador de testes. O caso deve ser executado manualmente, pelos passos acima, num computador com a versão atual do Firefox.",
+  "observacoes": [],
+  "telas": []
+}

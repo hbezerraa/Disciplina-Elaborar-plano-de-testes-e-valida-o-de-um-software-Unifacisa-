@@ -1,0 +1,50 @@
+{
+  "id": "CT-016",
+  "requisitos": "RN05, RNF01",
+  "titulo": "CPF com dígitos verificadores errados é recusado",
+  "tecnica": "Partição de equivalência (classe inválida: dígito verificador)",
+  "precondicoes": "Logado como joana.lima (secretária).",
+  "passos": [
+    "POST /api/pacientes com os mesmos dados válidos, trocando o CPF por 123.456.789-00"
+  ],
+  "esperado": "400 com mensagem sobre CPF inválido; nenhuma ficha criada.",
+  "executadoEm": "2026-12-10 14:26:23",
+  "duracaoMs": 7,
+  "situacao": "Falhou",
+  "obtido": "201: ficha criada com o CPF 123.456.789-00.",
+  "falha": "esperado 400, recebido 201\n\n201 !== 400\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Paciente Ficha 12101726232",
+        "cpf": "123.456.789-00",
+        "dataNascimento": "1990-05-10",
+        "telefone": "(83) 99999-0001"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "nome": "QA Paciente Ficha 12101726232",
+        "cpf": "123.456.789-00",
+        "dataNascimento": "1990-05-10T00:00:00.000Z",
+        "sexo": "OUTRO",
+        "telefone": "(83) 99999-0001",
+        "email": "",
+        "convenio": "Particular",
+        "carteirinha": "",
+        "alergias": "",
+        "observacoes": "",
+        "_id": "6b1ae0bff5c56447933842da",
+        "createdAt": "2026-12-10T17:26:23.295Z",
+        "updatedAt": "2026-12-10T17:26:23.295Z",
+        "__v": 0
+      }
+    }
+  ]
+}

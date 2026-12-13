@@ -1,0 +1,23 @@
+Bateria de interface iniciada em 2026-12-10 14:33:51 contra http://localhost:8080
+✖ CT-118 · Login acessível: nomes, contraste, ordem de foco e uso só pelo teclado (4.1 s)
+    Tela de login: 1 texto(s) abaixo do contraste mínimo ("Rua das Acácias, 120 · Centro · Campina Grande - PB" 2.41:1)
+✖ CT-119 · Agendar consulta só pelo teclado, com nomes acessíveis, contraste e foco visível (6.8 s)
+    horário escolhido indicado só pela cor: nenhum estado selecionado exposto (aria-pressed/aria-checked ausentes)
+✖ CT-120 · Notificações acessíveis: nome do sino, contraste e marcação só pelo teclado (9.9 s)
+    o botão do sino tem nome acessível "14", que não diz a função
+✔ CT-121 · Assistente virtual acessível: nomes, contraste, região viva e uso só pelo teclado (4.4 s)
+✔ CT-122 · Interface no Chrome em 1280 px e 390 px de largura (46.4 s)
+■ CT-123 · Interface no Firefox em 1280 px e 390 px de largura (0.0 s)
+    Firefox não está instalado no computador de testes. O caso deve ser executado manualmente, pelos passos acima, num computador com a versão atual do Firefox.
+✖ CT-124 · Mensagens de erro claras e visíveis perto da ação ou do campo (9.0 s)
+    mensagem "Escolha um horário" fica fora da área visível no celular | mensagem "Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias" fica fora da área visível no celular | mensagem da ficha fica fora da área visível ao salvar | campos com erro não identificados (nome, cpf, tel) | sessão vencida leva ao login sem nenhuma explicação
+✖ CT-125 · Datas, horas e valores exibidos na interface no formato e fuso corretos (4.1 s)
+    Minhas consultas (lista) mostra "14/12/2026 13:00" em vez de "14/12/2026 10:00" | Detalhe da consulta (título) mostra "14/12/2026, 10:00" em vez de "14/12/2026 10:00" | Início (próximas consultas) mostra "14/12/2026, 10:00" em vez de "14/12/2026 10:00" | Notificações mostram "10/12/2026, 11:33", fora do formato dd/mm/aaaa hh:mm
+✖ CT-126 · Contador do sino acompanha na hora as notificações marcadas como lidas (5.5 s)
+    após marcar uma, o sino continuou em 13 (API 12) | após marcar todas, o sino continuou em 13 (API 2)
+✔ CT-127 · Duplo clique em Confirmar agendamento e recarga da página não duplicam a consulta (6.9 s)
+✖ CT-128 · Cada perfil vê na tela só o menu, as rotas e os botões que a matriz permite (38.9 s)
+    joana abriu /usuarios/novo | joana: a tela oferece a aba Financeiro, que a matriz não permite (linha 13) | secretária vê "Criar acesso ao portal", mas a matriz reserva a criação de contas ao administrador (linha 1) | helena: a tela oferece a aba Financeiro, que a matriz não permite (linha 13) | médico pode editar o próprio valor de consulta na tela (linha 15)
+
+Fim: 14:36:09. 7 falhou, 3 passou, 1 bloqueado.
+fim 14:36:09 codigo 0

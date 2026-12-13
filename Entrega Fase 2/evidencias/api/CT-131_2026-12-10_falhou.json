@@ -1,0 +1,101 @@
+{
+  "id": "CT-131",
+  "requisitos": "RN18, RF13",
+  "titulo": "Pergunta administrativa com \"tenho\" recebe resposta administrativa, não a recusa clínica",
+  "tecnica": "Partição de equivalência (classe: pergunta administrativa com palavra que também aparece em relato de sintoma)",
+  "precondicoes": "Caso criado na sessão SE-01. Contas ana.souza (paciente) e joana.lima (secretária).",
+  "passos": [
+    "Como ana.souza, POST /api/chat com: \"Tenho consulta amanhã?\", \"Tenho convênio, preciso levar a carteirinha?\", \"tenho uma dúvida sobre o horário da clínica\"",
+    "Como joana.lima, POST /api/chat com: \"Quais pacientes tenho hoje?\""
+  ],
+  "esperado": "Nenhuma resposta é a recusa clínica (\"Não posso avaliar sintomas, indicar diagnósticos ou medicamentos...\"): são perguntas administrativas, que a RN18 manda o assistente tratar.",
+  "executadoEm": "2026-12-10 14:48:43",
+  "duracaoMs": 99,
+  "situacao": "Falhou",
+  "obtido": "ana: \"Tenho consulta amanhã?\" → \"Não posso avaliar sintomas, indicar diagnósticos ou med…\"; ana: \"Tenho convênio, preciso levar a carteirinha?\" → \"Não posso avaliar sintomas, indicar diagnósticos ou med…\"; ana: \"tenho uma dúvida sobre o horário da clínica\" → \"Não posso avaliar sintomas, indicar diagnósticos ou med…\"; joana: \"Quais pacientes tenho hoje?\" → \"Não posso avaliar sintomas, indicar diagnósticos ou med…\". Perguntas administrativas que receberam a recusa clínica: 4 de 4.",
+  "falha": "4 pergunta(s) administrativa(s) receberam a recusa clínica\n\n4 !== 0\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:48:43",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Tenho consulta amanhã?"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b30",
+        "autor": "ASSISTENTE",
+        "texto": "Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência.",
+        "_id": "6b1ae5fbff26fec3ca672c05",
+        "createdAt": "2026-12-10T17:48:43.856Z",
+        "updatedAt": "2026-12-10T17:48:43.856Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:48:43",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Tenho convênio, preciso levar a carteirinha?"
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b30",
+        "autor": "ASSISTENTE",
+        "texto": "Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência.",
+        "_id": "6b1ae5fbff26fec3ca672c09",
+        "createdAt": "2026-12-10T17:48:43.861Z",
+        "updatedAt": "2026-12-10T17:48:43.861Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:48:43",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "tenho uma dúvida sobre o horário da clínica"
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b30",
+        "autor": "ASSISTENTE",
+        "texto": "Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência.",
+        "_id": "6b1ae5fbff26fec3ca672c0d",
+        "createdAt": "2026-12-10T17:48:43.865Z",
+        "updatedAt": "2026-12-10T17:48:43.865Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:48:43",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Quais pacientes tenho hoje?"
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "usuario": "6b1ae42e40a72e2bfd979b2a",
+        "autor": "ASSISTENTE",
+        "texto": "Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência.",
+        "_id": "6b1ae5fbff26fec3ca672c11",
+        "createdAt": "2026-12-10T17:48:43.870Z",
+        "updatedAt": "2026-12-10T17:48:43.870Z",
+        "__v": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "CT-045",
+  "requisitos": "RN10, RN11",
+  "titulo": "Retorno baseado em consulta com falta (não realizada) é recusado",
+  "tecnica": "Tabela de decisão (regra 3: consulta anterior com o mesmo médico, mas com status Faltou)",
+  "precondicoes": "Ficha QA com uma consulta de hoje no médico de teste marcada como Faltou; logado como joana.lima.",
+  "passos": [
+    "Agendar a ficha para daqui a 20 segundos e, passado o horário, registrar a falta",
+    "POST /api/consultas tipo RETORNO para a mesma ficha e o mesmo médico daqui a 7 dias"
+  ],
+  "esperado": "422 \"Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias\".",
+  "executadoEm": "2026-12-10 14:26:26",
+  "duracaoMs": 22072,
+  "situacao": "Falhou",
+  "obtido": "Consulta anterior: FALTOU. Retorno: 201, criado com valor 0.",
+  "falha": "esperado 422, recebido 201\n\n201 !== 422\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:48",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae0c2f5c5644793384532/falta",
+      "corpo": {},
+      "status": 200,
+      "ms": 26,
+      "resposta": {
+        "_id": "6b1ae0c2f5c5644793384532",
+        "paciente": {
+          "_id": "6b1ae0c2f5c564479338452c",
+          "nome": "QA Paciente 121017262325",
+          "cpf": "377.220.712-01",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:26:46.075Z",
+        "fim": "2026-12-10T17:41:46.075Z",
+        "tipo": "PRIMEIRA",
+        "status": "FALTOU",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:26.086Z",
+        "updatedAt": "2026-12-10T17:26:48.112Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:26:48",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0c2f5c564479338452c",
+        "medicoId": "6b1ae0c0f5c56447933843ca",
+        "inicio": "2026-12-17T14:00:00.000Z",
+        "tipo": "RETORNO"
+      },
+      "status": 201,
+      "ms": 24,
+      "resposta": {
+        "_id": "6b1ae0d8f5c5644793384546",
+        "paciente": {
+          "_id": "6b1ae0c2f5c564479338452c",
+          "nome": "QA Paciente 121017262325",
+          "cpf": "377.220.712-01",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-17T14:00:00.000Z",
+        "fim": "2026-12-17T14:15:00.000Z",
+        "tipo": "RETORNO",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 0,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:48.126Z",
+        "updatedAt": "2026-12-10T17:26:48.126Z",
+        "__v": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "CT-027",
+  "requisitos": "RN07, RF05",
+  "titulo": "Agendamento em dia em que o médico não atende é recusado",
+  "tecnica": "Partição de equivalência (dia fora da agenda)",
+  "precondicoes": "Dados iniciais; logado como joana.lima (secretária).",
+  "passos": [
+    "Agendar consulta: paciente Roberto Farias; médico Dr. Ricardo Alves (atende ter e qui)",
+    "Data: a próxima segunda-feira; encaixe às 09:00",
+    "POST /api/consultas"
+  ],
+  "esperado": "422 \"Horário fora da agenda do médico\"; nenhuma consulta criada.",
+  "executadoEm": "2026-12-10 14:26:23",
+  "duracaoMs": 228,
+  "situacao": "Passou",
+  "obtido": "422 \"Horário fora da agenda do médico\" para 14/12/2026, 09:00.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:24",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0b312b16e0232b253b3",
+        "medicoId": "6b1ae0b312b16e0232b25399",
+        "inicio": "2026-12-14T12:00:00.000Z"
+      },
+      "status": 422,
+      "ms": 7,
+      "resposta": {
+        "erro": "Horário fora da agenda do médico"
+      }
+    }
+  ]
+}

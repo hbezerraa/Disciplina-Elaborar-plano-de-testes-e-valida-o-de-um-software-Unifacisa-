@@ -1,0 +1,5 @@
+Bateria de interface iniciada em 2026-12-10 14:52:39 contra http://localhost:8080
+✖ CT-134 · Mensagem antiga do assistente mostra data e hora (dd/mm/aaaa hh:mm), não só a hora (3.1 s)
+    balão mostra "14:52" em vez de "08/12/2026 14:52": sem a data, a mensagem de outro dia parece de hoje
+
+Fim: 14:52:44. 1 falhou.

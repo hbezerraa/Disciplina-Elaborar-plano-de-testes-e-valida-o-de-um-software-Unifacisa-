@@ -1,0 +1,315 @@
+{
+  "id": "CT-082",
+  "requisitos": "RF12, RN15",
+  "titulo": "Consulta cancelada não recebe lembrete",
+  "tecnica": "Partição de equivalência (consulta cancelada dentro da janela de 24 h)",
+  "precondicoes": "Dados restaurados e API reiniciada; Fernanda Rocha Alves tem uma consulta cancelada nas próximas 24 h.",
+  "passos": [
+    "Localizar a consulta cancelada da Fernanda nas próximas 24 h",
+    "Como fernanda.rocha, listar as notificações do tipo LEMBRETE ligadas a ela"
+  ],
+  "esperado": "Nenhum lembrete para a consulta cancelada.",
+  "executadoEm": "2026-12-10 21:48:35",
+  "duracaoMs": 186,
+  "situacao": "Falhou",
+  "obtido": "Consulta cancelada de 11/12/2026, 08:30: 1 lembrete(s) — \"Você tem consulta com Dra. Helena Costa em 11/12/2026, 08:30.\".",
+  "falha": "1 lembrete(s) para consulta cancelada\n\n1 !== 0\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:35",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/consultas?data=2026-12-10",
+      "status": 200,
+      "ms": 10,
+      "resposta": [
+        {
+          "_id": "6b1b483488e79c8d351872f8",
+          "paciente": {
+            "_id": "6b1b483488e79c8d3518723b",
+            "nome": "Patrícia Gomes",
+            "cpf": "123.463.402-35",
+            "dataNascimento": "1993-04-04T15:00:00.000Z",
+            "telefone": "(83) 99901-1007",
+            "convenio": "Bem Estar Saúde",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-12-10T11:00:00.000Z",
+          "fim": "2026-12-10T11:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "Consulta de rotina",
+          "valor": 200,
+          "convenio": "Bem Estar Saúde",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.653Z",
+          "updatedAt": "2026-12-11T00:47:48.653Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d351872f9",
+          "paciente": {
+            "_id": "6b1b483488e79c8d3518723d",
+            "nome": "Thiago Barbosa",
+            "cpf": "123.464.519-08",
+            "dataNascimento": "2001-12-18T14:00:00.000Z",
+            "telefone": "(83) 99901-1008",
+            "convenio": "Particular",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-12-10T12:30:00.000Z",
+          "fim": "2026-12-10T13:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "Consulta de rotina",
+          "valor": 200,
+          "convenio": "Particular",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.653Z",
+          "updatedAt": "2026-12-11T00:47:48.653Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d351872fa",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187233",
+            "nome": "Luíza Martins Costa",
+            "cpf": "123.460.051-00",
+            "dataNascimento": "1962-01-30T15:00:00.000Z",
+            "telefone": "(83) 99901-1004",
+            "convenio": "Particular",
+            "alergias": "Penicilina"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-12-10T14:00:00.000Z",
+          "fim": "2026-12-10T14:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "Consulta de rotina",
+          "valor": 200,
+          "convenio": "Particular",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.653Z",
+          "updatedAt": "2026-12-11T00:47:48.653Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d351872fb",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187241",
+            "nome": "José Antônio Pereira",
+            "cpf": "123.466.753-34",
+            "dataNascimento": "1948-06-25T15:00:00.000Z",
+            "telefone": "(83) 99901-1010",
+            "convenio": "Bem Estar Saúde",
+            "alergias": "Ácido acetilsalicílico"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-12-10T17:30:00.000Z",
+          "fim": "2026-12-10T18:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "Consulta de rotina",
+          "valor": 200,
+          "convenio": "Bem Estar Saúde",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.653Z",
+          "updatedAt": "2026-12-11T00:47:48.653Z"
+        },
+        "... mais 9 itens (total 13)"
+      ]
+    },
+    {
+      "hora": "21:48:35",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/consultas?data=2026-12-11",
+      "status": 200,
+      "ms": 8,
+      "resposta": [
+        {
+          "_id": "6b1b483488e79c8d35187307",
+          "paciente": {
+            "_id": "6b1b483488e79c8d3518722b",
+            "nome": "Carlos Eduardo Lima",
+            "cpf": "123.457.817-42",
+            "dataNascimento": "1978-11-02T15:00:00.000Z",
+            "telefone": "(83) 99901-1002",
+            "convenio": "Particular",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-12-11T11:00:00.000Z",
+          "fim": "2026-12-11T11:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "CONFIRMADA",
+          "motivo": "Renovação de receita",
+          "valor": 200,
+          "convenio": "Particular",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.654Z",
+          "updatedAt": "2026-12-11T00:47:50.785Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d35187308",
+          "paciente": {
+            "_id": "6b1b483488e79c8d3518722f",
+            "nome": "Fernanda Rocha Alves",
+            "cpf": "123.458.934-60",
+            "dataNascimento": "1985-07-21T15:00:00.000Z",
+            "telefone": "(83) 99901-1003",
+            "convenio": "Plano Saúde Vida",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-12-11T11:30:00.000Z",
+          "fim": "2026-12-11T12:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "CANCELADA",
+          "motivo": "Exame admissional",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "canceladaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "Paciente remarcou",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.654Z",
+          "updatedAt": "2026-12-11T00:47:50.790Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d35187302",
+          "paciente": {
+            "_id": "6b1b483488e79c8d3518723f",
+            "nome": "Helena Vitória Ramos",
+            "cpf": "123.465.636-17",
+            "dataNascimento": "2021-08-01T15:00:00.000Z",
+            "telefone": "(83) 99901-1009",
+            "convenio": "Bem Estar Saúde",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d35187221",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-12-11T16:40:00.000Z",
+          "fim": "2026-12-11T17:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "AGENDADA",
+          "motivo": "Puericultura",
+          "valor": 250,
+          "convenio": "Bem Estar Saúde",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.654Z",
+          "updatedAt": "2026-12-11T00:47:50.775Z"
+        },
+        {
+          "_id": "6b1b4862f01808f5830217c6",
+          "paciente": {
+            "_id": "6b1b4862f01808f5830217bb",
+            "nome": "QA Paciente 121100481606",
+            "cpf": "235.797.665-97",
+            "dataNascimento": "1992-04-15T00:00:00.000Z",
+            "telefone": "(83) 99876-5432",
+            "convenio": "Particular",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b483af01808f583021695",
+            "nome": "Dra. QA Agenda Ampla",
+            "crm": "CRM/PB 99001",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-12-12T00:48:04.124Z",
+          "fim": "2026-12-12T01:03:04.124Z",
+          "tipo": "PRIMEIRA",
+          "status": "CANCELADA",
+          "motivo": "",
+          "valor": 180,
+          "convenio": "Particular",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "Não poderei comparecer",
+          "lembreteEnviado": false,
+          "createdAt": "2026-12-11T00:48:34.137Z",
+          "updatedAt": "2026-12-11T00:48:34.226Z",
+          "__v": 0,
+          "canceladaPor": "6b1b4862f01808f5830217c0"
+        },
+        "... mais 1 itens (total 5)"
+      ]
+    },
+    {
+      "hora": "21:48:35",
+      "conta": "fernanda",
+      "metodo": "GET",
+      "caminho": "/notificacoes",
+      "status": 200,
+      "ms": 5,
+      "resposta": [
+        {
+          "_id": "6b1b4836f01808f583021621",
+          "usuario": "6b1b483488e79c8d35187231",
+          "tipo": "LEMBRETE",
+          "titulo": "Lembrete de consulta",
+          "mensagem": "Você tem consulta com Dra. Helena Costa em 11/12/2026, 08:30.",
+          "lida": false,
+          "consulta": "6b1b483488e79c8d35187308",
+          "createdAt": "2026-12-11T00:47:50.789Z",
+          "updatedAt": "2026-12-11T00:47:50.789Z",
+          "__v": 0
+        }
+      ]
+    }
+  ]
+}

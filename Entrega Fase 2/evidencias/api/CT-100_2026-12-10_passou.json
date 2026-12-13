@@ -1,0 +1,239 @@
+{
+  "id": "CT-100",
+  "requisitos": "Permissões (linha 2), RF02",
+  "titulo": "Matriz, linha 2 — editar, ativar/desativar contas e redefinir senha: só o administrador",
+  "tecnica": "Tabela de decisão (ação × perfil)",
+  "precondicoes": "Tokens dos quatro perfis; secretária QA criada pelo administrador.",
+  "passos": [
+    "PUT /api/usuarios/{id}, PATCH /api/usuarios/{id}/ativo e POST /api/usuarios/{id}/senha com cada perfil"
+  ],
+  "esperado": "Administrador: 200, 200 e 204. Demais perfis: 403 nas três ações.",
+  "executadoEm": "2026-12-10 14:27:49",
+  "duracaoMs": 187,
+  "situacao": "Passou",
+  "obtido": "Secretária — editar: 403; Secretária — desativar: 403; Secretária — redefinir senha: 403; Médico — editar: 403; Médico — desativar: 403; Médico — redefinir senha: 403; Paciente — editar: 403; Paciente — desativar: 403; Paciente — redefinir senha: 403; Administrador — editar: 200; Administrador — desativar: 200; Administrador — redefinir senha: 204.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:49",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Secretária Matriz",
+        "email": "qa.matriz.12101727486@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 201,
+      "ms": 75,
+      "resposta": {
+        "nome": "QA Secretária Matriz",
+        "email": "qa.matriz.12101727486@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "_id": "6b1ae115f5c5644793384b6e",
+        "agenda": [],
+        "createdAt": "2026-12-10T17:27:49.320Z",
+        "updatedAt": "2026-12-10T17:27:49.320Z"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "joana",
+      "metodo": "PUT",
+      "caminho": "/usuarios/6b1ae115f5c5644793384b6e",
+      "corpo": {
+        "telefone": "(83) 98888-0000"
+      },
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/usuarios/6b1ae115f5c5644793384b6e/ativo",
+      "corpo": {
+        "ativo": false
+      },
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/usuarios/6b1ae115f5c5644793384b6e/senha",
+      "corpo": {
+        "novaSenha": "Redefinida2026"
+      },
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "helena",
+      "metodo": "PUT",
+      "caminho": "/usuarios/6b1ae115f5c5644793384b6e",
+      "corpo": {
+        "telefone": "(83) 98888-0000"
+      },
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "helena",
+      "metodo": "PATCH",
+      "caminho": "/usuarios/6b1ae115f5c5644793384b6e/ativo",
+      "corpo": {
+        "ativo": false
+      },
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "helena",
+      "metodo": "POST",
+      "caminho": "/usuarios/6b1ae115f5c5644793384b6e/senha",
+      "corpo": {
+        "novaSenha": "Redefinida2026"
+      },
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "ana",
+      "metodo": "PUT",
+      "caminho": "/usuarios/6b1ae115f5c5644793384b6e",
+      "corpo": {
+        "telefone": "(83) 98888-0000"
+      },
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "ana",
+      "metodo": "PATCH",
+      "caminho": "/usuarios/6b1ae115f5c5644793384b6e/ativo",
+      "corpo": {
+        "ativo": false
+      },
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/usuarios/6b1ae115f5c5644793384b6e/senha",
+      "corpo": {
+        "novaSenha": "Redefinida2026"
+      },
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "admin",
+      "metodo": "PUT",
+      "caminho": "/usuarios/6b1ae115f5c5644793384b6e",
+      "corpo": {
+        "telefone": "(83) 98888-0000"
+      },
+      "status": 200,
+      "ms": 9,
+      "resposta": {
+        "_id": "6b1ae115f5c5644793384b6e",
+        "nome": "QA Secretária Matriz",
+        "email": "qa.matriz.12101727486@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "(83) 98888-0000",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "agenda": [],
+        "createdAt": "2026-12-10T17:27:49.320Z",
+        "updatedAt": "2026-12-10T17:27:49.352Z"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "admin",
+      "metodo": "PATCH",
+      "caminho": "/usuarios/6b1ae115f5c5644793384b6e/ativo",
+      "corpo": {
+        "ativo": false
+      },
+      "status": 200,
+      "ms": 5,
+      "resposta": {
+        "_id": "6b1ae115f5c5644793384b6e",
+        "nome": "QA Secretária Matriz",
+        "email": "qa.matriz.12101727486@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "(83) 98888-0000",
+        "ativo": false,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "agenda": [],
+        "createdAt": "2026-12-10T17:27:49.320Z",
+        "updatedAt": "2026-12-10T17:27:49.357Z"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios/6b1ae115f5c5644793384b6e/senha",
+      "corpo": {
+        "novaSenha": "Redefinida2026"
+      },
+      "status": 204,
+      "ms": 74,
+      "resposta": null
+    }
+  ]
+}

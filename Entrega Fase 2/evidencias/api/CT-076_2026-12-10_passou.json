@@ -1,0 +1,43 @@
+{
+  "id": "CT-076",
+  "requisitos": "RN14, RF09",
+  "titulo": "Consulta realizada sem prescrição e sem dias de atestado não gera receita nem atestado",
+  "tecnica": "Tabela de decisão (realizada × sem prescrição × 0 dias)",
+  "precondicoes": "Consulta realizada hoje no médico de teste com prescrição vazia e 0 dias de atestado.",
+  "passos": [
+    "GET /api/consultas/{id}/receita.pdf como o médico da consulta",
+    "GET /api/consultas/{id}/atestado.pdf"
+  ],
+  "esperado": "Receita: 404 \"Consulta sem prescrição\". Atestado: 404 \"Consulta sem atestado\". Nenhum PDF gerado.",
+  "executadoEm": "2026-12-10 14:27:46",
+  "duracaoMs": 88,
+  "situacao": "Passou",
+  "obtido": "Consulta REALIZADA. Receita: 404 \"Consulta sem prescrição\". Atestado: 404 \"Consulta sem atestado\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:46",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1ae112f5c56447933849e8/receita.pdf",
+      "status": 404,
+      "ms": 7,
+      "resposta": {
+        "erro": "Consulta sem prescrição"
+      }
+    },
+    {
+      "hora": "14:27:46",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1ae112f5c56447933849e8/atestado.pdf",
+      "status": 404,
+      "ms": 6,
+      "resposta": {
+        "erro": "Consulta sem atestado"
+      }
+    }
+  ]
+}

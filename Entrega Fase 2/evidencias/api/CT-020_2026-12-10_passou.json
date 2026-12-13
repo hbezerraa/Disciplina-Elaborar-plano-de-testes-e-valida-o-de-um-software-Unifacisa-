@@ -1,0 +1,81 @@
+{
+  "id": "CT-020",
+  "requisitos": "RN05",
+  "titulo": "Nome do paciente com 3 ou 120 caracteres é aceito",
+  "tecnica": "Análise de valor limite (nos limites 3 e 120)",
+  "precondicoes": "Logado como joana.lima.",
+  "passos": [
+    "POST /api/pacientes com nome \"Bia\" (3 caracteres)",
+    "POST /api/pacientes com nome de 120 caracteres"
+  ],
+  "esperado": "201 nos dois casos.",
+  "executadoEm": "2026-12-10 14:26:23",
+  "duracaoMs": 13,
+  "situacao": "Passou",
+  "obtido": "3 caracteres: 201. 120 caracteres: 201.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "Bia",
+        "cpf": "693.454.368-80",
+        "dataNascimento": "1990-05-10",
+        "telefone": "(83) 99999-0001"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "nome": "Bia",
+        "cpf": "693.454.368-80",
+        "dataNascimento": "1990-05-10T00:00:00.000Z",
+        "sexo": "OUTRO",
+        "telefone": "(83) 99999-0001",
+        "email": "",
+        "convenio": "Particular",
+        "carteirinha": "",
+        "alergias": "",
+        "observacoes": "",
+        "_id": "6b1ae0bff5c56447933842e0",
+        "createdAt": "2026-12-10T17:26:23.336Z",
+        "updatedAt": "2026-12-10T17:26:23.336Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+        "cpf": "919.263.582-28",
+        "dataNascimento": "1990-05-10",
+        "telefone": "(83) 99999-0001"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "nome": "QA yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+        "cpf": "919.263.582-28",
+        "dataNascimento": "1990-05-10T00:00:00.000Z",
+        "sexo": "OUTRO",
+        "telefone": "(83) 99999-0001",
+        "email": "",
+        "convenio": "Particular",
+        "carteirinha": "",
+        "alergias": "",
+        "observacoes": "",
+        "_id": "6b1ae0bff5c56447933842e2",
+        "createdAt": "2026-12-10T17:26:23.342Z",
+        "updatedAt": "2026-12-10T17:26:23.342Z",
+        "__v": 0
+      }
+    }
+  ]
+}

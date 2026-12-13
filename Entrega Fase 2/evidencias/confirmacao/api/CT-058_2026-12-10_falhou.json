@@ -1,0 +1,78 @@
+{
+  "id": "CT-058",
+  "requisitos": "RN11, RF07",
+  "titulo": "Cancelar consulta já realizada é recusado",
+  "tecnica": "Transição de estados (Realizada → Cancelada, inválida)",
+  "precondicoes": "Consulta realizada hoje no médico de teste; logado como joana.lima.",
+  "passos": [
+    "PATCH /api/consultas/{id}/cancelar com motivo"
+  ],
+  "esperado": "422; a consulta continua REALIZADA (estado final).",
+  "executadoEm": "2026-12-10 21:48:17",
+  "duracaoMs": 97,
+  "situacao": "Falhou",
+  "obtido": "200; situação REALIZADA → CANCELADA.",
+  "falha": "esperado 422, recebido 200\n\n200 !== 422\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:17",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1b4851f01808f583021719/cancelar",
+      "corpo": {
+        "motivo": "Teste de estado final"
+      },
+      "status": 200,
+      "ms": 14,
+      "resposta": {
+        "_id": "6b1b4851f01808f583021719",
+        "paciente": {
+          "_id": "6b1b4851f01808f58302170e",
+          "nome": "QA Paciente 121100481602",
+          "cpf": "451.935.807-85",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1b483af01808f583021695",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-11T00:54:00.000Z",
+        "fim": "2026-12-11T01:09:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CANCELADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1b483488e79c8d35187223",
+        "motivoCancelamento": "Teste de estado final",
+        "prontuario": {
+          "queixa": "Dor de garganta há dois dias",
+          "anamnese": "Sem febre. Nega alergias além das registradas.",
+          "diagnostico": "Faringite viral",
+          "conduta": "Hidratação e repouso",
+          "prescricao": [
+            {
+              "medicamento": "Paracetamol 500 mg",
+              "posologia": "1 comprimido de 6/6 h se dor, por até 3 dias"
+            }
+          ],
+          "atestadoDias": 2,
+          "registradoPor": "6b1b483af01808f583021695",
+          "registradoEm": "2026-12-11T00:48:17.305Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-11T00:48:17.269Z",
+        "updatedAt": "2026-12-11T00:48:17.328Z",
+        "__v": 0,
+        "canceladaPor": "6b1b483488e79c8d35187223"
+      }
+    }
+  ]
+}

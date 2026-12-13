@@ -1,0 +1,65 @@
+{
+  "id": "CT-028",
+  "requisitos": "RN07, RF05",
+  "titulo": "Agendamento em data e hora passadas é recusado",
+  "tecnica": "Partição de equivalência (data no passado)",
+  "precondicoes": "Logado como joana.lima; ficha QA.",
+  "passos": [
+    "POST /api/consultas para a Dra. Helena Costa no último dia útil anterior a hoje, às 10:10"
+  ],
+  "esperado": "422 informando que a consulta deve ser em data e hora futuras; nenhuma consulta criada.",
+  "executadoEm": "2026-12-10 21:47:54",
+  "duracaoMs": 231,
+  "situacao": "Falhou",
+  "obtido": "201 (consulta criada para 09/12/2026, 10:10, status AGENDADA).",
+  "falha": "esperado 422, recebido 201\n\n201 !== 422\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:47:54",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1b483af01808f58302164d",
+        "medicoId": "6b1b483488e79c8d3518721d",
+        "inicio": "2026-12-09T13:10:00.000Z"
+      },
+      "status": 201,
+      "ms": 23,
+      "resposta": {
+        "_id": "6b1b483af01808f583021654",
+        "paciente": {
+          "_id": "6b1b483af01808f58302164d",
+          "nome": "QA Paciente 121100475401",
+          "cpf": "681.829.165-18",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1b483488e79c8d3518721d",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-09T13:10:00.000Z",
+        "fim": "2026-12-09T13:40:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 200,
+        "convenio": "Particular",
+        "criadaPor": "6b1b483488e79c8d35187223",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-11T00:47:54.220Z",
+        "updatedAt": "2026-12-11T00:47:54.220Z",
+        "__v": 0
+      }
+    }
+  ]
+}

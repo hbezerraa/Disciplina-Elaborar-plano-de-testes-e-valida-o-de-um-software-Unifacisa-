@@ -1,0 +1,202 @@
+{
+  "id": "CT-044",
+  "requisitos": "RN10, RF05",
+  "titulo": "Retorno com consulta realizada com o mesmo médico nos últimos 30 dias é gratuito",
+  "tecnica": "Tabela de decisão (regra 1: realizada = sim, dentro de 30 dias = sim)",
+  "precondicoes": "Dados iniciais: Miguel Duarte Neves teve consulta realizada com a Dra. Marina Duarte há menos de 30 dias; logado como joana.lima.",
+  "passos": [
+    "Conferir a consulta realizada do Miguel com a Dra. Marina",
+    "POST /api/consultas tipo RETORNO para Miguel com a Dra. Marina no próximo dia de atendimento, às 17:00"
+  ],
+  "esperado": "201 com tipo RETORNO e valor 0 (R$ 0,00).",
+  "executadoEm": "2026-12-10 14:26:25",
+  "duracaoMs": 113,
+  "situacao": "Passou",
+  "obtido": "Última consulta realizada com a Dra. Marina: 07/12/2026, 16:40. Retorno em 11/12/2026, 17:00: 201, tipo RETORNO, valor 0.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:26",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/consultas?pacienteId=6b1ae0b312b16e0232b253b1&medicoId=6b1ae0b312b16e0232b2539b&status=REALIZADA",
+      "status": 200,
+      "ms": 11,
+      "resposta": [
+        {
+          "_id": "6b1ae0b312b16e0232b253c5",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253b1",
+            "nome": "Miguel Duarte Neves",
+            "cpf": "123.461.168-66",
+            "dataNascimento": "2019-05-09T15:00:00.000Z",
+            "telefone": "(83) 99901-1005",
+            "convenio": "Plano Saúde Vida",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b2539b",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-10-14T18:40:00.000Z",
+          "fim": "2026-10-14T19:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 250,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.958Z",
+          "updatedAt": "2026-12-10T17:26:11.958Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253d6",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253b1",
+            "nome": "Miguel Duarte Neves",
+            "cpf": "123.461.168-66",
+            "dataNascimento": "2019-05-09T15:00:00.000Z",
+            "telefone": "(83) 99901-1005",
+            "convenio": "Plano Saúde Vida",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b2539b",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-10-19T17:00:00.000Z",
+          "fim": "2026-10-19T17:20:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 250,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.958Z",
+          "updatedAt": "2026-12-10T17:26:11.958Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253d4",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253b1",
+            "nome": "Miguel Duarte Neves",
+            "cpf": "123.461.168-66",
+            "dataNascimento": "2019-05-09T15:00:00.000Z",
+            "telefone": "(83) 99901-1005",
+            "convenio": "Plano Saúde Vida",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b2539b",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-10-19T19:40:00.000Z",
+          "fim": "2026-10-19T20:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 250,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.958Z",
+          "updatedAt": "2026-12-10T17:26:11.958Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253dd",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253b1",
+            "nome": "Miguel Duarte Neves",
+            "cpf": "123.461.168-66",
+            "dataNascimento": "2019-05-09T15:00:00.000Z",
+            "telefone": "(83) 99901-1005",
+            "convenio": "Plano Saúde Vida",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b2539b",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-10-21T18:00:00.000Z",
+          "fim": "2026-10-21T18:20:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 250,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.959Z",
+          "updatedAt": "2026-12-10T17:26:11.959Z"
+        },
+        "... mais 19 itens (total 23)"
+      ]
+    },
+    {
+      "hora": "14:26:26",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0b312b16e0232b253b1",
+        "medicoId": "6b1ae0b312b16e0232b2539b",
+        "inicio": "2026-12-11T20:00:00.000Z",
+        "tipo": "RETORNO"
+      },
+      "status": 201,
+      "ms": 19,
+      "resposta": {
+        "_id": "6b1ae0c2f5c5644793384520",
+        "paciente": {
+          "_id": "6b1ae0b312b16e0232b253b1",
+          "nome": "Miguel Duarte Neves",
+          "cpf": "123.461.168-66",
+          "dataNascimento": "2019-05-09T15:00:00.000Z",
+          "telefone": "(83) 99901-1005",
+          "convenio": "Plano Saúde Vida",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0b312b16e0232b2539b",
+          "nome": "Dra. Marina Duarte",
+          "crm": "CRM/PB 30789",
+          "especialidade": "Pediatria"
+        },
+        "inicio": "2026-12-11T20:00:00.000Z",
+        "fim": "2026-12-11T20:20:00.000Z",
+        "tipo": "RETORNO",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 0,
+        "convenio": "Plano Saúde Vida",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:26.053Z",
+        "updatedAt": "2026-12-10T17:26:26.053Z",
+        "__v": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+✖ CT-144 · Relatório de um único dia (início igual ao fim) traz as consultas daquele dia (198.778ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 303.2481
+
+✖ failing tests:
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-144 · Relatório de um único dia (início igual ao fim) traz as consultas daquele dia (198.778ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 4
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/11-casos-das-sessoes.test.mjs:230:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

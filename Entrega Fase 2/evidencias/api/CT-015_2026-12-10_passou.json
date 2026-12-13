@@ -1,0 +1,50 @@
+{
+  "id": "CT-015",
+  "requisitos": "RN05, RF03",
+  "titulo": "Ficha com CPF válido e ainda não cadastrado é criada",
+  "tecnica": "Partição de equivalência (classe válida)",
+  "precondicoes": "Dados iniciais restaurados; logado como joana.lima (secretária).",
+  "passos": [
+    "POST /api/pacientes com nome QA, CPF 123.456.789-09, nascimento 10/05/1990 e telefone (83) 99999-0001, sem informar convênio"
+  ],
+  "esperado": "201 com a ficha criada, CPF no formato 123.456.789-09 e convênio \"Particular\" (padrão).",
+  "executadoEm": "2026-12-10 14:26:23",
+  "duracaoMs": 130,
+  "situacao": "Passou",
+  "obtido": "201; CPF gravado 123.456.789-09; convênio \"Particular\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Paciente Ficha 12101726231",
+        "cpf": "123.456.789-09",
+        "dataNascimento": "1990-05-10",
+        "telefone": "(83) 99999-0001"
+      },
+      "status": 201,
+      "ms": 9,
+      "resposta": {
+        "nome": "QA Paciente Ficha 12101726231",
+        "cpf": "123.456.789-09",
+        "dataNascimento": "1990-05-10T00:00:00.000Z",
+        "sexo": "OUTRO",
+        "telefone": "(83) 99999-0001",
+        "email": "",
+        "convenio": "Particular",
+        "carteirinha": "",
+        "alergias": "",
+        "observacoes": "",
+        "_id": "6b1ae0bff5c56447933842d8",
+        "createdAt": "2026-12-10T17:26:23.285Z",
+        "updatedAt": "2026-12-10T17:26:23.285Z",
+        "__v": 0
+      }
+    }
+  ]
+}

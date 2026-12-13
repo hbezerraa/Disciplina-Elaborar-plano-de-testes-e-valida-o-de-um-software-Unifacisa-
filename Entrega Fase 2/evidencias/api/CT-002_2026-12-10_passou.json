@@ -1,0 +1,67 @@
+{
+  "id": "CT-002",
+  "requisitos": "RF01, RNF01, RNF02",
+  "titulo": "Login com senha errada, e-mail inexistente ou senha vazia é recusado",
+  "tecnica": "Partição de equivalência (classes inválidas)",
+  "precondicoes": "Dados iniciais restaurados.",
+  "passos": [
+    "POST /api/auth/login com ana.souza@email.dev e senha Errada@2026",
+    "POST /api/auth/login com nao.existe@medagenda.dev e senha Paciente@2026",
+    "POST /api/auth/login com ana.souza@email.dev e senha vazia"
+  ],
+  "esperado": "401 \"E-mail ou senha inválidos\" nos dois primeiros (mesma mensagem, sem dizer qual dado está errado) e 400 \"Informe e-mail e senha\" no terceiro; nenhum token.",
+  "executadoEm": "2026-12-10 14:26:20",
+  "duracaoMs": 80,
+  "situacao": "Passou",
+  "obtido": "Senha errada: 401 \"E-mail ou senha inválidos\". E-mail inexistente: 401 \"E-mail ou senha inválidos\". Senha vazia: 400 \"Informe e-mail e senha\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:20",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "ana.souza@email.dev",
+        "senha": "Errada@2026"
+      },
+      "status": 401,
+      "ms": 73,
+      "resposta": {
+        "erro": "E-mail ou senha inválidos"
+      }
+    },
+    {
+      "hora": "14:26:20",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "nao.existe@medagenda.dev",
+        "senha": "Paciente@2026"
+      },
+      "status": 401,
+      "ms": 5,
+      "resposta": {
+        "erro": "E-mail ou senha inválidos"
+      }
+    },
+    {
+      "hora": "14:26:20",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "ana.souza@email.dev",
+        "senha": ""
+      },
+      "status": 400,
+      "ms": 2,
+      "resposta": {
+        "erro": "Informe e-mail e senha"
+      }
+    }
+  ]
+}

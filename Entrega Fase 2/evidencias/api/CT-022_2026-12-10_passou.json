@@ -1,0 +1,61 @@
+{
+  "id": "CT-022",
+  "requisitos": "RN05",
+  "titulo": "Telefone fora do formato (83) 99999-9999 é recusado",
+  "tecnica": "Partição de equivalência (telefone inválido)",
+  "precondicoes": "Logado como joana.lima.",
+  "passos": [
+    "POST /api/pacientes com telefone 123",
+    "POST /api/pacientes com telefone (83) 9999"
+  ],
+  "esperado": "400 nos dois casos, com a mensagem \"telefone: formato (83) 99999-9999\".",
+  "executadoEm": "2026-12-10 14:26:23",
+  "duracaoMs": 7,
+  "situacao": "Passou",
+  "obtido": "\"123\": 400. \"(83) 9999\": 400.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Paciente Ficha 121017262312",
+        "cpf": "559.958.025-34",
+        "dataNascimento": "1990-05-10",
+        "telefone": "123"
+      },
+      "status": 400,
+      "ms": 4,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "telefone: formato (83) 99999-9999"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Paciente Ficha 121017262313",
+        "cpf": "025.871.755-69",
+        "dataNascimento": "1990-05-10",
+        "telefone": "(83) 9999"
+      },
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "telefone: formato (83) 99999-9999"
+        ]
+      }
+    }
+  ]
+}

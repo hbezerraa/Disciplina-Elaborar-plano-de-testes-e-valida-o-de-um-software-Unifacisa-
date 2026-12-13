@@ -1,0 +1,35 @@
+﻿Seed iniciado: 2026-12-10 09:30:42
+
+> medagenda-api@1.0.0 seed
+> node src/seed.js
+
+Seed: 3 médicos, 10 pacientes, 198 consultas
+JMeter iniciado: 2026-12-10 09:30:49
+09:30:50 Creating summariser <summary>
+09:30:50 Created the tree successfully using carga.jmx
+09:30:50 Starting standalone test @ 2026 Dec 10 09:30:50 GMT-03:00 (1796905850709)
+09:30:50 Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+09:31:00 summary +     16 in 00:00:10 =    1.7/s Avg:    47 Min:     6 Max:    97 Err:     0 (0.00%) Active: 8 Started: 8 Finished: 0
+09:31:30 summary +    296 in 00:00:30 =   10.0/s Avg:    22 Min:     4 Max:   132 Err:     0 (0.00%) Active: 33 Started: 33 Finished: 0
+09:31:30 summary =    312 in 00:00:39 =    8.0/s Avg:    24 Min:     4 Max:   132 Err:     0 (0.00%)
+09:32:00 summary +    653 in 00:00:30 =   21.8/s Avg:    14 Min:     3 Max:    95 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+09:32:00 summary =    965 in 00:01:09 =   13.9/s Avg:    17 Min:     3 Max:   132 Err:     0 (0.00%)
+09:32:30 summary +    736 in 00:00:30 =   24.5/s Avg:     7 Min:     3 Max:    33 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+09:32:30 summary =   1701 in 00:01:39 =   17.1/s Avg:    13 Min:     3 Max:   132 Err:     0 (0.00%)
+09:33:00 summary +    748 in 00:00:30 =   25.0/s Avg:     7 Min:     3 Max:    20 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+09:33:00 summary =   2449 in 00:02:09 =   18.9/s Avg:    11 Min:     3 Max:   132 Err:     0 (0.00%)
+09:33:30 summary +    730 in 00:00:30 =   24.4/s Avg:     7 Min:     3 Max:    29 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+09:33:30 summary =   3179 in 00:02:39 =   20.0/s Avg:    10 Min:     3 Max:   132 Err:     0 (0.00%)
+09:34:00 summary +    748 in 00:00:30 =   24.9/s Avg:     7 Min:     3 Max:    24 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+09:34:00 summary =   3927 in 00:03:09 =   20.7/s Avg:    10 Min:     3 Max:   132 Err:     0 (0.00%)
+09:34:30 summary +    751 in 00:00:30 =   25.0/s Avg:     6 Min:     2 Max:    20 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+09:34:30 summary =   4678 in 00:03:39 =   21.3/s Avg:     9 Min:     2 Max:   132 Err:     0 (0.00%)
+09:35:00 summary +    759 in 00:00:30 =   25.3/s Avg:     6 Min:     2 Max:    45 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+09:35:00 summary =   5437 in 00:04:09 =   21.8/s Avg:     8 Min:     2 Max:   132 Err:     0 (0.00%)
+09:35:30 summary +    757 in 00:00:30 =   25.2/s Avg:     5 Min:     2 Max:    24 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+09:35:30 summary =   6194 in 00:04:39 =   22.2/s Avg:     8 Min:     2 Max:   132 Err:     0 (0.00%)
+09:35:50 summary +    514 in 00:00:21 =   24.8/s Avg:     6 Min:     3 Max:    46 Err:     0 (0.00%) Active: 0 Started: 50 Finished: 50
+09:35:50 summary =   6708 in 00:05:00 =   22.4/s Avg:     8 Min:     2 Max:   132 Err:     0 (0.00%)
+09:35:50 Tidying up ...    @ 2026 Dec 10 09:35:50 GMT-03:00 (1796906150812)
+09:35:51 ... end of run
+JMeter terminou: 2026-12-10 09:35:53

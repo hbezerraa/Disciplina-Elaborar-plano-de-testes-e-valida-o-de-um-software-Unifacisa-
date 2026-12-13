@@ -1,0 +1,24 @@
+{
+  "id": "CT-138",
+  "requisitos": "RNF07, RF13",
+  "titulo": "Ao abrir o assistente com o servidor fora do ar, a tela avisa a falha em vez de mostrar a conversa vazia",
+  "tecnica": "Suposição de erro (falha do servidor ao carregar a tela)",
+  "precondicoes": "Caso criado na sessão SE-01. Dados iniciais (Ana tem conversa gravada); Chrome 1280 × 800; permissão para parar e subir o contêiner medagenda-api-1 (ambiente local de teste).",
+  "passos": [
+    "Entrar como ana.souza e conferir pela API que a conversa dela tem mensagens",
+    "Parar o contêiner da API (docker stop medagenda-api-1)",
+    "Abrir o endereço /assistente e observar a tela por 25 segundos",
+    "Subir o contêiner da API de novo (docker start medagenda-api-1)"
+  ],
+  "esperado": "A tela informa, em português, que não foi possível carregar a conversa (por exemplo, \"Não foi possível carregar a conversa. Tente de novo em instantes.\") e não mostra o convite de conversa vazia (\"Comece com uma das sugestões abaixo.\") para quem já tem histórico.",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 15:11:46",
+  "duracaoMs": 29844,
+  "situacao": "Falhou",
+  "obtido": "Conversa da Ana na API antes do caso: 50 mensagens. Com a API parada, 25 s depois de abrir /assistente: aviso exibido nenhum; 0 balões na tela; convite de conversa vazia exibido (\"Comece com uma das sugestões abaixo.\"). API de volta 27 s depois do início do caso.",
+  "falha": "nenhum aviso de falha ao carregar a conversa | tela mostra a conversa como vazia (\"Comece com uma das sugestões abaixo.\") para quem tem 50 mensagens",
+  "observacoes": [],
+  "telas": [
+    "telas/CT-138_assistente-aberto-com-servidor-fora.png"
+  ]
+}

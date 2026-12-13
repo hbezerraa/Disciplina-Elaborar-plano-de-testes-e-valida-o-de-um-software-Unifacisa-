@@ -1,0 +1,180 @@
+{
+  "id": "CT-106",
+  "requisitos": "Permissões (linha 8), RF07, RN12",
+  "titulo": "Matriz, linha 8 — cancelar: admin e secretária; paciente só as próprias; médico não",
+  "tecnica": "Tabela de decisão (ação × perfil)",
+  "precondicoes": "Consultas no médico de teste daqui a 7 dias; dois pacientes QA com conta.",
+  "passos": [
+    "PATCH /api/consultas/{id}/cancelar com cada perfil, com motivo"
+  ],
+  "esperado": "Administrador, secretária e paciente dono: 200. Médico da consulta: 403. Paciente que não é o dono: 403.",
+  "executadoEm": "2026-12-10 14:27:50",
+  "duracaoMs": 439,
+  "situacao": "Passou",
+  "obtido": "Médico da consulta — cancelar: 403; Paciente que não é o dono — cancelar: 403; Paciente dono — cancelar: 200; Administrador — cancelar: 200; Secretária — cancelar: 200.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:50",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae116f5c5644793384ca0/cancelar",
+      "corpo": {
+        "motivo": "Teste da matriz de permissões"
+      },
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:50",
+      "conta": "qa.paciente.121017274812@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae116f5c5644793384ca0/cancelar",
+      "corpo": {
+        "motivo": "Teste da matriz de permissões"
+      },
+      "status": 403,
+      "ms": 6,
+      "resposta": {
+        "erro": "Consulta de outro paciente ou médico"
+      }
+    },
+    {
+      "hora": "14:27:50",
+      "conta": "qa.paciente.121017274810@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae116f5c5644793384ca0/cancelar",
+      "corpo": {
+        "motivo": "Teste da matriz de permissões"
+      },
+      "status": 200,
+      "ms": 11,
+      "resposta": {
+        "_id": "6b1ae116f5c5644793384ca0",
+        "paciente": {
+          "_id": "6b1ae116f5c5644793384c5e",
+          "nome": "QA Paciente 121017274809",
+          "cpf": "286.599.174-13",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-17T17:57:00.000Z",
+        "fim": "2026-12-17T18:12:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CANCELADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "Teste da matriz de permissões",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:50.877Z",
+        "updatedAt": "2026-12-10T17:27:50.901Z",
+        "__v": 0,
+        "canceladaPor": "6b1ae116f5c5644793384c63"
+      }
+    },
+    {
+      "hora": "14:27:50",
+      "conta": "admin",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae116f5c5644793384c76/cancelar",
+      "corpo": {
+        "motivo": "Teste da matriz de permissões"
+      },
+      "status": 200,
+      "ms": 11,
+      "resposta": {
+        "_id": "6b1ae116f5c5644793384c76",
+        "paciente": {
+          "_id": "6b1ae116f5c5644793384c5e",
+          "nome": "QA Paciente 121017274809",
+          "cpf": "286.599.174-13",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-17T17:28:00.000Z",
+        "fim": "2026-12-17T17:43:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CANCELADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "Teste da matriz de permissões",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:50.822Z",
+        "updatedAt": "2026-12-10T17:27:50.913Z",
+        "__v": 0,
+        "canceladaPor": "6b1ae0b312b16e0232b25395"
+      }
+    },
+    {
+      "hora": "14:27:50",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae116f5c5644793384c8b/cancelar",
+      "corpo": {
+        "motivo": "Teste da matriz de permissões"
+      },
+      "status": 200,
+      "ms": 11,
+      "resposta": {
+        "_id": "6b1ae116f5c5644793384c8b",
+        "paciente": {
+          "_id": "6b1ae116f5c5644793384c5e",
+          "nome": "QA Paciente 121017274809",
+          "cpf": "286.599.174-13",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-17T17:43:00.000Z",
+        "fim": "2026-12-17T17:58:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CANCELADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "Teste da matriz de permissões",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:50.850Z",
+        "updatedAt": "2026-12-10T17:27:50.924Z",
+        "__v": 0,
+        "canceladaPor": "6b1ae0b312b16e0232b2539d"
+      }
+    }
+  ]
+}

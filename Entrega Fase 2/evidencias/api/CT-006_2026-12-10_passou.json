@@ -1,0 +1,128 @@
+{
+  "id": "CT-006",
+  "requisitos": "RF02, RN01, RNF01",
+  "titulo": "Administrador cria contas de secretária, médico e paciente",
+  "tecnica": "Tabela de decisão (perfil da conta criada)",
+  "precondicoes": "Logado como admin; ficha QA sem conta criada pela recepção.",
+  "passos": [
+    "POST /api/usuarios com perfil SECRETARIA",
+    "POST /api/usuarios com perfil MEDICO, CRM/PB 54321, Dermatologia, R$ 220,00, 30 min e agenda de terça 08:00–12:00",
+    "POST /api/usuarios com perfil PACIENTE vinculado à ficha QA"
+  ],
+  "esperado": "201 nos três cadastros, com o perfil correto e sem a senha na resposta.",
+  "executadoEm": "2026-12-10 14:26:21",
+  "duracaoMs": 328,
+  "situacao": "Passou",
+  "obtido": "Secretária: 201 (SECRETARIA); médico: 201 (MEDICO); paciente: 201 (PACIENTE). Nenhuma resposta trouxe a senha.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Secretária Cadastro",
+        "email": "qa.sec.12101726202@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 201,
+      "ms": 74,
+      "resposta": {
+        "nome": "QA Secretária Cadastro",
+        "email": "qa.sec.12101726202@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "_id": "6b1ae0bdf5c56447933842ad",
+        "agenda": [],
+        "createdAt": "2026-12-10T17:26:21.583Z",
+        "updatedAt": "2026-12-10T17:26:21.583Z"
+      }
+    },
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "Dr. QA Cadastro",
+        "email": "qa.med.12101726203@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "MEDICO",
+        "crm": "CRM/PB 54321",
+        "especialidade": "Dermatologia",
+        "valorConsulta": 220,
+        "duracaoConsulta": 30,
+        "agenda": [
+          {
+            "diaSemana": 2,
+            "inicio": "08:00",
+            "fim": "12:00"
+          }
+        ]
+      },
+      "status": 201,
+      "ms": 86,
+      "resposta": {
+        "nome": "Dr. QA Cadastro",
+        "email": "qa.med.12101726203@teste.dev",
+        "perfil": "MEDICO",
+        "telefone": "",
+        "ativo": true,
+        "crm": "CRM/PB 54321",
+        "especialidade": "Dermatologia",
+        "valorConsulta": 220,
+        "duracaoConsulta": 30,
+        "agenda": [
+          {
+            "diaSemana": 2,
+            "inicio": "08:00",
+            "fim": "12:00"
+          }
+        ],
+        "_id": "6b1ae0bdf5c56447933842b0",
+        "createdAt": "2026-12-10T17:26:21.670Z",
+        "updatedAt": "2026-12-10T17:26:21.670Z"
+      }
+    },
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Paciente 121017262001",
+        "email": "qa.pac.12101726204@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "PACIENTE",
+        "pacienteId": "6b1ae0bdf5c56447933842aa"
+      },
+      "status": 201,
+      "ms": 88,
+      "resposta": {
+        "nome": "QA Paciente 121017262001",
+        "email": "qa.pac.12101726204@teste.dev",
+        "perfil": "PACIENTE",
+        "telefone": "",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "paciente": "6b1ae0bdf5c56447933842aa",
+        "_id": "6b1ae0bdf5c56447933842b5",
+        "agenda": [],
+        "createdAt": "2026-12-10T17:26:21.757Z",
+        "updatedAt": "2026-12-10T17:26:21.757Z"
+      }
+    }
+  ]
+}

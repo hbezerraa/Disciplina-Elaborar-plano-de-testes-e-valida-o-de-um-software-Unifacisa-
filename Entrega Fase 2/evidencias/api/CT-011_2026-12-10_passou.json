@@ -1,0 +1,82 @@
+{
+  "id": "CT-011",
+  "requisitos": "RN03",
+  "titulo": "Senha sem maiúscula, sem minúscula ou sem número é recusada",
+  "tecnica": "Partição de equivalência (três classes inválidas)",
+  "precondicoes": "Logado como admin.",
+  "passos": [
+    "POST /api/usuarios com a senha qateste2026 (sem maiúscula)",
+    "POST /api/usuarios com a senha QATESTE2026 (sem minúscula)",
+    "POST /api/usuarios com a senha QaTesteSenha (sem número)"
+  ],
+  "esperado": "400 nos três casos, com a mensagem da regra de senha; nenhuma conta criada.",
+  "executadoEm": "2026-12-10 14:26:21",
+  "duracaoMs": 10,
+  "situacao": "Passou",
+  "obtido": "qateste2026: 400; QATESTE2026: 400; QaTesteSenha: 400.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Senha Fraca",
+        "email": "qa.fraca.121017262010@teste.dev",
+        "senha": "qateste2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 400,
+      "ms": 4,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "senha: mínimo de 8 caracteres, com maiúscula, minúscula e número"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Senha Fraca",
+        "email": "qa.fraca.121017262011@teste.dev",
+        "senha": "QATESTE2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "senha: mínimo de 8 caracteres, com maiúscula, minúscula e número"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Senha Fraca",
+        "email": "qa.fraca.121017262012@teste.dev",
+        "senha": "QaTesteSenha",
+        "perfil": "SECRETARIA"
+      },
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "senha: mínimo de 8 caracteres, com maiúscula, minúscula e número"
+        ]
+      }
+    }
+  ]
+}

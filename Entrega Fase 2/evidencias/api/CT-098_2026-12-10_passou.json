@@ -1,0 +1,82 @@
+{
+  "id": "CT-098",
+  "requisitos": "RF13, RN18",
+  "titulo": "Assistente responde assuntos administrativos: médicos, cancelamento e documentos",
+  "tecnica": "Partição de equivalência (um tema administrativo por classe)",
+  "precondicoes": "Logada como ana.souza.",
+  "passos": [
+    "POST /api/chat \"Quais médicos atendem na clínica?\"",
+    "POST /api/chat \"Como faço para cancelar?\"",
+    "POST /api/chat \"Onde pego meu atestado?\""
+  ],
+  "esperado": "1ª resposta lista os médicos ativos com especialidade; 2ª cita o prazo de 24 horas; 3ª indica onde baixar os documentos em PDF.",
+  "executadoEm": "2026-12-10 14:27:48",
+  "duracaoMs": 19,
+  "situacao": "Passou",
+  "obtido": "Médicos: \"Nossos médicos: Dr. QA Cadastro (Dermatologia); Dr. QA Validação 4 (Ortopedia); Dr. Ricardo Alves (Cardiologia); Dra. Helena Costa (Clínica Geral); Dra. Marina Duarte (Pediatria); Dra. QA Agenda Ampla (Clínica Geral).\". Cancelar: \"Pacientes podem cancelar pelo menu Minhas consultas até 24 horas antes do horário. Com menos de 24 horas, fale com a recepção pelo telefone (83) 3333-0000.\". Atestado: \"Depois da consulta, receita, atestado e comprovante ficam disponíveis em Minhas consultas, no botão de cada documento, em PDF.\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Quais médicos atendem na clínica?"
+      },
+      "status": 201,
+      "ms": 7,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Nossos médicos: Dr. QA Cadastro (Dermatologia); Dr. QA Validação 4 (Ortopedia); Dr. Ricardo Alves (Cardiologia); Dra. Helena Costa (Clínica Geral); Dra. Marina Duarte (Pediatria); Dra. QA Agenda Ampla (Clínica Geral).",
+        "_id": "6b1ae114f5c5644793384b55",
+        "createdAt": "2026-12-10T17:27:48.598Z",
+        "updatedAt": "2026-12-10T17:27:48.598Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Como faço para cancelar?"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Pacientes podem cancelar pelo menu Minhas consultas até 24 horas antes do horário. Com menos de 24 horas, fale com a recepção pelo telefone (83) 3333-0000.",
+        "_id": "6b1ae114f5c5644793384b59",
+        "createdAt": "2026-12-10T17:27:48.604Z",
+        "updatedAt": "2026-12-10T17:27:48.604Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Onde pego meu atestado?"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Depois da consulta, receita, atestado e comprovante ficam disponíveis em Minhas consultas, no botão de cada documento, em PDF.",
+        "_id": "6b1ae114f5c5644793384b5d",
+        "createdAt": "2026-12-10T17:27:48.610Z",
+        "updatedAt": "2026-12-10T17:27:48.610Z",
+        "__v": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "CT-021",
+  "requisitos": "RN05",
+  "titulo": "Data de nascimento de hoje é aceita e a de amanhã é recusada",
+  "tecnica": "Análise de valor limite (data não posterior a hoje)",
+  "precondicoes": "Logado como joana.lima; datas calculadas no momento do teste.",
+  "passos": [
+    "POST /api/pacientes com data de nascimento igual a hoje",
+    "POST /api/pacientes com data de nascimento igual a amanhã"
+  ],
+  "esperado": "Hoje: 201. Amanhã: 400 com mensagem sobre a data de nascimento.",
+  "executadoEm": "2026-12-10 14:26:23",
+  "duracaoMs": 11,
+  "situacao": "Falhou",
+  "obtido": "Nascimento 2026-12-10: 201. Nascimento 2026-12-11: 201 (ficha criada com data futura).",
+  "falha": "amanhã: esperado 400, recebido 201\n\n201 !== 400\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Paciente Ficha 121017262310",
+        "cpf": "700.918.644-88",
+        "dataNascimento": "2026-12-10",
+        "telefone": "(83) 99999-0001"
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "nome": "QA Paciente Ficha 121017262310",
+        "cpf": "700.918.644-88",
+        "dataNascimento": "2026-12-10T00:00:00.000Z",
+        "sexo": "OUTRO",
+        "telefone": "(83) 99999-0001",
+        "email": "",
+        "convenio": "Particular",
+        "carteirinha": "",
+        "alergias": "",
+        "observacoes": "",
+        "_id": "6b1ae0bff5c56447933842e4",
+        "createdAt": "2026-12-10T17:26:23.350Z",
+        "updatedAt": "2026-12-10T17:26:23.350Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Paciente Ficha 121017262311",
+        "cpf": "892.492.318-81",
+        "dataNascimento": "2026-12-11",
+        "telefone": "(83) 99999-0001"
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "nome": "QA Paciente Ficha 121017262311",
+        "cpf": "892.492.318-81",
+        "dataNascimento": "2026-12-11T00:00:00.000Z",
+        "sexo": "OUTRO",
+        "telefone": "(83) 99999-0001",
+        "email": "",
+        "convenio": "Particular",
+        "carteirinha": "",
+        "alergias": "",
+        "observacoes": "",
+        "_id": "6b1ae0bff5c56447933842e6",
+        "createdAt": "2026-12-10T17:26:23.356Z",
+        "updatedAt": "2026-12-10T17:26:23.356Z",
+        "__v": 0
+      }
+    }
+  ]
+}

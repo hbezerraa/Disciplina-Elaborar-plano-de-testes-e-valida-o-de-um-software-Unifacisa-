@@ -1,0 +1,61 @@
+{
+  "id": "CT-019",
+  "requisitos": "RN05",
+  "titulo": "Nome do paciente com 2 ou 121 caracteres é recusado",
+  "tecnica": "Análise de valor limite (fora da faixa de 3 a 120)",
+  "precondicoes": "Logado como joana.lima.",
+  "passos": [
+    "POST /api/pacientes com nome \"Lu\" (2 caracteres)",
+    "POST /api/pacientes com nome de 121 caracteres"
+  ],
+  "esperado": "400 nos dois casos, com a mensagem \"nome: de 3 a 120 caracteres\".",
+  "executadoEm": "2026-12-10 14:26:23",
+  "duracaoMs": 7,
+  "situacao": "Passou",
+  "obtido": "2 caracteres: 400. 121 caracteres: 400.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "Lu",
+        "cpf": "928.642.578-31",
+        "dataNascimento": "1990-05-10",
+        "telefone": "(83) 99999-0001"
+      },
+      "status": 400,
+      "ms": 4,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "nome: de 3 a 120 caracteres"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "cpf": "309.493.837-08",
+        "dataNascimento": "1990-05-10",
+        "telefone": "(83) 99999-0001"
+      },
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "nome: de 3 a 120 caracteres"
+        ]
+      }
+    }
+  ]
+}

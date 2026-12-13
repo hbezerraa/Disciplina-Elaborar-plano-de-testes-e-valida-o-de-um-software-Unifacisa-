@@ -1,0 +1,122 @@
+{
+  "id": "CT-069",
+  "requisitos": "RN13, RNF02",
+  "titulo": "Médico que não é o da consulta não grava o prontuário",
+  "tecnica": "Tabela de decisão (perfil médico × consulta de outro médico)",
+  "precondicoes": "Consulta de hoje em atendimento com o médico de teste; Dra. Helena Costa logada.",
+  "passos": [
+    "PUT /api/consultas/{id}/prontuario como helena.costa, com diagnóstico \"Diagnóstico gravado por outro médico\""
+  ],
+  "esperado": "403 \"Consulta de outro médico\"; o prontuário da consulta não muda.",
+  "executadoEm": "2026-12-10 21:48:34",
+  "duracaoMs": 416,
+  "situacao": "Falhou",
+  "obtido": "200. Prontuário da consulta após a tentativa: diagnóstico \"Diagnóstico gravado por outro médico\", registrado por Dra. Helena Costa (outro médico).",
+  "falha": "esperado 403, recebido 200\n\n200 !== 403\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:34",
+      "conta": "helena",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1b4862f01808f58302180b/prontuario",
+      "corpo": {
+        "diagnostico": "Diagnóstico gravado por outro médico",
+        "atestadoDias": 0
+      },
+      "status": 200,
+      "ms": 8,
+      "resposta": {
+        "_id": "6b1b4862f01808f58302180b",
+        "paciente": {
+          "_id": "6b1b4862f01808f583021801",
+          "nome": "QA Paciente 121100483401",
+          "cpf": "734.410.782-17",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1b483af01808f583021695",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-11T00:57:00.000Z",
+        "fim": "2026-12-11T01:12:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1b483488e79c8d35187223",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "",
+          "anamnese": "",
+          "diagnostico": "Diagnóstico gravado por outro médico",
+          "conduta": "",
+          "prescricao": [],
+          "atestadoDias": 0,
+          "registradoPor": "6b1b483488e79c8d3518721d",
+          "registradoEm": "2026-12-11T00:48:34.771Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-11T00:48:34.587Z",
+        "updatedAt": "2026-12-11T00:48:34.771Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "21:48:34",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1b4862f01808f58302180b",
+      "status": 200,
+      "ms": 6,
+      "resposta": {
+        "_id": "6b1b4862f01808f58302180b",
+        "paciente": {
+          "_id": "6b1b4862f01808f583021801",
+          "nome": "QA Paciente 121100483401",
+          "cpf": "734.410.782-17",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1b483af01808f583021695",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-11T00:57:00.000Z",
+        "fim": "2026-12-11T01:12:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1b483488e79c8d35187223",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "",
+          "anamnese": "",
+          "diagnostico": "Diagnóstico gravado por outro médico",
+          "conduta": "",
+          "prescricao": [],
+          "atestadoDias": 0,
+          "registradoPor": "6b1b483488e79c8d3518721d",
+          "registradoEm": "2026-12-11T00:48:34.771Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-11T00:48:34.587Z",
+        "updatedAt": "2026-12-11T00:48:34.771Z",
+        "__v": 0
+      }
+    }
+  ]
+}

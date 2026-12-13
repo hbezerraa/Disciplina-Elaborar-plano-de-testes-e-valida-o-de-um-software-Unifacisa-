@@ -1,0 +1,5 @@
+Bateria de interface iniciada em 2026-12-10 14:49:28 contra http://localhost:8080
+✖ CT-133 · Mensagem acima de 500 caracteres no assistente: a tela avisa o motivo perto do campo (6.0 s)
+    aviso do limite longe do campo de mensagem (559 px, no alto da página) | balão da mensagem recusada fica na tela como se tivesse sido enviada | palavra longa estoura a largura do balão (rolagem horizontal)
+
+Fim: 14:49:36. 1 falhou.

@@ -1,0 +1,56 @@
+{
+  "id": "CT-080",
+  "requisitos": "RN15, RF11",
+  "titulo": "\"Marcar todas como lidas\" zera as não lidas do usuário",
+  "tecnica": "Análise de valor limite (usuário com mais de 10 notificações não lidas)",
+  "precondicoes": "Logada como ana.souza, que tem mais de 10 notificações não lidas nos dados iniciais.",
+  "passos": [
+    "GET /api/notificacoes/contagem",
+    "PATCH /api/notificacoes/lidas",
+    "GET /api/notificacoes/contagem"
+  ],
+  "esperado": "Depois de marcar todas, o contador é 0.",
+  "executadoEm": "2026-12-10 21:48:34",
+  "duracaoMs": 138,
+  "situacao": "Falhou",
+  "obtido": "Não lidas antes: 15. Resposta: 200, 10 marcadas. Não lidas depois: 5.",
+  "falha": "restaram 5 não lidas\n\n5 !== 0\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:35",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/notificacoes/contagem",
+      "status": 200,
+      "ms": 7,
+      "resposta": {
+        "naoLidas": 15
+      }
+    },
+    {
+      "hora": "21:48:35",
+      "conta": "ana",
+      "metodo": "PATCH",
+      "caminho": "/notificacoes/lidas",
+      "corpo": {},
+      "status": 200,
+      "ms": 9,
+      "resposta": {
+        "marcadas": 10
+      }
+    },
+    {
+      "hora": "21:48:35",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/notificacoes/contagem",
+      "status": 200,
+      "ms": 5,
+      "resposta": {
+        "naoLidas": 5
+      }
+    }
+  ]
+}

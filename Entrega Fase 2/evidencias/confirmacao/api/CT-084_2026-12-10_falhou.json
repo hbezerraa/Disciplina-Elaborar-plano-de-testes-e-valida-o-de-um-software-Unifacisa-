@@ -1,0 +1,284 @@
+{
+  "id": "CT-084",
+  "requisitos": "RN16, RF15",
+  "titulo": "Relatório de consultas inclui o dia final do período",
+  "tecnica": "Análise de valor limite (período de um único dia; último dia de um período de dois dias)",
+  "precondicoes": "Dados iniciais; logado como admin; dia D = último dia útil antes de hoje com consultas da Dra. Helena Costa.",
+  "passos": [
+    "Contar as consultas da Dra. Helena no dia D pela listagem de consultas",
+    "GET /api/relatorios/consultas?inicio=D&fim=D&medicoId={Helena}",
+    "GET /api/relatorios/consultas?inicio=D-1&fim=D&medicoId={Helena}"
+  ],
+  "esperado": "Período D a D: total igual ao número de consultas do dia D. Período D-1 a D: total igual às consultas dos dois dias.",
+  "executadoEm": "2026-12-10 21:48:35",
+  "duracaoMs": 240,
+  "situacao": "Falhou",
+  "obtido": "Dia D = 09/12/2026, com 4 consulta(s); véspera com 1. Relatório D a D: total 0. Relatório véspera a D: total 1 (esperado 5).",
+  "falha": "período de um dia\n\n0 !== 4\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:35",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas?data=2026-12-09&medicoId=6b1b483488e79c8d3518721d",
+      "status": 200,
+      "ms": 9,
+      "resposta": [
+        {
+          "_id": "6b1b483488e79c8d351872f1",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187239",
+            "nome": "Roberto Farias",
+            "cpf": "123.462.285-83",
+            "dataNascimento": "1955-09-12T15:00:00.000Z",
+            "telefone": "(83) 99901-1006",
+            "convenio": "Particular",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-12-09T13:00:00.000Z",
+          "fim": "2026-12-09T13:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Particular",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.653Z",
+          "updatedAt": "2026-12-11T00:47:48.653Z"
+        },
+        {
+          "_id": "6b1b483af01808f583021654",
+          "paciente": {
+            "_id": "6b1b483af01808f58302164d",
+            "nome": "QA Paciente 121100475401",
+            "cpf": "681.829.165-18",
+            "dataNascimento": "1992-04-15T00:00:00.000Z",
+            "telefone": "(83) 99876-5432",
+            "convenio": "Particular",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-12-09T13:10:00.000Z",
+          "fim": "2026-12-09T13:40:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "AGENDADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Particular",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": false,
+          "createdAt": "2026-12-11T00:47:54.220Z",
+          "updatedAt": "2026-12-11T00:47:54.220Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1b483488e79c8d351872f0",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187227",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-12-09T13:30:00.000Z",
+          "fim": "2026-12-09T14:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.653Z",
+          "updatedAt": "2026-12-11T00:47:48.653Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d351872ef",
+          "paciente": {
+            "_id": "6b1b483488e79c8d3518723b",
+            "nome": "Patrícia Gomes",
+            "cpf": "123.463.402-35",
+            "dataNascimento": "1993-04-04T15:00:00.000Z",
+            "telefone": "(83) 99901-1007",
+            "convenio": "Bem Estar Saúde",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-12-09T20:30:00.000Z",
+          "fim": "2026-12-09T21:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Bem Estar Saúde",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.653Z",
+          "updatedAt": "2026-12-11T00:47:48.653Z"
+        }
+      ]
+    },
+    {
+      "hora": "21:48:35",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas?data=2026-12-08&medicoId=6b1b483488e79c8d3518721d",
+      "status": 200,
+      "ms": 8,
+      "resposta": [
+        {
+          "_id": "6b1b483488e79c8d351872ec",
+          "paciente": {
+            "_id": "6b1b483488e79c8d3518722f",
+            "nome": "Fernanda Rocha Alves",
+            "cpf": "123.458.934-60",
+            "dataNascimento": "1985-07-21T15:00:00.000Z",
+            "telefone": "(83) 99901-1003",
+            "convenio": "Plano Saúde Vida",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-12-08T14:30:00.000Z",
+          "fim": "2026-12-08T15:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.653Z",
+          "updatedAt": "2026-12-11T00:47:48.653Z"
+        }
+      ]
+    },
+    {
+      "hora": "21:48:35",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/consultas?inicio=2026-12-09&fim=2026-12-09&medicoId=6b1b483488e79c8d3518721d",
+      "status": 200,
+      "ms": 8,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-12-09",
+          "fim": "2026-12-09"
+        },
+        "total": 0,
+        "porStatus": {
+          "AGENDADA": 0,
+          "CONFIRMADA": 0,
+          "EM_ATENDIMENTO": 0,
+          "REALIZADA": 0,
+          "CANCELADA": 0,
+          "FALTOU": 0
+        },
+        "taxaFaltas": 0,
+        "taxaCancelamento": 0,
+        "porMedico": [],
+        "consultas": []
+      }
+    },
+    {
+      "hora": "21:48:35",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/consultas?inicio=2026-12-08&fim=2026-12-09&medicoId=6b1b483488e79c8d3518721d",
+      "status": 200,
+      "ms": 8,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-12-08",
+          "fim": "2026-12-09"
+        },
+        "total": 1,
+        "porStatus": {
+          "AGENDADA": 0,
+          "CONFIRMADA": 0,
+          "EM_ATENDIMENTO": 0,
+          "REALIZADA": 1,
+          "CANCELADA": 0,
+          "FALTOU": 0
+        },
+        "taxaFaltas": 0,
+        "taxaCancelamento": 0,
+        "porMedico": [
+          {
+            "medico": "Dra. Helena Costa",
+            "total": 1,
+            "realizadas": 1,
+            "faltas": 0
+          }
+        ],
+        "consultas": [
+          {
+            "_id": "6b1b483488e79c8d351872ec",
+            "paciente": {
+              "_id": "6b1b483488e79c8d3518722f",
+              "nome": "Fernanda Rocha Alves"
+            },
+            "medico": {
+              "_id": "6b1b483488e79c8d3518721d",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-12-08T14:30:00.000Z",
+            "fim": "2026-12-08T15:00:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "REALIZADA",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Plano Saúde Vida",
+            "criadaPor": "6b1b483488e79c8d35187223",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-11T00:47:48.653Z",
+            "updatedAt": "2026-12-11T00:47:48.653Z"
+          }
+        ]
+      }
+    }
+  ]
+}

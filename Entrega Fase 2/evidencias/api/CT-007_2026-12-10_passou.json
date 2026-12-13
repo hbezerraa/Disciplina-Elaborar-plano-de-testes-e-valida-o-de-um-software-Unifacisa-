@@ -1,0 +1,66 @@
+{
+  "id": "CT-007",
+  "requisitos": "RN01",
+  "titulo": "Não é possível criar outro administrador",
+  "tecnica": "Partição de equivalência (perfil não permitido)",
+  "precondicoes": "Logado como admin.",
+  "passos": [
+    "POST /api/usuarios com perfil ADMIN e dados válidos",
+    "Listar as contas com perfil ADMIN"
+  ],
+  "esperado": "Cadastro recusado (400) e continua existindo um único administrador.",
+  "executadoEm": "2026-12-10 14:26:21",
+  "duracaoMs": 9,
+  "situacao": "Passou",
+  "obtido": "400 \"Dados inválidos\" (perfil: MEDICO, SECRETARIA ou PACIENTE). Administradores cadastrados: 1.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Segundo Admin",
+        "email": "qa.admin.12101726205@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "ADMIN"
+      },
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "perfil: MEDICO, SECRETARIA ou PACIENTE"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/usuarios?perfil=ADMIN",
+      "status": 200,
+      "ms": 5,
+      "resposta": [
+        {
+          "_id": "6b1ae0b312b16e0232b25395",
+          "nome": "Administrador do Sistema",
+          "email": "admin@medagenda.dev",
+          "perfil": "ADMIN",
+          "telefone": "(83) 3333-0000",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-10T17:26:11.624Z",
+          "updatedAt": "2026-12-10T17:26:11.624Z"
+        }
+      ]
+    }
+  ]
+}

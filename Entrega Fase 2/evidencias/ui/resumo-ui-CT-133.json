@@ -1,0 +1,16 @@
+{
+  "inicio": "2026-12-10 14:49:28",
+  "fim": "2026-12-10 14:49:36",
+  "navegador": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "totais": {
+    "Falhou": 1
+  },
+  "casos": [
+    {
+      "id": "CT-133",
+      "titulo": "Mensagem acima de 500 caracteres no assistente: a tela avisa o motivo perto do campo",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 14:49:29"
+    }
+  ]
+}

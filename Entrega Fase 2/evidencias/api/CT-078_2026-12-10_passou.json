@@ -1,0 +1,266 @@
+{
+  "id": "CT-078",
+  "requisitos": "RN15, RF11",
+  "titulo": "Paciente e médico são avisados em cada evento da consulta",
+  "tecnica": "Tabela de decisão (evento × destinatário)",
+  "precondicoes": "Paciente QA com conta; médico de teste; logado como joana.lima.",
+  "passos": [
+    "Agendar consulta para daqui a 2 dias; confirmar; cancelar com motivo",
+    "Agendar outra consulta para hoje; confirmar; o médico inicia, registra o prontuário e finaliza",
+    "Listar as notificações do paciente e do médico ligadas a cada consulta"
+  ],
+  "esperado": "Paciente: agendada, confirmada e cancelada na primeira; agendada, confirmada e atendimento concluído na segunda. Médico: nova consulta e cancelamento na primeira; nova consulta na segunda. Uma notificação por evento.",
+  "executadoEm": "2026-12-10 14:27:46",
+  "duracaoMs": 555,
+  "situacao": "Passou",
+  "obtido": "Paciente, 1ª consulta: Consulta agendada → Consulta confirmada → Consulta cancelada. Paciente, 2ª: Consulta agendada → Consulta confirmada → Atendimento concluído. Médico, 1ª: Nova consulta na agenda → Consulta cancelada. Médico, 2ª: Nova consulta na agenda.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:46",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae112f5c5644793384a2c/confirmar",
+      "corpo": {},
+      "status": 200,
+      "ms": 12,
+      "resposta": {
+        "_id": "6b1ae112f5c5644793384a2c",
+        "paciente": {
+          "_id": "6b1ae112f5c5644793384a1d",
+          "nome": "QA Paciente 121017274601",
+          "cpf": "487.505.600-18",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-12T17:28:00.000Z",
+        "fim": "2026-12-12T17:43:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CONFIRMADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:46.652Z",
+        "updatedAt": "2026-12-10T17:27:46.667Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:46",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae112f5c5644793384a2c/cancelar",
+      "corpo": {
+        "motivo": "Paciente pediu"
+      },
+      "status": 200,
+      "ms": 13,
+      "resposta": {
+        "_id": "6b1ae112f5c5644793384a2c",
+        "paciente": {
+          "_id": "6b1ae112f5c5644793384a1d",
+          "nome": "QA Paciente 121017274601",
+          "cpf": "487.505.600-18",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-12T17:28:00.000Z",
+        "fim": "2026-12-12T17:43:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CANCELADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "Paciente pediu",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:46.652Z",
+        "updatedAt": "2026-12-10T17:27:46.679Z",
+        "__v": 0,
+        "canceladaPor": "6b1ae0b312b16e0232b2539d"
+      }
+    },
+    {
+      "hora": "14:27:46",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae112f5c5644793384a57/confirmar",
+      "corpo": {},
+      "status": 200,
+      "ms": 11,
+      "resposta": {
+        "_id": "6b1ae112f5c5644793384a57",
+        "paciente": {
+          "_id": "6b1ae112f5c5644793384a1d",
+          "nome": "QA Paciente 121017274601",
+          "cpf": "487.505.600-18",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:42:00.000Z",
+        "fim": "2026-12-10T17:57:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CONFIRMADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:46.707Z",
+        "updatedAt": "2026-12-10T17:27:46.720Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:46",
+      "conta": "qa.paciente.121017274602@teste.dev",
+      "metodo": "GET",
+      "caminho": "/notificacoes",
+      "status": 200,
+      "ms": 4,
+      "resposta": [
+        {
+          "_id": "6b1ae112f5c5644793384a7f",
+          "usuario": "6b1ae112f5c5644793384a22",
+          "tipo": "DOCUMENTO",
+          "titulo": "Atendimento concluído",
+          "mensagem": "Os documentos da consulta de 10/12/2026, 14:42 já estão disponíveis.",
+          "lida": false,
+          "consulta": "6b1ae112f5c5644793384a57",
+          "createdAt": "2026-12-10T17:27:46.827Z",
+          "updatedAt": "2026-12-10T17:27:46.827Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae112f5c5644793384a6c",
+          "usuario": "6b1ae112f5c5644793384a22",
+          "tipo": "CONSULTA",
+          "titulo": "Consulta confirmada",
+          "mensagem": "Sua consulta de 10/12/2026, 14:42 com Dra. QA Agenda Ampla foi confirmada.",
+          "lida": false,
+          "consulta": "6b1ae112f5c5644793384a57",
+          "createdAt": "2026-12-10T17:27:46.725Z",
+          "updatedAt": "2026-12-10T17:27:46.725Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae112f5c5644793384a5d",
+          "usuario": "6b1ae112f5c5644793384a22",
+          "tipo": "CONSULTA",
+          "titulo": "Consulta agendada",
+          "mensagem": "Sua consulta com Dra. QA Agenda Ampla foi agendada para 10/12/2026, 14:42.",
+          "lida": false,
+          "consulta": "6b1ae112f5c5644793384a57",
+          "createdAt": "2026-12-10T17:27:46.711Z",
+          "updatedAt": "2026-12-10T17:27:46.711Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae112f5c5644793384a4b",
+          "usuario": "6b1ae112f5c5644793384a22",
+          "tipo": "CANCELAMENTO",
+          "titulo": "Consulta cancelada",
+          "mensagem": "A consulta de 12/12/2026, 14:28 com Dra. QA Agenda Ampla foi cancelada.",
+          "lida": false,
+          "consulta": "6b1ae112f5c5644793384a2c",
+          "createdAt": "2026-12-10T17:27:46.684Z",
+          "updatedAt": "2026-12-10T17:27:46.684Z",
+          "__v": 0
+        },
+        "... mais 2 itens (total 6)"
+      ]
+    },
+    {
+      "hora": "14:27:46",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "GET",
+      "caminho": "/notificacoes",
+      "status": 200,
+      "ms": 5,
+      "resposta": [
+        {
+          "_id": "6b1ae112f5c5644793384a5f",
+          "usuario": "6b1ae0c0f5c56447933843ca",
+          "tipo": "CONSULTA",
+          "titulo": "Nova consulta na agenda",
+          "mensagem": "QA Paciente 121017274601 em 10/12/2026, 14:42.",
+          "lida": false,
+          "consulta": "6b1ae112f5c5644793384a57",
+          "createdAt": "2026-12-10T17:27:46.712Z",
+          "updatedAt": "2026-12-10T17:27:46.712Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae112f5c5644793384a4d",
+          "usuario": "6b1ae0c0f5c56447933843ca",
+          "tipo": "CANCELAMENTO",
+          "titulo": "Consulta cancelada",
+          "mensagem": "QA Paciente 121017274601, 12/12/2026, 14:28, foi cancelada.",
+          "lida": false,
+          "consulta": "6b1ae112f5c5644793384a2c",
+          "createdAt": "2026-12-10T17:27:46.685Z",
+          "updatedAt": "2026-12-10T17:27:46.685Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae112f5c5644793384a34",
+          "usuario": "6b1ae0c0f5c56447933843ca",
+          "tipo": "CONSULTA",
+          "titulo": "Nova consulta na agenda",
+          "mensagem": "QA Paciente 121017274601 em 12/12/2026, 14:28.",
+          "lida": false,
+          "consulta": "6b1ae112f5c5644793384a2c",
+          "createdAt": "2026-12-10T17:27:46.657Z",
+          "updatedAt": "2026-12-10T17:27:46.657Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae112f5c56447933849ee",
+          "usuario": "6b1ae0c0f5c56447933843ca",
+          "tipo": "CONSULTA",
+          "titulo": "Nova consulta na agenda",
+          "mensagem": "QA Paciente 121017274507 em 10/12/2026, 14:35.",
+          "lida": false,
+          "consulta": "6b1ae112f5c56447933849e8",
+          "createdAt": "2026-12-10T17:27:46.174Z",
+          "updatedAt": "2026-12-10T17:27:46.174Z",
+          "__v": 0
+        },
+        "... mais 54 itens (total 58)"
+      ]
+    }
+  ]
+}

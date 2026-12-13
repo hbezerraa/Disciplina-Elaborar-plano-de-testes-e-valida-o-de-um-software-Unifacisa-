@@ -1,0 +1,9 @@
+✔ CT-151 · Retorno gratuito realizado conta como atendimento e não soma receita no financeiro (499.7405ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 591.8193

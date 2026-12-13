@@ -1,0 +1,64 @@
+{
+  "id": "CT-066",
+  "requisitos": "RN12, RF07",
+  "titulo": "Recepção cancela consulta com menos de 24 horas de antecedência",
+  "tecnica": "Tabela de decisão (perfil recepção × antecedência menor que 24 h)",
+  "precondicoes": "Consulta no médico de teste para daqui a 3 horas; logado como joana.lima.",
+  "passos": [
+    "PATCH /api/consultas/{id}/cancelar com o motivo \"Médico com imprevisto\""
+  ],
+  "esperado": "200, situação CANCELADA e motivo gravado.",
+  "executadoEm": "2026-12-10 14:27:44",
+  "duracaoMs": 55,
+  "situacao": "Passou",
+  "obtido": "Consulta de 10/12/2026, 17:28: 200, situação CANCELADA, motivo \"Médico com imprevisto\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:45",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae111f5c56447933848a6/cancelar",
+      "corpo": {
+        "motivo": "Médico com imprevisto"
+      },
+      "status": 200,
+      "ms": 13,
+      "resposta": {
+        "_id": "6b1ae111f5c56447933848a6",
+        "paciente": {
+          "_id": "6b1ae110f5c564479338489c",
+          "nome": "QA Paciente 121017264821",
+          "cpf": "653.712.492-14",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T20:28:00.000Z",
+        "fim": "2026-12-10T20:43:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CANCELADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "Médico com imprevisto",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:45.011Z",
+        "updatedAt": "2026-12-10T17:27:45.026Z",
+        "__v": 0,
+        "canceladaPor": "6b1ae0b312b16e0232b2539d"
+      }
+    }
+  ]
+}

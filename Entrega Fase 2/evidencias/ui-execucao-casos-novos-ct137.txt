@@ -1,0 +1,5 @@
+Bateria de interface iniciada em 2026-12-10 15:05:12 contra http://localhost:8080
+✖ CT-137 · No celular (390 px), o foco do teclado não passa por itens escondidos do menu (8.6 s)
+    12 parada(s) de foco fora da tela, em itens do menu recolhido (Assistente virtual: "⌂ Início"; Assistente virtual: "▦ Minhas consultas"; Assistente virtual: "+ Agendar consulta"; Assistente virtual: "✦ Assistente virtual"…)
+
+Fim: 15:05:22. 1 falhou.

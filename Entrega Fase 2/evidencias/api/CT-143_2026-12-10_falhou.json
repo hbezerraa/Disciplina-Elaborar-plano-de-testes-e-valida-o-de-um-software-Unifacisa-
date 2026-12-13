@@ -1,0 +1,36 @@
+{
+  "id": "CT-143",
+  "requisitos": "RF09, RN14",
+  "titulo": "Receita em PDF preserva os sinais ≥ e ≤ escritos na posologia",
+  "tecnica": "Partição de equivalência (caracteres da posologia: acentos, µ, ½, travessão, ≥ e ≤)",
+  "precondicoes": "Caso criado na sessão SE-02. Ficha e médico de teste criados no próprio caso; consulta realizada hoje com uma prescrição.",
+  "passos": [
+    "Criar ficha de teste e realizar uma consulta com a prescrição \"Glicemia: aplicar 2 UI se ≥ 180 mg/dL; não aplicar se ≤ 70 mg/dL\" (com µ, ½ e travessão no nome do medicamento)",
+    "GET /api/consultas/{id}/receita.pdf como administrador e extrair o texto"
+  ],
+  "esperado": "O texto do PDF traz a posologia exatamente como foi escrita, com \"≥ 180\" e \"≤ 70\".",
+  "executadoEm": "2026-12-10 15:34:43",
+  "duracaoMs": 382,
+  "situacao": "Falhou",
+  "obtido": "Receita 200. Posologia gravada: \"Glicemia: aplicar 2 UI se ≥ 180 mg/dL; não aplicar se ≤ 70 mg/dL\". No PDF: \"Glicemia: aplicar 2 UI se \"e 180 mg/dL; não aplicar se \"d 70 mg/dL\". Nome do medicamento no PDF com ½, µ e travessão corretos.",
+  "falha": "posologia alterada no PDF: \"Glicemia: aplicar 2 UI se \"e 180 mg/dL; não aplicar se \"d 70 mg/dL\"",
+  "observacoes": [],
+  "anexos": [
+    "pdf/CT-143_1.pdf"
+  ],
+  "chamadas": [
+    {
+      "hora": "15:34:44",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1af0c48543688902fd0f14/receita.pdf",
+      "status": 200,
+      "ms": 18,
+      "resposta": {
+        "pdf": "2220 bytes",
+        "arquivo": "pdf/CT-143_1.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nReceituário\nPaciente: QA Paciente 121018344301\nCPF: 259.207.930-07\nData da consulta: 10/12/2026, 15:42\n1. Insulina NPH 100 UI/ml — ½ ampola; seringa de 50 µl\nGlicemia: aplicar 2 UI se \"e 180 mg/dL; não aplicar se \"d 70 mg/dL\nDra. QA Agenda Ampla\nCRM/PB 99001 · Clínica Geral\nDocumento emitido eletronicamente em 10/12/2026, 15:34 · Código 6b1af0c48543688902fd0f14"
+      }
+    }
+  ]
+}

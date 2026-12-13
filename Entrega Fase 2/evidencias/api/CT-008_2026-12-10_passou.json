@@ -1,0 +1,59 @@
+{
+  "id": "CT-008",
+  "requisitos": "RN01, RNF01",
+  "titulo": "Conta de paciente exige ficha e cada ficha tem no máximo uma conta",
+  "tecnica": "Partição de equivalência (sem ficha / ficha já vinculada)",
+  "precondicoes": "Logado como admin; a ficha de Ana Beatriz Souza já tem conta.",
+  "passos": [
+    "POST /api/usuarios com perfil PACIENTE sem pacienteId",
+    "POST /api/usuarios com perfil PACIENTE e pacienteId da ficha de Ana Beatriz Souza"
+  ],
+  "esperado": "Sem ficha: 400 pedindo o vínculo. Ficha já vinculada: 409 \"Esta ficha já tem uma conta de acesso\".",
+  "executadoEm": "2026-12-10 14:26:21",
+  "duracaoMs": 18,
+  "situacao": "Passou",
+  "obtido": "Sem ficha: 400 (pacienteId: vincule a conta a uma ficha de paciente). Ficha da Ana: 409 \"Esta ficha já tem uma conta de acesso\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Paciente Sem Ficha",
+        "email": "qa.semficha.12101726206@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "PACIENTE"
+      },
+      "status": 400,
+      "ms": 4,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "pacienteId: vincule a conta a uma ficha de paciente"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:21",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Outra Conta da Ana",
+        "email": "qa.ana2.12101726207@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "PACIENTE",
+        "pacienteId": "6b1ae0b312b16e0232b253a1"
+      },
+      "status": 409,
+      "ms": 6,
+      "resposta": {
+        "erro": "Esta ficha já tem uma conta de acesso"
+      }
+    }
+  ]
+}

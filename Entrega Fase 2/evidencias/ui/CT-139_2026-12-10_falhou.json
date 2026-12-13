@@ -1,0 +1,23 @@
+{
+  "id": "CT-139",
+  "requisitos": "RNF02, Permissões (linha 10)",
+  "titulo": "Secretária não vê o prontuário na tela de detalhe da consulta",
+  "tecnica": "Tabela de decisão (perfil × dado sensível na tela), a partir da matriz de permissões",
+  "precondicoes": "Caso criado na sessão SE-02. Dados iniciais; consulta realizada com prontuário registrado; joana.lima (secretária); Chrome 1280 × 800.",
+  "passos": [
+    "Pela API, como administrador, escolher uma consulta realizada com diagnóstico registrado no prontuário",
+    "Entrar como joana.lima e abrir a tela de detalhe dessa consulta",
+    "Procurar na tela a seção Prontuário e o texto do diagnóstico"
+  ],
+  "esperado": "A secretária vê os dados da consulta e do paciente, mas não vê a seção Prontuário nem o diagnóstico (matriz de permissões, linha 10: \"Ver prontuário\" — secretária: Não; RNF02).",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 15:30:23",
+  "duracaoMs": 3203,
+  "situacao": "Falhou",
+  "obtido": "Consulta de Ana Beatriz Souza com Dra. Helena Costa (diagnóstico registrado: \"Faringite viral\"). Na tela da secretária: seção Prontuário exibida; anamnese exibida; diagnóstico exibido.",
+  "falha": "secretária vê o prontuário na tela (diagnóstico \"Faringite viral\")",
+  "observacoes": [],
+  "telas": [
+    "telas/CT-139_secretaria-ve-prontuario.png"
+  ]
+}

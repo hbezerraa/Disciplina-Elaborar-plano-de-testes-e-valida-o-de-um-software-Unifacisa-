@@ -1,0 +1,23 @@
+{
+  "id": "CT-145",
+  "requisitos": "RF15, RNF07",
+  "titulo": "Período recusado na tela de Relatórios não deixa à mostra os números de outro período",
+  "tecnica": "Transição de estados da tela (período aplicado → período recusado), com valor-limite inválido (data final antes da inicial)",
+  "precondicoes": "Caso criado na sessão SE-02. Dados iniciais; logado como administrador; Chrome 1280 × 800.",
+  "passos": [
+    "Abrir Relatórios, informar 01/11/2026 a 30/11/2026 e clicar em Aplicar; anotar o total de consultas",
+    "Trocar para 30/11/2026 a 01/11/2026 (data final antes da inicial) e clicar em Aplicar",
+    "Ler o aviso e os indicadores exibidos abaixo dele"
+  ],
+  "esperado": "Aparece o aviso de período inválido e a tela não exibe, junto dos campos com o período recusado, os indicadores do período anterior (os números somem ou ficam marcados como do período anterior).",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 15:45:41",
+  "duracaoMs": 6758,
+  "situacao": "Falhou",
+  "obtido": "Com 01/11/2026 a 30/11/2026 aplicado: 82 consultas. Depois de 30/11/2026 a 01/11/2026: aviso \"A data final deve ser igual ou posterior à inicial\"; campos 2026-11-30 a 2026-11-01; indicador Consultas mostrando 82.",
+  "falha": "a tela mantém 82 consultas (números de 01/11 a 30/11) sob os campos de 30/11 a 01/11, sem indicar que são de outro período",
+  "observacoes": [],
+  "telas": [
+    "telas/CT-145_relatorios-periodo-recusado-com-numeros-antigos.png"
+  ]
+}

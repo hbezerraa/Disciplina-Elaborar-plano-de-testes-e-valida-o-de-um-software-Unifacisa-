@@ -1,0 +1,1033 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="CT-001 · Login válido dos quatro perfis devolve o token e não devolve a senha" time="0.408582" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-002 · Login com senha errada, e-mail inexistente ou senha vazia é recusado" time="0.081205" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-003 · Conta desativada não consegue entrar no sistema" time="0.158074" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 401/403, recebido 200">
+		<failure type="testCodeFailure" message="esperado 401/403, recebido 200">
+[Error [ERR_TEST_FAILURE]: esperado 401/403, recebido 200] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 401/403, recebido 200
+      at file:///C:/projetos/medagenda-testes/tests/api/01-acesso-contas.test.mjs:88:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-004 · Administrador desativa e reativa uma conta de acesso" time="0.317343" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="login com conta inativa: esperado 401/403, recebido 200">
+		<failure type="testCodeFailure" message="login com conta inativa: esperado 401/403, recebido 200">
+[Error [ERR_TEST_FAILURE]: login com conta inativa: esperado 401/403, recebido 200] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: login com conta inativa: esperado 401/403, recebido 200
+      at file:///C:/projetos/medagenda-testes/tests/api/01-acesso-contas.test.mjs:119:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-005 · Administrador não pode desativar a própria conta" time="0.086916" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-006 · Administrador cria contas de secretária, médico e paciente" time="0.328444" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-007 · Não é possível criar outro administrador" time="0.009464" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-008 · Conta de paciente exige ficha e cada ficha tem no máximo uma conta" time="0.019019" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-009 · E-mail de acesso é único, sem diferenciar maiúsculas e minúsculas" time="0.079350" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-010 · Senha com 7 caracteres é recusada e com 8 caracteres é aceita" time="0.079046" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-011 · Senha sem maiúscula, sem minúscula ou sem número é recusada" time="0.010826" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-012 · Troca da própria senha exige a senha atual correta" time="0.506382" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-013 · Troca da própria senha não aceita senha fraca" time="0.373422" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 400, recebido 204&#10;&#10;204 !== 400&#10;">
+		<failure type="testCodeFailure" message="esperado 400, recebido 204&#10;&#10;204 !== 400">
+[Error [ERR_TEST_FAILURE]: esperado 400, recebido 204
+
+204 !== 400
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 400, recebido 204
+  
+  204 !== 400
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/01-acesso-contas.test.mjs:308:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 204,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-014 · Redefinição de senha pelo administrador segue a regra de senha" time="0.230302" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-015 · Ficha com CPF válido e ainda não cadastrado é criada" time="0.130900" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-016 · CPF com dígitos verificadores errados é recusado" time="0.008687" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 400, recebido 201&#10;&#10;201 !== 400&#10;">
+		<failure type="testCodeFailure" message="esperado 400, recebido 201&#10;&#10;201 !== 400">
+[Error [ERR_TEST_FAILURE]: esperado 400, recebido 201
+
+201 !== 400
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 400, recebido 201
+  
+  201 !== 400
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/02-fichas-medicos.test.mjs:39:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-017 · CPF já usado por outro paciente é recusado" time="0.015265" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 409, recebido 201&#10;&#10;201 !== 409&#10;">
+		<failure type="testCodeFailure" message="esperado 409, recebido 201&#10;&#10;201 !== 409">
+[Error [ERR_TEST_FAILURE]: esperado 409, recebido 201
+
+201 !== 409
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 409, recebido 201
+  
+  201 !== 409
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/02-fichas-medicos.test.mjs:54:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-018 · CPF com letras ou vazio é recusado" time="0.009152" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-019 · Nome do paciente com 2 ou 121 caracteres é recusado" time="0.008215" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-020 · Nome do paciente com 3 ou 120 caracteres é aceito" time="0.014327" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-021 · Data de nascimento de hoje é aceita e a de amanhã é recusada" time="0.012312" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="amanhã: esperado 400, recebido 201&#10;&#10;201 !== 400&#10;">
+		<failure type="testCodeFailure" message="amanhã: esperado 400, recebido 201&#10;&#10;201 !== 400">
+[Error [ERR_TEST_FAILURE]: amanhã: esperado 400, recebido 201
+
+201 !== 400
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: amanhã: esperado 400, recebido 201
+  
+  201 !== 400
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/02-fichas-medicos.test.mjs:120:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-022 · Telefone fora do formato (83) 99999-9999 é recusado" time="0.007423" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-023 · Recepção busca ficha por parte do nome e por CPF e edita o telefone" time="0.034930" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="busca por CPF formatado">
+		<failure type="testCodeFailure" message="busca por CPF formatado">
+[Error [ERR_TEST_FAILURE]: busca por CPF formatado] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: busca por CPF formatado
+      at file:///C:/projetos/medagenda-testes/tests/api/02-fichas-medicos.test.mjs:164:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-024 · Lista de médicos ativos e horários livres de uma data" time="0.290244" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-025 · Horários livres com data em formato errado ou médico inexistente" time="0.010726" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-026 · Cadastro de médico valida duração, CRM e valor da consulta" time="0.086600" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-027 · Agendamento em dia em que o médico não atende é recusado" time="0.229372" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-028 · Agendamento em data e hora passadas é recusado" time="0.105129" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 422, recebido 201&#10;&#10;201 !== 422&#10;">
+		<failure type="testCodeFailure" message="esperado 422, recebido 201&#10;&#10;201 !== 422">
+[Error [ERR_TEST_FAILURE]: esperado 422, recebido 201
+
+201 !== 422
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 422, recebido 201
+  
+  201 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/03-agendamento.test.mjs:59:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-029 · Consulta que termina exatamente no fim do bloco da agenda é aceita" time="0.026611" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-030 · Consulta que terminaria 1 minuto depois do fim do bloco é recusada" time="0.025545" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 422, recebido 201&#10;&#10;201 !== 422&#10;">
+		<failure type="testCodeFailure" message="esperado 422, recebido 201&#10;&#10;201 !== 422">
+[Error [ERR_TEST_FAILURE]: esperado 422, recebido 201
+
+201 !== 422
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 422, recebido 201
+  
+  201 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/03-agendamento.test.mjs:89:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-031 · Horário igual ao de outra consulta ativa do mesmo médico é recusado" time="0.037658" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-032 · Consulta que começa antes do fim da anterior (sobreposição parcial) é recusada" time="0.044340" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 409, recebido 201&#10;&#10;201 !== 409&#10;">
+		<failure type="testCodeFailure" message="esperado 409, recebido 201&#10;&#10;201 !== 409">
+[Error [ERR_TEST_FAILURE]: esperado 409, recebido 201
+
+201 !== 409
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 409, recebido 201
+  
+  201 !== 409
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/03-agendamento.test.mjs:127:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-033 · Consulta que começa no horário em que a anterior termina é aceita" time="0.042189" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-034 · Horário de consulta cancelada volta a ficar livre" time="0.100627" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-035 · Paciente não agenda pelo portal com 1h59 de antecedência" time="0.326378" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 422, recebido 201&#10;&#10;201 !== 422&#10;">
+		<failure type="testCodeFailure" message="esperado 422, recebido 201&#10;&#10;201 !== 422">
+[Error [ERR_TEST_FAILURE]: esperado 422, recebido 201
+
+201 !== 422
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 422, recebido 201
+  
+  201 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/03-agendamento.test.mjs:204:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-036 · Paciente agenda pelo portal com 2h00 de antecedência" time="0.180215" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-037 · Paciente agenda pelo portal com 2h01 de antecedência" time="0.187841" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-038 · Recepção agenda encaixe com menos de 2 horas de antecedência" time="0.045446" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-039 · Paciente com 2 consultas futuras agenda a 3ª" time="0.235703" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-040 · Paciente com 3 consultas futuras agendadas não marca a 4ª" time="0.215529" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-041 · Consulta confirmada também conta no limite de 3 consultas futuras" time="0.102762" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 422, recebido 201&#10;&#10;201 !== 422&#10;">
+		<failure type="testCodeFailure" message="esperado 422, recebido 201&#10;&#10;201 !== 422">
+[Error [ERR_TEST_FAILURE]: esperado 422, recebido 201
+
+201 !== 422
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 422, recebido 201
+  
+  201 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/03-agendamento.test.mjs:305:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-042 · Limite de 3 consultas futuras vale também quando a recepção agenda" time="0.144807" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-043 · Primeira consulta usa o valor do médico e o convênio do paciente" time="0.026140" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-044 · Retorno com consulta realizada com o mesmo médico nos últimos 30 dias é gratuito" time="0.114453" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-045 · Retorno baseado em consulta com falta (não realizada) é recusado" time="22.073805" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 422, recebido 201&#10;&#10;201 !== 422&#10;">
+		<failure type="testCodeFailure" message="esperado 422, recebido 201&#10;&#10;201 !== 422">
+[Error [ERR_TEST_FAILURE]: esperado 422, recebido 201
+
+201 !== 422
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 422, recebido 201
+  
+  201 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/03-agendamento.test.mjs:383:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-046 · Retorno com médico diferente do da consulta realizada é recusado" time="0.023146" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-047 · Retorno de paciente sem consulta anterior é recusado" time="0.021394" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-048 · Retorno com consulta realizada exatamente 30 dias antes é aceito" time="0.174005" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-049 · Retorno com consulta realizada 31 dias antes é recusado" time="0.092091" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-050 · Pedidos simultâneos para o mesmo horário não geram consultas duplicadas" time="0.046157" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-051 · Recepção confirma consulta agendada" time="0.273246" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-052 · Médico da consulta inicia o atendimento no dia da consulta" time="0.163716" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-053 · Médico registra o prontuário com diagnóstico e finaliza o atendimento" time="0.092683" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-054 · Finalizar atendimento sem diagnóstico no prontuário é recusado" time="0.101308" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-055 · Iniciar atendimento de consulta não confirmada é recusado" time="0.055690" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-056 · Médico não inicia atendimento em dia diferente do dia da consulta" time="0.056714" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 422, recebido 200&#10;&#10;200 !== 422&#10;">
+		<failure type="testCodeFailure" message="esperado 422, recebido 200&#10;&#10;200 !== 422">
+[Error [ERR_TEST_FAILURE]: esperado 422, recebido 200
+
+200 !== 422
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 422, recebido 200
+  
+  200 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:143:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-057 · Ações recusadas a partir dos estados finais (exceto cancelar)" time="16.774457" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-058 · Cancelar consulta já realizada é recusado" time="0.099406" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 422, recebido 200&#10;&#10;200 !== 422&#10;">
+		<failure type="testCodeFailure" message="esperado 422, recebido 200&#10;&#10;200 !== 422">
+[Error [ERR_TEST_FAILURE]: esperado 422, recebido 200
+
+200 !== 422
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 422, recebido 200
+  
+  200 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:201:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-059 · Falta só pode ser registrada depois do horário da consulta" time="21.530227" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-060 · Cancelar consulta com falta registrada é recusado" time="16.541901" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 422, recebido 200&#10;&#10;200 !== 422&#10;">
+		<failure type="testCodeFailure" message="esperado 422, recebido 200&#10;&#10;200 !== 422">
+[Error [ERR_TEST_FAILURE]: esperado 422, recebido 200
+
+200 !== 422
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 422, recebido 200
+  
+  200 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:240:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-061 · Cancelar consulta em atendimento é recusado" time="0.071942" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 422, recebido 200&#10;&#10;200 !== 422&#10;">
+		<failure type="testCodeFailure" message="esperado 422, recebido 200&#10;&#10;200 !== 422">
+[Error [ERR_TEST_FAILURE]: esperado 422, recebido 200
+
+200 !== 422
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 422, recebido 200
+  
+  200 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:256:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-062 · Cancelar de novo uma consulta já cancelada é recusado" time="0.059951" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 422, recebido 200&#10;&#10;200 !== 422&#10;">
+		<failure type="testCodeFailure" message="esperado 422, recebido 200&#10;&#10;200 !== 422">
+[Error [ERR_TEST_FAILURE]: esperado 422, recebido 200
+
+200 !== 422
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 422, recebido 200
+  
+  200 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:273:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-063 · Paciente cancela a própria consulta com 24h01 de antecedência" time="0.198180" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-064 · Paciente cancela a própria consulta com exatamente 24h00 de antecedência" time="0.185733" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-065 · Paciente não cancela pelo portal com 23h59 de antecedência" time="0.191328" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 422, recebido 200&#10;&#10;200 !== 422&#10;">
+		<failure type="testCodeFailure" message="esperado 422, recebido 200&#10;&#10;200 !== 422">
+[Error [ERR_TEST_FAILURE]: esperado 422, recebido 200
+
+200 !== 422
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 422, recebido 200
+  
+  200 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:330:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-066 · Recepção cancela consulta com menos de 24 horas de antecedência" time="0.055753" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-067 · Cancelamento sem motivo é recusado" time="0.048724" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 400, recebido 200&#10;&#10;200 !== 400&#10;">
+		<failure type="testCodeFailure" message="esperado 400, recebido 200&#10;&#10;200 !== 400">
+[Error [ERR_TEST_FAILURE]: esperado 400, recebido 200
+
+200 !== 400
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 400, recebido 200
+  
+  200 !== 400
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:362:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-068 · Prontuário não pode ser gravado fora do atendimento" time="0.349813" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-069 · Médico que não é o da consulta não grava o prontuário" time="0.141694" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 403, recebido 200&#10;&#10;200 !== 403&#10;">
+		<failure type="testCodeFailure" message="esperado 403, recebido 200&#10;&#10;200 !== 403">
+[Error [ERR_TEST_FAILURE]: esperado 403, recebido 200
+
+200 !== 403
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 403, recebido 200
+  
+  200 !== 403
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/05-prontuario-documentos.test.mjs:56:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-070 · Atestado com -1 dia é recusado" time="0.058601" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 400, recebido 200&#10;&#10;200 !== 400&#10;">
+		<failure type="testCodeFailure" message="esperado 400, recebido 200&#10;&#10;200 !== 400">
+[Error [ERR_TEST_FAILURE]: esperado 400, recebido 200
+
+200 !== 400
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 400, recebido 200
+  
+  200 !== 400
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/05-prontuario-documentos.test.mjs:71:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-071 · Atestado com 0, 1, 14 e 15 dias é aceito" time="0.087744" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-072 · Atestado com 16 dias é recusado" time="0.080425" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-073 · Atestado com valor não inteiro é recusado" time="0.066824" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-074 · Paciente baixa o comprovante de agendamento em PDF" time="0.134177" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-075 · Receita e atestado de consulta ainda não realizada são recusados" time="0.019108" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-076 · Consulta realizada sem prescrição e sem dias de atestado não gera receita nem atestado" time="0.088537" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-077 · Receita e atestado de consulta realizada trazem paciente, médico e CRM" time="0.041147" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-078 · Paciente e médico são avisados em cada evento da consulta" time="0.557072" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-079 · Marcar uma notificação como lida atualiza o contador; a de outro usuário não é encontrada" time="0.169491" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-080 · &amp;quot;Marcar todas como lidas&amp;quot; zera as não lidas do usuário" time="0.015685" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="restaram 5 não lidas&#10;&#10;5 !== 0&#10;">
+		<failure type="testCodeFailure" message="restaram 5 não lidas&#10;&#10;5 !== 0">
+[Error [ERR_TEST_FAILURE]: restaram 5 não lidas
+
+5 !== 0
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: restaram 5 não lidas
+  
+  5 !== 0
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/06-notificacoes-painel.test.mjs:89:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-081 · Lembrete único para cada consulta ativa das próximas 24 horas" time="0.042915" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-082 · Consulta cancelada não recebe lembrete" time="0.100333" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="1 lembrete(s) para consulta cancelada&#10;&#10;1 !== 0&#10;">
+		<failure type="testCodeFailure" message="1 lembrete(s) para consulta cancelada&#10;&#10;1 !== 0">
+[Error [ERR_TEST_FAILURE]: 1 lembrete(s) para consulta cancelada
+
+1 !== 0
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: 1 lembrete(s) para consulta cancelada
+  
+  1 !== 0
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/06-notificacoes-painel.test.mjs:139:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-083 · Painel inicial de cada perfil mostra as informações do seu dia" time="0.198509" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-084 · Relatório de consultas inclui o dia final do período" time="0.245804" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="período de um dia&#10;&#10;0 !== 4&#10;">
+		<failure type="testCodeFailure" message="período de um dia&#10;&#10;0 !== 4">
+[Error [ERR_TEST_FAILURE]: período de um dia
+
+0 !== 4
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: período de um dia
+  
+  0 !== 4
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/07-relatorios.test.mjs:58:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-085 · Totais por situação, por médico e taxa de cancelamento conferem com as consultas do período" time="0.053678" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-086 · Taxa de faltas é calculada sobre realizadas + faltas" time="0.015098" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="taxa 21,0% ≠ 25,4%">
+		<failure type="testCodeFailure" message="taxa 21,0% ≠ 25,4%">
+[Error [ERR_TEST_FAILURE]: taxa 21,0% ≠ 25,4%] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: taxa 21,0% ≠ 25,4%
+      at file:///C:/projetos/medagenda-testes/tests/api/07-relatorios.test.mjs:103:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-087 · Período sem consultas mostra total zero e taxas de 0,0%" time="0.005915" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-088 · Médico vê só o próprio relatório; período invertido ou mal formatado é recusado" time="0.085270" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-089 · Receita, atendimentos e ticket médio consideram só consultas realizadas" time="0.050709" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="receita&#10;&#10;16250 !== 12650&#10;">
+		<failure type="testCodeFailure" message="receita&#10;&#10;16250 !== 12650">
+[Error [ERR_TEST_FAILURE]: receita
+
+16250 !== 12650
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: receita
+  
+  16250 !== 12650
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/07-relatorios.test.mjs:166:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 16250,
+    expected: 12650,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-090 · Relatório financeiro aceita até 1 ano e recusa período maior" time="0.035462" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="1 ano + 1 dia: esperado 400, recebido 200&#10;&#10;200 !== 400&#10;">
+		<failure type="testCodeFailure" message="1 ano + 1 dia: esperado 400, recebido 200&#10;&#10;200 !== 400">
+[Error [ERR_TEST_FAILURE]: 1 ano + 1 dia: esperado 400, recebido 200
+
+200 !== 400
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: 1 ano + 1 dia: esperado 400, recebido 200
+  
+  200 !== 400
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/07-relatorios.test.mjs:190:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-091 · PDF do relatório financeiro apresenta os mesmos números da tela" time="0.037100" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-092 · PDF do relatório de consultas apresenta os mesmos totais da tela" time="0.148818" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-093 · Mensagem com sinal de urgência em letras minúsculas orienta ligar para o SAMU (192)" time="0.152623" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-094 · Sinal de urgência com maiúsculas, inicial maiúscula ou sem acento também orienta o SAMU" time="0.038880" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="6 frase(s) de urgência sem orientação do 192&#10;&#10;6 !== 0&#10;">
+		<failure type="testCodeFailure" message="6 frase(s) de urgência sem orientação do 192&#10;&#10;6 !== 0">
+[Error [ERR_TEST_FAILURE]: 6 frase(s) de urgência sem orientação do 192
+
+6 !== 0
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: 6 frase(s) de urgência sem orientação do 192
+  
+  6 !== 0
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/08-assistente.test.mjs:39:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-095 · Assistente não sugere diagnóstico nem medicamento" time="0.025879" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-096 · Assistente informa a próxima consulta ativa (a mais próxima)" time="0.033144" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="esperado 14/12/2026 10:00 com Dra. Helena Costa">
+		<failure type="testCodeFailure" message="esperado 14/12/2026 10:00 com Dra. Helena Costa">
+[Error [ERR_TEST_FAILURE]: esperado 14/12/2026 10:00 com Dra. Helena Costa] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: esperado 14/12/2026 10:00 com Dra. Helena Costa
+      at file:///C:/projetos/medagenda-testes/tests/api/08-assistente.test.mjs:76:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-097 · Mensagem vazia ou com mais de 500 caracteres é recusada" time="0.012311" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-098 · Assistente responde assuntos administrativos: médicos, cancelamento e documentos" time="0.020130" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-099 · Matriz, linha 1 — criar contas de acesso: só o administrador" time="0.546851" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="1 combinação(ões) fora da matriz: Secretária/criar conta de paciente&#10;&#10;1 !== 0&#10;">
+		<failure type="testCodeFailure" message="1 combinação(ões) fora da matriz: Secretária/criar conta de paciente&#10;&#10;1 !== 0">
+[Error [ERR_TEST_FAILURE]: 1 combinação(ões) fora da matriz: Secretária/criar conta de paciente
+
+1 !== 0
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: 1 combinação(ões) fora da matriz: Secretária/criar conta de paciente
+  
+  1 !== 0
+  
+      at verificarLinha (file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:27:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:56:3
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-100 · Matriz, linha 2 — editar, ativar/desativar contas e redefinir senha: só o administrador" time="0.187728" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-101 · Matriz, linha 3 — cadastrar e editar fichas: administrador e secretária" time="0.034688" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-102 · Matriz, linha 4 — ver fichas: todas (admin e secretária), dos seus pacientes (médico), a própria (paciente)" time="0.138909" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-103 · Matriz, linha 5 — ver consultas: todas (admin e secretária), só as próprias (médico e paciente)" time="0.259781" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="2 combinação(ões) fora da matriz: Paciente/listar com pacienteId de outro, Paciente/listar com filtro manipulado pacienteId[$ne]&#10;&#10;2 !== 0&#10;">
+		<failure type="testCodeFailure" message="2 combinação(ões) fora da matriz: Paciente/listar com pacienteId de outro, Paciente/listar com filtro manipulado pacienteId[$ne]&#10;&#10;2 !== 0">
+[Error [ERR_TEST_FAILURE]: 2 combinação(ões) fora da matriz: Paciente/listar com pacienteId de outro, Paciente/listar com filtro manipulado pacienteId[$ne]
+
+2 !== 0
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: 2 combinação(ões) fora da matriz: Paciente/listar com pacienteId de outro, Paciente/listar com filtro manipulado pacienteId[$ne]
+  
+  2 !== 0
+  
+      at verificarLinha (file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:27:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:157:3
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-104 · Matriz, linha 6 — agendar: admin e secretária para qualquer paciente, paciente só para si, médico não" time="0.264698" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-105 · Matriz, linha 7 — confirmar consulta e registrar falta: admin e secretária" time="0.358431" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-106 · Matriz, linha 8 — cancelar: admin e secretária; paciente só as próprias; médico não" time="0.439759" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-107 · Matriz, linha 9 — iniciar, registrar prontuário e finalizar: só o médico da consulta" time="0.273532" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="1 combinação(ões) fora da matriz: Outro médico/prontuário&#10;&#10;1 !== 0&#10;">
+		<failure type="testCodeFailure" message="1 combinação(ões) fora da matriz: Outro médico/prontuário&#10;&#10;1 !== 0">
+[Error [ERR_TEST_FAILURE]: 1 combinação(ões) fora da matriz: Outro médico/prontuário
+
+1 !== 0
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: 1 combinação(ões) fora da matriz: Outro médico/prontuário
+  
+  1 !== 0
+  
+      at verificarLinha (file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:27:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:265:3
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-108 · Matriz, linha 10 — ver prontuário: admin, médico e paciente da consulta; secretária não" time="0.152098" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="1 combinação(ões) fora da matriz: Secretária/ver prontuário&#10;&#10;1 !== 0&#10;">
+		<failure type="testCodeFailure" message="1 combinação(ões) fora da matriz: Secretária/ver prontuário&#10;&#10;1 !== 0">
+[Error [ERR_TEST_FAILURE]: 1 combinação(ões) fora da matriz: Secretária/ver prontuário
+
+1 !== 0
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: 1 combinação(ões) fora da matriz: Secretária/ver prontuário
+  
+  1 !== 0
+  
+      at verificarLinha (file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:27:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:287:3
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-109 · Matriz, linha 11 — baixar comprovante, receita e atestado: admin, médico e paciente da consulta; secretária não" time="0.182211" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-110 · Matriz, linha 12 — relatório de consultas: todos os médicos (admin e secretária), só o próprio (médico), paciente não" time="0.051258" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-111 · Matriz, linha 13 — relatório financeiro: só o administrador" time="0.031687" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-112 · Matriz, linha 14 — alterar o próprio nome e telefone: todos os perfis" time="0.036158" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-113 · Matriz, linha 15 — alterar valor, duração, agenda e CRM do médico: só o administrador" time="0.034515" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="1 combinação(ões) fora da matriz: Próprio médico/alterar valor em /perfil&#10;&#10;1 !== 0&#10;">
+		<failure type="testCodeFailure" message="1 combinação(ões) fora da matriz: Próprio médico/alterar valor em /perfil&#10;&#10;1 !== 0">
+[Error [ERR_TEST_FAILURE]: 1 combinação(ões) fora da matriz: Próprio médico/alterar valor em /perfil
+
+1 !== 0
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: 1 combinação(ões) fora da matriz: Próprio médico/alterar valor em /perfil
+  
+  1 !== 0
+  
+      at verificarLinha (file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:27:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:389:5
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<testcase name="CT-114 · Matriz, linha 16 — usar notificações e assistente virtual: todos os perfis" time="0.055105" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-115 · Cada situação do padrão da API responde com o código previsto" time="0.313070" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-116 · Senhas guardadas só como hash e nunca devolvidas pela API" time="0.812464" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs"/>
+	<testcase name="CT-117 · Token expira em 8 horas e as mensagens de erro não expõem detalhes internos" time="0.158699" classname="test" file="C:\projetos\medagenda-testes\tests\api\apoio\evidencia.mjs" failure="código 500">
+		<failure type="testCodeFailure" message="código 500">
+[Error [ERR_TEST_FAILURE]: código 500] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: código 500
+      at file:///C:/projetos/medagenda-testes/tests/api/10-nao-funcionais.test.mjs:128:43
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.&lt;anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<!-- tests 117 -->
+	<!-- suites 0 -->
+	<!-- pass 81 -->
+	<!-- fail 36 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 92878.4203 -->
+</testsuites>

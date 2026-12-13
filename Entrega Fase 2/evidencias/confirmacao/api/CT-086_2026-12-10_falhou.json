@@ -1,0 +1,170 @@
+{
+  "id": "CT-086",
+  "requisitos": "RN16",
+  "titulo": "Taxa de faltas é calculada sobre realizadas + faltas",
+  "tecnica": "Partição de equivalência (período com realizadas, faltas e canceladas)",
+  "precondicoes": "Dados iniciais; logado como admin; mesmo período do CT-085.",
+  "passos": [
+    "GET /api/relatorios/consultas?inicio=…&fim=…",
+    "Calcular faltas ÷ (realizadas + faltas) com as contagens do próprio relatório"
+  ],
+  "esperado": "taxaFaltas = faltas ÷ (realizadas + faltas).",
+  "executadoEm": "2026-12-10 21:48:35",
+  "duracaoMs": 24,
+  "situacao": "Falhou",
+  "obtido": "Realizadas 50, faltas 17, total 81. Taxa do relatório: 21,0% (faltas ÷ total = 21,0%). Esperada: 25,4%.",
+  "falha": "taxa 21,0% ≠ 25,4%",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:35",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/consultas?inicio=2026-11-09&fim=2026-12-06",
+      "status": 200,
+      "ms": 24,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-11-09",
+          "fim": "2026-12-06"
+        },
+        "total": 81,
+        "porStatus": {
+          "AGENDADA": 0,
+          "CONFIRMADA": 0,
+          "EM_ATENDIMENTO": 0,
+          "REALIZADA": 50,
+          "CANCELADA": 14,
+          "FALTOU": 17
+        },
+        "taxaFaltas": 0.20987654320987653,
+        "taxaCancelamento": 0.1728395061728395,
+        "porMedico": [
+          {
+            "medico": "Dra. Helena Costa",
+            "total": 38,
+            "realizadas": 21,
+            "faltas": 11
+          },
+          {
+            "medico": "Dra. Marina Duarte",
+            "total": 23,
+            "realizadas": 17,
+            "faltas": 2
+          },
+          {
+            "medico": "Dr. Ricardo Alves",
+            "total": 20,
+            "realizadas": 12,
+            "faltas": 4
+          }
+        ],
+        "consultas": [
+          {
+            "_id": "6b1b483488e79c8d3518729d",
+            "paciente": {
+              "_id": "6b1b483488e79c8d3518722f",
+              "nome": "Fernanda Rocha Alves"
+            },
+            "medico": {
+              "_id": "6b1b483488e79c8d3518721d",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-09T12:00:00.000Z",
+            "fim": "2026-11-09T12:30:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "FALTOU",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Plano Saúde Vida",
+            "criadaPor": "6b1b483488e79c8d35187223",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-11T00:47:48.651Z",
+            "updatedAt": "2026-12-11T00:47:48.651Z"
+          },
+          {
+            "_id": "6b1b483488e79c8d3518729c",
+            "paciente": {
+              "_id": "6b1b483488e79c8d35187233",
+              "nome": "Luíza Martins Costa"
+            },
+            "medico": {
+              "_id": "6b1b483488e79c8d3518721d",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-09T14:30:00.000Z",
+            "fim": "2026-11-09T15:00:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "CANCELADA",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Particular",
+            "criadaPor": "6b1b483488e79c8d35187223",
+            "canceladaPor": "6b1b483488e79c8d35187223",
+            "motivoCancelamento": "Solicitado pelo paciente por telefone",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-11T00:47:48.651Z",
+            "updatedAt": "2026-12-11T00:47:48.651Z"
+          },
+          {
+            "_id": "6b1b483488e79c8d3518729b",
+            "paciente": {
+              "_id": "6b1b483488e79c8d3518723d",
+              "nome": "Thiago Barbosa"
+            },
+            "medico": {
+              "_id": "6b1b483488e79c8d3518721d",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-09T17:00:00.000Z",
+            "fim": "2026-11-09T17:30:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "REALIZADA",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Particular",
+            "criadaPor": "6b1b483488e79c8d35187223",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-11T00:47:48.651Z",
+            "updatedAt": "2026-12-11T00:47:48.651Z"
+          },
+          {
+            "_id": "6b1b483488e79c8d3518729e",
+            "paciente": {
+              "_id": "6b1b483488e79c8d35187237",
+              "nome": "Miguel Duarte Neves"
+            },
+            "medico": {
+              "_id": "6b1b483488e79c8d35187221",
+              "nome": "Dra. Marina Duarte",
+              "especialidade": "Pediatria"
+            },
+            "inicio": "2026-11-09T18:40:00.000Z",
+            "fim": "2026-11-09T19:00:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "REALIZADA",
+            "motivo": "",
+            "valor": 250,
+            "convenio": "Plano Saúde Vida",
+            "criadaPor": "6b1b483488e79c8d35187223",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-11T00:47:48.651Z",
+            "updatedAt": "2026-12-11T00:47:48.651Z"
+          },
+          "... mais 77 itens (total 81)"
+        ]
+      }
+    }
+  ]
+}

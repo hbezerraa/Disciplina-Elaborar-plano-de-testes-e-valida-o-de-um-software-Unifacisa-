@@ -1,0 +1,218 @@
+[
+  {
+    "chave": "SE-02/B1",
+    "titulo": "PDF do relatório de consultas lista as consultas com a hora em UTC (3 horas a mais) e sem o ano",
+    "requisito": "RN19, RF15",
+    "casos": [
+      "CT-142"
+    ],
+    "severidade": "Média",
+    "prioridade": "Média",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface (botão Exportar PDF da tela Relatórios) e API (GET /api/relatorios/consultas.pdf)",
+    "perfil": "Administrador (admin); o mesmo ocorre no PDF gerado pela médica (helena.costa)",
+    "ambiente": "Windows 11; API em contêiner Docker; texto do PDF extraído com pypdf e páginas vistas no Chrome 158",
+    "precondicoes": "Dados iniciais restaurados; período de 01/11/2026 a 30/11/2026.",
+    "dataHora": "10/12/2026 15:28 (sessão SE-02); CT-142 às 15:32",
+    "passos": [
+      "Entrar como administrador e abrir Relatórios.",
+      "Informar 01/11/2026 a 30/11/2026, clicar em Aplicar e depois em Exportar PDF.",
+      "Na lista \"Consultas do período\", procurar a consulta de José Antônio Pereira com a Dra. Helena Costa, marcada para 02/11/2026 às 11:00 (como mostram a agenda, a tela de detalhe e o comprovante)."
+    ],
+    "esperado": "A lista traz data e hora de Brasília no formato dd/mm/aaaa hh:mm: \"02/11/2026 11:00\" (RN19).",
+    "obtido": "A linha aparece como \"02/11 14:00\": hora em UTC (3 horas a mais) e data sem o ano. Todas as linhas têm o mesmo deslocamento; há consultas listadas às 20:00 e às 20:40, fora do horário da clínica (7h às 19h, segundo o próprio assistente). O comprovante da mesma consulta mostra \"02/11/2026, 11:00\", de modo que dois documentos da clínica dão horários diferentes para a mesma consulta. Os totais do PDF batem com a tela.",
+    "frequencia": "Sempre (relatório geral e relatório filtrado por médico; 5 de 5 consultas conferidas no CT-142).",
+    "triagem": "Confirmado pelo CT-142. Os rodapés e os demais PDFs usam \"10/12/2026, 15:28\", com vírgula entre data e hora, o mesmo desvio de formato já apontado na interface pelo CT-125; fica anotado aqui para a correção ser feita junto.",
+    "evidencias": "evidencias/sessoes/pdf/SE-02-relatorio-consultas-nov.pdf; evidencias/sessoes/pdf/SE-02-comprovante-jose-0211.pdf; evidencias/sessoes/SE-02-relatorio-nov-pagina-2.png e -3.png; evidencias/api/CT-142_2026-12-10_falhou.json; evidencias/api/execucao-casos-novos-se02-a.txt"
+  },
+  {
+    "chave": "SE-02/B2",
+    "titulo": "Secretária vê o prontuário completo na tela de detalhe da consulta",
+    "requisito": "RNF02, Permissões (linha 10)",
+    "casos": [
+      "CT-139",
+      "CT-108"
+    ],
+    "severidade": "Crítica",
+    "prioridade": "Alta",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface (tela de detalhe da consulta) e API (GET /api/consultas/{id})",
+    "perfil": "Secretária (joana.lima)",
+    "ambiente": "Windows 11; Chrome 158 sem janela, 1280 × 800",
+    "precondicoes": "Dados iniciais; consulta realizada com prontuário registrado (José Antônio Pereira, 02/11/2026 11:00, Dra. Helena Costa).",
+    "dataHora": "10/12/2026 15:29 (sessão SE-02); CT-139 às 15:30",
+    "passos": [
+      "Entrar como joana.lima.",
+      "Abrir a consulta realizada de José Antônio Pereira em 02/11/2026 11:00 pela agenda (endereço /consultas/{id}).",
+      "Observar a área de atendimento."
+    ],
+    "esperado": "A secretária vê os dados da consulta e do paciente, sem a seção Prontuário (matriz de permissões, linha 10: \"Ver prontuário\", secretária: Não; RNF02).",
+    "obtido": "A tela mostra o prontuário completo: queixa, anamnese, diagnóstico (\"Extrassístoles benignas\") e conduta. Os botões de PDF não aparecem e os PDFs voltam 403 \"Documentos clínicos são restritos...\": só os documentos estão protegidos. A API entrega o mesmo prontuário à secretária (CT-108).",
+    "frequencia": "Sempre (duas consultas: a de 15:29, na sessão, e a do CT-139, com diagnóstico \"Faringite viral\").",
+    "triagem": "Mesma causa do CT-108: a API devolve o prontuário a quem não pode vê-lo e a tela exibe o que recebe. Na consolidação, os dois casos ficam num relato só.",
+    "evidencias": "evidencias/sessoes/SE-02-secretaria-detalhe-consulta.png; evidencias/ui/telas/CT-139_secretaria-ve-prontuario.png; evidencias/ui-execucao-casos-novos-ct139.txt"
+  },
+  {
+    "chave": "SE-02/B3",
+    "titulo": "Atestado em PDF termina a data com vírgula e ponto soltos (\"a partir de 10/12/2026,.\")",
+    "requisito": "RF09, RN14",
+    "casos": [
+      "CT-140"
+    ],
+    "severidade": "Baixa",
+    "prioridade": "Média",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface (botão Atestado (PDF)) e API (GET /api/consultas/{id}/atestado.pdf)",
+    "perfil": "Paciente (carlos.lima); o administrador recebe o mesmo texto",
+    "ambiente": "Windows 11; API em contêiner Docker; texto do PDF extraído com pypdf",
+    "precondicoes": "Consulta de hoje confirmada (Carlos Eduardo Lima, 10/12/2026 16:00, Dra. Helena Costa).",
+    "dataHora": "10/12/2026 15:31 (sessão SE-02); CT-140 às 15:32",
+    "passos": [
+      "Como médica, iniciar o atendimento, gravar o prontuário com 1 dia de atestado e finalizar.",
+      "Como paciente, baixar o atestado em PDF.",
+      "Ler a frase do afastamento."
+    ],
+    "esperado": "\"... necessita de 1 dia de afastamento de suas atividades a partir de 10/12/2026.\"",
+    "obtido": "\"... necessita de 1 dia(s) de afastamento de suas atividades a partir de 10/12/2026,.\": vírgula e ponto soltos depois da data. O atestado de outra consulta da massa (Miguel Duarte Neves, 14/10/2026, 3 dias) termina do mesmo jeito. O texto também usa \"dia(s)\" em vez de concordar com o número de dias.",
+    "frequencia": "Sempre (três atestados: Carlos, 1 dia, às 15:31; Roberto, 15 dias, às 15:50; e o do CT-140, de Miguel, 3 dias).",
+    "triagem": "Confirmado pelo CT-140. Documento entregue a terceiros (empregador, escola); correção simples.",
+    "evidencias": "evidencias/sessoes/pdf/SE-02-realizada-atestado.pdf; evidencias/sessoes/pdf/SE-02-atestado-15-dias.pdf; evidencias/api/CT-140_2026-12-10_falhou.json; evidencias/api/execucao-casos-novos-se02-a.txt"
+  },
+  {
+    "chave": "SE-02/B4",
+    "titulo": "Comprovante em PDF mostra a situação com o código interno (AGENDADA, EM_ATENDIMENTO, REALIZADA...)",
+    "requisito": "RF09, RN14",
+    "casos": [
+      "CT-141"
+    ],
+    "severidade": "Baixa",
+    "prioridade": "Baixa",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface (botão Comprovante (PDF)) e API (GET /api/consultas/{id}/comprovante.pdf)",
+    "perfil": "Paciente (ana.souza e carlos.lima) e administrador",
+    "ambiente": "Windows 11; API em contêiner Docker; texto do PDF extraído com pypdf",
+    "precondicoes": "Dados iniciais; consultas em cada situação.",
+    "dataHora": "10/12/2026 15:28 a 15:39 (sessão SE-02); CT-141 às 15:32",
+    "passos": [
+      "Baixar o comprovante de uma consulta agendada, de uma em atendimento e de uma realizada.",
+      "Ler a linha \"Situação:\"."
+    ],
+    "esperado": "A situação por extenso, como na tela e no relatório: \"Agendada\", \"Em atendimento\", \"Realizada\", \"Cancelada\", \"Faltou\".",
+    "obtido": "\"Situação: AGENDADA\", \"Situação: EM_ATENDIMENTO\", \"Situação: REALIZADA\"; no CT-141, também \"CANCELADA\" e \"FALTOU\". É o código interno do sistema, com sublinhado, num documento entregue ao paciente.",
+    "frequencia": "Sempre (seis comprovantes na sessão: realizada, em atendimento, agendada, falta, cancelada e retorno; cinco situações no CT-141).",
+    "triagem": "Confirmado pelo CT-141.",
+    "evidencias": "evidencias/sessoes/pdf/SE-02-em-atendimento-comprovante.pdf; evidencias/sessoes/pdf/SE-02-comprovante-jose-0211.pdf; evidencias/sessoes/pdf/SE-02-comprovante-ana-futura.pdf; evidencias/sessoes/pdf/SE-02-comprovante-falta.pdf; evidencias/sessoes/pdf/SE-02-comprovante-cancelada.pdf; evidencias/sessoes/pdf/SE-02-comprovante-retorno.pdf; evidencias/api/CT-141_2026-12-10_falhou.json"
+  },
+  {
+    "chave": "SE-02/B5",
+    "titulo": "Receita em PDF troca os sinais ≥ e ≤ da posologia por \"e e \"d",
+    "requisito": "RF09, RN14",
+    "casos": [
+      "CT-143"
+    ],
+    "severidade": "Alta",
+    "prioridade": "Alta",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface (botão Receita (PDF)) e API (GET /api/consultas/{id}/receita.pdf)",
+    "perfil": "Médica (helena.costa) registra a prescrição; administrador e paciente baixam a receita",
+    "ambiente": "Windows 11; API em contêiner Docker; texto do PDF extraído com pypdf e página vista no Chrome 158",
+    "precondicoes": "Consulta de hoje confirmada (Roberto Farias, 10/12/2026 17:30, Dra. Helena Costa).",
+    "dataHora": "10/12/2026 15:33 (sessão SE-02); CT-143 às 15:34",
+    "passos": [
+      "Como médica, iniciar o atendimento e gravar uma prescrição com a posologia \"se a glicemia ficar ≥ 180 mg/dL ou ≤ 70 mg/dL, procurar atendimento\".",
+      "Finalizar a consulta.",
+      "Baixar a receita em PDF e ler a posologia."
+    ],
+    "esperado": "A posologia sai como foi escrita, com \"≥ 180 mg/dL\" e \"≤ 70 mg/dL\" (RN14: a receita traz a prescrição registrada).",
+    "obtido": "A receita mostra \"se a glicemia ficar \"e 180 mg/dL ou \"d 70 mg/dL\": os dois sinais viram aspas seguidas de letra e a condição de uso deixa de ser legível. O prontuário guarda o texto certo. Os caracteres µ, ½, travessão e acentos saem corretos; doze itens e uma posologia longa cabem numa página, com assinatura e CRM.",
+    "frequencia": "Sempre (duas receitas: a de 15:33, na sessão, e a do CT-143).",
+    "triagem": "Classificado como Alta: a receita é o documento que o paciente segue em casa e leva à farmácia, e a condição para usar o medicamento se perde. Provável causa: a fonte usada no PDF não tem esses dois caracteres.",
+    "evidencias": "evidencias/sessoes/pdf/SE-02-receita-longa.pdf; evidencias/sessoes/SE-02-receita-longa-visual.png; evidencias/api/CT-143_2026-12-10_falhou.json; evidencias/api/execucao-casos-novos-se02-b.txt"
+  },
+  {
+    "chave": "SE-02/B6",
+    "titulo": "Tela de Relatórios mostra e exporta números de um período diferente do que está nos campos de data",
+    "requisito": "RF15, RNF07",
+    "casos": [
+      "CT-145"
+    ],
+    "severidade": "Média",
+    "prioridade": "Média",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface (tela Relatórios)",
+    "perfil": "Administrador (admin)",
+    "ambiente": "Windows 11; Chrome 158 sem janela, 1280 × 800",
+    "precondicoes": "Dados iniciais; tela Relatórios com o período de 01/11/2026 a 30/11/2026 aplicado.",
+    "dataHora": "10/12/2026 15:35 a 15:42 (sessão SE-02); CT-145 às 15:45",
+    "passos": [
+      "Com novembro aplicado, trocar as datas para 30/11/2026 a 01/11/2026 e clicar em Aplicar.",
+      "Na aba Financeiro, trocar para 01/12/2025 a 10/12/2026 (mais de 1 ano) e clicar em Aplicar.",
+      "Trocar as datas para 01/10/2026 a 31/10/2026, sem clicar em Aplicar, e clicar em Exportar PDF."
+    ],
+    "esperado": "Os números exibidos e exportados correspondem ao período que está nos campos. Quando o período é recusado, os números anteriores somem ou ficam marcados como de outro período.",
+    "obtido": "Período invertido: aviso \"A data final deve ser igual ou posterior à inicial\" e, logo abaixo, as 82 consultas de novembro. Mais de 1 ano: aviso \"Período máximo de 1 ano\" com R$ 5.350,00 e 21 atendimentos do período anterior. Datas trocadas sem Aplicar: o PDF exportado é de 01/11 a 30/11, enquanto os campos mostram 01/10 a 31/10. Com o servidor parado (15:41), os campos ficam com novembro sobre os números do período padrão. Nada na tela indica que os números são de outro período; só o cabeçalho do PDF traz o período usado.",
+    "frequencia": "Sempre (quatro situações diferentes).",
+    "triagem": "Confirmado pelo CT-145. Risco de o gestor copiar ou enviar números achando que são de outro período.",
+    "evidencias": "evidencias/sessoes/SE-02-periodo-invertido.png; evidencias/sessoes/SE-02-financeiro-mais-de-um-ano.png; evidencias/sessoes/SE-02-exportar-sem-aplicar-datas-novas.png; evidencias/sessoes/SE-02-relatorios-aplicar-servidor-fora.png; evidencias/ui/telas/CT-145_relatorios-periodo-recusado-com-numeros-antigos.png; evidencias/ui-execucao-casos-novos-ct145.txt"
+  },
+  {
+    "chave": "SE-02/B7",
+    "titulo": "Filtro Médico da tela de Relatórios não oferece médico desativado, mesmo com consultas no período",
+    "requisito": "RF15",
+    "casos": [
+      "CT-149"
+    ],
+    "severidade": "Média",
+    "prioridade": "Baixa",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface (tela Relatórios, filtro Médico)",
+    "perfil": "Administrador (admin)",
+    "ambiente": "Windows 11; Chrome 158 sem janela, 1280 × 800",
+    "precondicoes": "Dados iniciais; Dr. Ricardo Alves com 19 consultas em novembro de 2026.",
+    "dataHora": "10/12/2026 15:52 (sessão SE-02); CT-149 às 15:53",
+    "passos": [
+      "Como administrador, desativar o Dr. Ricardo Alves (no teste, por PATCH /api/usuarios/{id}/ativo).",
+      "Abrir Relatórios, informar 01/11/2026 a 30/11/2026 e clicar em Aplicar.",
+      "Abrir o filtro Médico."
+    ],
+    "esperado": "O Dr. Ricardo continua no filtro, para gerar o relatório de novembro só com as consultas dele (RF15: relatório por período e por médico).",
+    "obtido": "O filtro oferece só Todos, Dra. Helena Costa, Dra. Marina Duarte e o médico de teste. O relatório geral continua com as consultas do Dr. Ricardo (19 em novembro; 16 atendimentos e R$ 5.600,00 no financeiro) e a API aceita o medicoId dele, mas pela tela não há como tirar o relatório só dele.",
+    "frequencia": "Sempre (duas execuções: 15:52, na sessão, e o CT-149).",
+    "triagem": "Confirmado pelo CT-149. Alternativa: a tabela Por médico do relatório geral mostra os totais dele, mas não a lista de consultas. O médico foi reativado depois de cada execução.",
+    "evidencias": "evidencias/sessoes/SE-02-relatorios-medico-desativado.png; evidencias/ui/telas/CT-149_relatorios-filtro-sem-medico-desativado.png; evidencias/ui-execucao-casos-novos-ct149.txt"
+  },
+  {
+    "chave": "SE-02/B8",
+    "titulo": "Receita, atestado e comprovante são montados de novo a cada download: a data de emissão vira a hora do download e mudanças posteriores no cadastro aparecem em documentos antigos",
+    "requisito": "RF09, RN14",
+    "casos": [
+      "CT-150"
+    ],
+    "severidade": "Média",
+    "prioridade": "Alta",
+    "etapa": "Confirmado",
+    "versao": "MedAgenda v1.0 (rodapé da tela: \"v1.0 · ambiente de testes\"); imagens Docker da API sha256:e5f7e0edcd18 e da interface sha256:2230fc27c04a; banco mongo:7",
+    "acesso": "Interface (botões Receita, Atestado e Comprovante em PDF) e API (GET /api/consultas/{id}/receita.pdf, /atestado.pdf e /comprovante.pdf)",
+    "perfil": "Paciente (ana.souza); o mesmo ocorre para o administrador",
+    "ambiente": "Windows 11; API em contêiner Docker; texto do PDF extraído com pypdf",
+    "precondicoes": "Dados iniciais; consulta realizada da Ana em 07/12/2026 10:00 com a Dra. Helena Costa, prontuário com prescrição registrado em 07/12/2026 10:30 (prontuario.registradoEm).",
+    "dataHora": "10/12/2026 21:24 a 21:26 (sessão SE-02); CT-150 às 21:25. Também visível nos PDFs baixados às 15:07 (SE-01) e entre 15:28 e 15:50 (SE-02).",
+    "passos": [
+      "Entrar como ana.souza e baixar a receita da consulta de 07/12/2026.",
+      "Baixar a mesma receita de novo um minuto depois e comparar a linha \"Documento emitido eletronicamente em ...\".",
+      "Como administrador, trocar o CRM da Dra. Helena (PUT /api/usuarios/{id}), baixar a receita de novo e depois devolver o CRM original."
+    ],
+    "esperado": "A receita traz a data em que foi emitida (o registro do prontuário, 07/12/2026 10:30) e os dados do médico daquele momento, iguais a cada download.",
+    "obtido": "O primeiro download diz \"emitido eletronicamente em 10/12/2026, 21:24\" e o segundo, \"... 21:25\". Com o CRM trocado para \"CRM/PB 99999\", a receita de 07/12 passa a sair com o CRM novo. A receita e o atestado da mesma consulta de Roberto, baixados às 15:33 e às 15:50, dizem ter sido emitidos em horários diferentes. Uma receita antiga passa a parecer recente, embora a validade de uma receita conte da emissão.",
+    "frequencia": "Sempre (todos os PDFs baixados nas duas sessões; CT-150 com outra consulta).",
+    "triagem": "Confirmado pelo CT-150. Severidade Média porque a \"Data da consulta\" impressa no mesmo documento permite a quem confere perceber a data real; prioridade Alta por se tratar de documentos com valor legal (receita e atestado). O CRM foi devolvido ao valor original logo depois do teste.",
+    "evidencias": "evidencias/sessoes/pdf/SE-02-receita-ana-0712-download-1.pdf; evidencias/sessoes/pdf/SE-02-receita-ana-0712-download-2.pdf; evidencias/sessoes/pdf/SE-02-receita-ana-0712-depois-do-crm.pdf; evidencias/api/CT-150_2026-12-10_falhou.json; evidencias/api/execucao-casos-novos-se02-e.txt"
+  }
+]

@@ -1,0 +1,202 @@
+{
+  "id": "CT-152",
+  "requisitos": "RN17",
+  "titulo": "Financeiro de um período só com consultas futuras não conta receita nem atendimentos",
+  "tecnica": "Partição de equivalência (situação da consulta: agendada, confirmada e cancelada × realizada)",
+  "precondicoes": "Caso criado na sessão SE-02. Dados iniciais; logado como administrador; período de amanhã a depois de amanhã, com consultas agendadas, confirmadas ou canceladas e nenhuma realizada.",
+  "passos": [
+    "GET /api/consultas e separar por situação as consultas de amanhã e de depois de amanhã",
+    "GET /api/relatorios/financeiro com esse período"
+  ],
+  "esperado": "Receita R$ 0,00 e 0 atendimentos: pela RN17, só as consultas realizadas entram no financeiro.",
+  "executadoEm": "2026-12-10 21:31:05",
+  "duracaoMs": 244,
+  "situacao": "Falhou",
+  "obtido": "Consultas de 11/12/2026 e 12/12/2026 por situação: 1 CONFIRMADA, 1 CANCELADA, 2 AGENDADA. Financeiro do período: receita 650, 4 atendimento(s).",
+  "falha": "Expected values to be strictly equal:\n\n4 !== 0\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:31:05",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas",
+      "status": 200,
+      "ms": 49,
+      "resposta": [
+        {
+          "_id": "6b1b429481f7ccf34b29a071",
+          "paciente": {
+            "_id": "6b1b429481f7ccf34b29a055",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b429481f7ccf34b29a04b",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-12T12:30:00.000Z",
+          "fim": "2026-10-12T13:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b429481f7ccf34b29a051",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:23:48.431Z",
+          "updatedAt": "2026-12-11T00:23:48.431Z"
+        },
+        {
+          "_id": "6b1b429481f7ccf34b29a072",
+          "paciente": {
+            "_id": "6b1b429481f7ccf34b29a06d",
+            "nome": "Helena Vitória Ramos",
+            "cpf": "123.465.636-17",
+            "dataNascimento": "2021-08-01T15:00:00.000Z",
+            "telefone": "(83) 99901-1009",
+            "convenio": "Bem Estar Saúde",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b429481f7ccf34b29a04f",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-10-12T16:40:00.000Z",
+          "fim": "2026-10-12T17:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "FALTOU",
+          "motivo": "",
+          "valor": 250,
+          "convenio": "Bem Estar Saúde",
+          "criadaPor": "6b1b429481f7ccf34b29a051",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:23:48.432Z",
+          "updatedAt": "2026-12-11T00:23:48.432Z"
+        },
+        {
+          "_id": "6b1b429481f7ccf34b29a075",
+          "paciente": {
+            "_id": "6b1b429481f7ccf34b29a061",
+            "nome": "Luíza Martins Costa",
+            "cpf": "123.460.051-00",
+            "dataNascimento": "1962-01-30T15:00:00.000Z",
+            "telefone": "(83) 99901-1004",
+            "convenio": "Particular",
+            "alergias": "Penicilina"
+          },
+          "medico": {
+            "_id": "6b1b429481f7ccf34b29a04d",
+            "nome": "Dr. Ricardo Alves",
+            "crm": "CRM/PB 20456",
+            "especialidade": "Cardiologia"
+          },
+          "inicio": "2026-10-13T11:40:00.000Z",
+          "fim": "2026-10-13T12:20:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "FALTOU",
+          "motivo": "",
+          "valor": 350,
+          "convenio": "Particular",
+          "criadaPor": "6b1b429481f7ccf34b29a051",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:23:48.432Z",
+          "updatedAt": "2026-12-11T00:23:48.432Z"
+        },
+        {
+          "_id": "6b1b429481f7ccf34b29a073",
+          "paciente": {
+            "_id": "6b1b429481f7ccf34b29a055",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b429481f7ccf34b29a04b",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-13T14:00:00.000Z",
+          "fim": "2026-10-13T14:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b429481f7ccf34b29a051",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:23:48.432Z",
+          "updatedAt": "2026-12-11T00:23:48.432Z"
+        },
+        "... mais 199 itens (total 203)"
+      ]
+    },
+    {
+      "hora": "21:31:05",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2026-12-11&fim=2026-12-12",
+      "status": 200,
+      "ms": 9,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-12-11",
+          "fim": "2026-12-12"
+        },
+        "receita": 650,
+        "atendimentos": 4,
+        "ticketMedio": 162.5,
+        "porMedico": [
+          {
+            "medico": "Dra. Helena Costa",
+            "atendimentos": 3,
+            "receita": 400
+          },
+          {
+            "medico": "Dra. Marina Duarte",
+            "atendimentos": 1,
+            "receita": 250
+          }
+        ],
+        "porConvenio": [
+          {
+            "convenio": "Bem Estar Saúde",
+            "atendimentos": 1,
+            "receita": 250
+          },
+          {
+            "convenio": "Particular",
+            "atendimentos": 2,
+            "receita": 200
+          },
+          {
+            "convenio": "Plano Saúde Vida",
+            "atendimentos": 1,
+            "receita": 200
+          }
+        ]
+      }
+    }
+  ]
+}

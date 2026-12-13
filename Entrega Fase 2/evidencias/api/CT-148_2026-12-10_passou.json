@@ -1,0 +1,60 @@
+{
+  "id": "CT-148",
+  "requisitos": "RN13, RN14",
+  "titulo": "Prontuário não pode ser alterado depois que a consulta é finalizada",
+  "tecnica": "Transição de estados (prontuário com a consulta já Realizada), complementando o CT-068",
+  "precondicoes": "Caso criado na sessão SE-02. Ficha e médico de teste criados no próprio caso; consulta realizada hoje com prescrição.",
+  "passos": [
+    "Criar e realizar uma consulta com o prontuário padrão (Paracetamol)",
+    "Como o médico da consulta, PUT /api/consultas/{id}/prontuario com outra prescrição",
+    "GET /api/consultas/{id}/receita.pdf"
+  ],
+  "esperado": "422 \"O prontuário só pode ser registrado durante o atendimento\"; a receita continua com a prescrição original.",
+  "executadoEm": "2026-12-10 15:50:00",
+  "duracaoMs": 164,
+  "situacao": "Passou",
+  "obtido": "Alteração depois de finalizada: 422 \"O prontuário só pode ser registrado durante o atendimento\". Receita: 200, com a prescrição original (Paracetamol).",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [
+    "pdf/CT-148_1.pdf"
+  ],
+  "chamadas": [
+    {
+      "hora": "15:50:00",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1af45864818028a66e79a9/prontuario",
+      "corpo": {
+        "queixa": "Alterada",
+        "diagnostico": "Alterado",
+        "conduta": "Alterada",
+        "prescricao": [
+          {
+            "medicamento": "Amoxicilina 500 mg",
+            "posologia": "8/8 h"
+          }
+        ],
+        "atestadoDias": 0
+      },
+      "status": 422,
+      "ms": 5,
+      "resposta": {
+        "erro": "O prontuário só pode ser registrado durante o atendimento"
+      }
+    },
+    {
+      "hora": "15:50:00",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1af45864818028a66e79a9/receita.pdf",
+      "status": 200,
+      "ms": 14,
+      "resposta": {
+        "pdf": "2174 bytes",
+        "arquivo": "pdf/CT-148_1.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nReceituário\nPaciente: QA Paciente 121018500001\nCPF: 732.069.682-75\nData da consulta: 10/12/2026, 15:58\n1. Paracetamol 500 mg\n1 comprimido de 6/6 h se dor, por até 3 dias\nDra. QA Agenda Ampla\nCRM/PB 99001 · Clínica Geral\nDocumento emitido eletronicamente em 10/12/2026, 15:50 · Código 6b1af45864818028a66e79a9"
+      }
+    }
+  ]
+}

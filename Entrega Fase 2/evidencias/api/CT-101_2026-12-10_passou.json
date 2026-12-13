@@ -1,0 +1,196 @@
+{
+  "id": "CT-101",
+  "requisitos": "Permissões (linha 3), RF03",
+  "titulo": "Matriz, linha 3 — cadastrar e editar fichas: administrador e secretária",
+  "tecnica": "Tabela de decisão (ação × perfil)",
+  "precondicoes": "Tokens dos quatro perfis.",
+  "passos": [
+    "POST /api/pacientes e PUT /api/pacientes/{ficha QA} com cada perfil"
+  ],
+  "esperado": "Administrador e secretária: 201 e 200. Médico e paciente: 403.",
+  "executadoEm": "2026-12-10 14:27:49",
+  "duracaoMs": 34,
+  "situacao": "Passou",
+  "obtido": "Administrador — cadastrar: 201; Administrador — editar: 200; Secretária — cadastrar: 201; Secretária — editar: 200; Médico — cadastrar: 403; Médico — editar: 403; Paciente — cadastrar: 403; Paciente — editar: 403.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:49",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Ficha Matriz 12101727487",
+        "cpf": "922.560.826-87",
+        "dataNascimento": "1980-01-01",
+        "telefone": "(83) 99999-0002"
+      },
+      "status": 201,
+      "ms": 4,
+      "resposta": {
+        "nome": "QA Ficha Matriz 12101727487",
+        "cpf": "922.560.826-87",
+        "dataNascimento": "1980-01-01T00:00:00.000Z",
+        "sexo": "OUTRO",
+        "telefone": "(83) 99999-0002",
+        "email": "",
+        "convenio": "Particular",
+        "carteirinha": "",
+        "alergias": "",
+        "observacoes": "",
+        "_id": "6b1ae115f5c5644793384b76",
+        "createdAt": "2026-12-10T17:27:49.442Z",
+        "updatedAt": "2026-12-10T17:27:49.442Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "admin",
+      "metodo": "PUT",
+      "caminho": "/pacientes/6b1ae115f5c5644793384b74",
+      "corpo": {
+        "telefone": "(83) 97777-0001"
+      },
+      "status": 200,
+      "ms": 5,
+      "resposta": {
+        "_id": "6b1ae115f5c5644793384b74",
+        "nome": "QA Paciente 121017274802",
+        "cpf": "200.721.677-93",
+        "dataNascimento": "1992-04-15T00:00:00.000Z",
+        "sexo": "F",
+        "telefone": "(83) 97777-0001",
+        "email": "",
+        "convenio": "Particular",
+        "carteirinha": "",
+        "alergias": "",
+        "observacoes": "",
+        "createdAt": "2026-12-10T17:27:49.437Z",
+        "updatedAt": "2026-12-10T17:27:49.446Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Ficha Matriz 12101727488",
+        "cpf": "567.784.780-12",
+        "dataNascimento": "1980-01-01",
+        "telefone": "(83) 99999-0002"
+      },
+      "status": 201,
+      "ms": 4,
+      "resposta": {
+        "nome": "QA Ficha Matriz 12101727488",
+        "cpf": "567.784.780-12",
+        "dataNascimento": "1980-01-01T00:00:00.000Z",
+        "sexo": "OUTRO",
+        "telefone": "(83) 99999-0002",
+        "email": "",
+        "convenio": "Particular",
+        "carteirinha": "",
+        "alergias": "",
+        "observacoes": "",
+        "_id": "6b1ae115f5c5644793384b79",
+        "createdAt": "2026-12-10T17:27:49.451Z",
+        "updatedAt": "2026-12-10T17:27:49.451Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "joana",
+      "metodo": "PUT",
+      "caminho": "/pacientes/6b1ae115f5c5644793384b74",
+      "corpo": {
+        "telefone": "(83) 97777-0002"
+      },
+      "status": 200,
+      "ms": 4,
+      "resposta": {
+        "_id": "6b1ae115f5c5644793384b74",
+        "nome": "QA Paciente 121017274802",
+        "cpf": "200.721.677-93",
+        "dataNascimento": "1992-04-15T00:00:00.000Z",
+        "sexo": "F",
+        "telefone": "(83) 97777-0002",
+        "email": "",
+        "convenio": "Particular",
+        "carteirinha": "",
+        "alergias": "",
+        "observacoes": "",
+        "createdAt": "2026-12-10T17:27:49.437Z",
+        "updatedAt": "2026-12-10T17:27:49.455Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "helena",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Ficha Matriz 12101727489",
+        "cpf": "194.835.403-99",
+        "dataNascimento": "1980-01-01",
+        "telefone": "(83) 99999-0002"
+      },
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "helena",
+      "metodo": "PUT",
+      "caminho": "/pacientes/6b1ae115f5c5644793384b74",
+      "corpo": {
+        "telefone": "(83) 97777-0003"
+      },
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Ficha Matriz 121017274810",
+        "cpf": "715.149.270-71",
+        "dataNascimento": "1980-01-01",
+        "telefone": "(83) 99999-0002"
+      },
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:49",
+      "conta": "ana",
+      "metodo": "PUT",
+      "caminho": "/pacientes/6b1ae115f5c5644793384b74",
+      "corpo": {
+        "telefone": "(83) 97777-0004"
+      },
+      "status": 403,
+      "ms": 4,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    }
+  ]
+}

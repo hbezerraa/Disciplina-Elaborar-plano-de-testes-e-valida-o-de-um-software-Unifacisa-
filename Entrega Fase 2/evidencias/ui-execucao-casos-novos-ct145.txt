@@ -1,0 +1,5 @@
+Bateria de interface iniciada em 2026-12-10 15:45:41 contra http://localhost:8080
+✖ CT-145 · Período recusado na tela de Relatórios não deixa à mostra os números de outro período (6.8 s)
+    a tela mantém 82 consultas (números de 01/11 a 30/11) sob os campos de 30/11 a 01/11, sem indicar que são de outro período
+
+Fim: 15:45:49. 1 falhou.

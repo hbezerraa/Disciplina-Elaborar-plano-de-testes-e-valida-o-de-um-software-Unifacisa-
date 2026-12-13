@@ -1,0 +1,87 @@
+{
+  "id": "CT-091",
+  "requisitos": "RN17, RF15",
+  "titulo": "PDF do relatório financeiro apresenta os mesmos números da tela",
+  "tecnica": "Partição de equivalência (mesmo período na tela e no PDF)",
+  "precondicoes": "Logado como admin; período de 4 semanas terminando no último domingo.",
+  "passos": [
+    "GET /api/relatorios/financeiro?… (dados da tela)",
+    "GET /api/relatorios/financeiro.pdf?… e extrair o texto"
+  ],
+  "esperado": "O PDF traz a mesma receita total, os mesmos atendimentos, o mesmo ticket médio e as mesmas receitas por médico e por convênio, em reais com duas casas.",
+  "executadoEm": "2026-12-10 14:27:48",
+  "duracaoMs": 36,
+  "situacao": "Passou",
+  "obtido": "200 application/pdf. 9 de 9 valores da tela encontrados no PDF.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [
+    "pdf/CT-091_1.pdf"
+  ],
+  "chamadas": [
+    {
+      "hora": "14:27:48",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2026-11-09&fim=2026-12-06",
+      "status": 200,
+      "ms": 9,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-11-09",
+          "fim": "2026-12-06"
+        },
+        "receita": 16250,
+        "atendimentos": 64,
+        "ticketMedio": 253.90625,
+        "porMedico": [
+          {
+            "medico": "Dr. Ricardo Alves",
+            "atendimentos": 16,
+            "receita": 5600
+          },
+          {
+            "medico": "Dra. Helena Costa",
+            "atendimentos": 27,
+            "receita": 5400
+          },
+          {
+            "medico": "Dra. Marina Duarte",
+            "atendimentos": 21,
+            "receita": 5250
+          }
+        ],
+        "porConvenio": [
+          {
+            "convenio": "Particular",
+            "atendimentos": 25,
+            "receita": 6650
+          },
+          {
+            "convenio": "Plano Saúde Vida",
+            "atendimentos": 21,
+            "receita": 5200
+          },
+          {
+            "convenio": "Bem Estar Saúde",
+            "atendimentos": 18,
+            "receita": 4400
+          }
+        ]
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro.pdf?inicio=2026-11-09&fim=2026-12-06",
+      "status": 200,
+      "ms": 25,
+      "resposta": {
+        "pdf": "2450 bytes",
+        "arquivo": "pdf/CT-091_1.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nRelatório financeiro\nPeríodo: 09/11/2026 a 06/12/2026\nReceita total: R$ 16.250,00\nAtendimentos: 64\nTicket médio: R$ 253,91\nPor médico\nMédico Atendimentos Receita\nDr. Ricardo Alves 16 R$ 5.600,00\nDra. Helena Costa 27 R$ 5.400,00\nDra. Marina Duarte 21 R$ 5.250,00\nPor convênio\nConvênio Atendimentos Receita\nParticular 25 R$ 6.650,00\nPlano Saúde Vida 21 R$ 5.200,00\nBem Estar Saúde 18 R$ 4.400,00\nGerado em 10/12/2026, 14:27 · Documento de uso interno"
+      }
+    }
+  ]
+}

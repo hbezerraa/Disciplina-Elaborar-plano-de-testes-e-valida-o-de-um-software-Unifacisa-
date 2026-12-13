@@ -1,0 +1,70 @@
+{
+  "id": "CT-097",
+  "requisitos": "RF13, RNF01",
+  "titulo": "Mensagem vazia ou com mais de 500 caracteres é recusada",
+  "tecnica": "Análise de valor limite (0, 500 e 501 caracteres)",
+  "precondicoes": "Logada como ana.souza.",
+  "passos": [
+    "POST /api/chat com mensagem \"   \"",
+    "POST /api/chat com 500 caracteres",
+    "POST /api/chat com 501 caracteres"
+  ],
+  "esperado": "Vazia: 400 \"Escreva uma mensagem\". 500: 201. 501: 400 \"Mensagem com no máximo 500 caracteres\".",
+  "executadoEm": "2026-12-10 14:27:48",
+  "duracaoMs": 11,
+  "situacao": "Passou",
+  "obtido": "Vazia: 400 \"Escreva uma mensagem\". 500: 201. 501: 400 \"Mensagem com no máximo 500 caracteres\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "   "
+      },
+      "status": 400,
+      "ms": 4,
+      "resposta": {
+        "erro": "Escreva uma mensagem"
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1ae114f5c5644793384b50",
+        "createdAt": "2026-12-10T17:27:48.588Z",
+        "updatedAt": "2026-12-10T17:27:48.588Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "Mensagem com no máximo 500 caracteres"
+      }
+    }
+  ]
+}

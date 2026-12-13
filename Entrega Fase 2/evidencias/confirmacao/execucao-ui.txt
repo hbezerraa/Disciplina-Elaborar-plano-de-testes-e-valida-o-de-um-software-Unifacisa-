@@ -1,0 +1,33 @@
+Bateria de interface iniciada em 2026-12-10 21:48:57 contra http://localhost:8080
+✖ CT-118 · Login acessível: nomes, contraste, ordem de foco e uso só pelo teclado (4.9 s)
+    Tela de login: 1 texto(s) abaixo do contraste mínimo ("Rua das Acácias, 120 · Centro · Campina Grande - PB" 2.41:1)
+✖ CT-119 · Agendar consulta só pelo teclado, com nomes acessíveis, contraste e foco visível (7.3 s)
+    horário escolhido indicado só pela cor: nenhum estado selecionado exposto (aria-pressed/aria-checked ausentes)
+✖ CT-120 · Notificações acessíveis: nome do sino, contraste e marcação só pelo teclado (10.3 s)
+    o botão do sino tem nome acessível "14", que não diz a função
+✖ CT-124 · Mensagens de erro claras e visíveis perto da ação ou do campo (10.6 s)
+    mensagem "Escolha um horário" fica fora da área visível no celular | mensagem "Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias" fica fora da área visível no celular | mensagem da ficha fica fora da área visível ao salvar | campos com erro não identificados (nome, cpf, tel) | sessão vencida leva ao login sem nenhuma explicação
+✖ CT-125 · Datas, horas e valores exibidos na interface no formato e fuso corretos (5.8 s)
+    Minhas consultas (lista) mostra "14/12/2026 13:00" em vez de "14/12/2026 10:00" | Detalhe da consulta (título) mostra "14/12/2026, 10:00" em vez de "14/12/2026 10:00" | Início (próximas consultas) mostra "14/12/2026, 10:00" em vez de "14/12/2026 10:00" | Notificações mostram "10/12/2026, 18:48", fora do formato dd/mm/aaaa hh:mm
+✖ CT-126 · Contador do sino acompanha na hora as notificações marcadas como lidas (5.9 s)
+    após marcar uma, o sino continuou em 13 (API 12) | após marcar todas, o sino continuou em 13 (API 2)
+✖ CT-128 · Cada perfil vê na tela só o menu, as rotas e os botões que a matriz permite (38.8 s)
+    joana abriu /usuarios/novo | joana: a tela oferece a aba Financeiro, que a matriz não permite (linha 13) | secretária vê "Criar acesso ao portal", mas a matriz reserva a criação de contas ao administrador (linha 1) | helena: a tela oferece a aba Financeiro, que a matriz não permite (linha 13) | médico pode editar o próprio valor de consulta na tela (linha 15)
+✖ CT-134 · Mensagem antiga do assistente mostra data e hora (dd/mm/aaaa hh:mm), não só a hora (2.7 s)
+    balão mostra "21:48" em vez de "08/12/2026 21:48": sem a data, a mensagem de outro dia parece de hoje
+✖ CT-133 · Mensagem acima de 500 caracteres no assistente: a tela avisa o motivo perto do campo (5.5 s)
+    aviso do limite longe do campo de mensagem (559 px, no alto da página) | balão da mensagem recusada fica na tela como se tivesse sido enviada | palavra longa estoura a largura do balão (rolagem horizontal)
+✖ CT-136 · Com o servidor fora do ar, o assistente avisa em português claro e libera o envio (65.0 s)
+    aviso sem explicação em português (Erro 504)
+✖ CT-137 · No celular (390 px), o foco do teclado não passa por itens escondidos do menu (8.2 s)
+    12 parada(s) de foco fora da tela, em itens do menu recolhido (Assistente virtual: "⌂ Início"; Assistente virtual: "▦ Minhas consultas"; Assistente virtual: "+ Agendar consulta"; Assistente virtual: "✦ Assistente virtual"…)
+✖ CT-138 · Ao abrir o assistente com o servidor fora do ar, a tela avisa a falha em vez de mostrar a conversa vazia (29.3 s)
+    nenhum aviso de falha ao carregar a conversa
+✖ CT-139 · Secretária não vê o prontuário na tela de detalhe da consulta (2.9 s)
+    secretária vê o prontuário na tela (diagnóstico "Faringite viral")
+✖ CT-145 · Período recusado na tela de Relatórios não deixa à mostra os números de outro período (6.6 s)
+    a tela mantém 82 consultas (números de 01/11 a 30/11) sob os campos de 30/11 a 01/11, sem indicar que são de outro período
+✖ CT-149 · Filtro de médico da tela de Relatórios oferece médico desativado que tem consultas no período (4.6 s)
+    o filtro não oferece o Dr. Ricardo Alves, que tem consultas no período
+
+Fim: 21:52:27. 15 falhou.

@@ -1,0 +1,29 @@
+{
+  "id": "CT-126",
+  "requisitos": "RN15",
+  "titulo": "Contador do sino acompanha na hora as notificações marcadas como lidas",
+  "tecnica": "Transição de estado (não lidas → lida → todas lidas) comparando tela e API",
+  "precondicoes": "Dados iniciais; ana.souza com notificações não lidas.",
+  "passos": [
+    "Pela API, contar as não lidas da ana.souza",
+    "Entrar como ana.souza, abrir Notificações e anotar o número no sino",
+    "Clicar em \"Marcar como lida\" na primeira notificação e anotar o sino e a API",
+    "Clicar em \"Marcar todas como lidas\" e anotar o sino e a API",
+    "Recarregar a página e anotar o sino"
+  ],
+  "esperado": "O número do sino é sempre igual ao de não lidas: cai 1 logo depois de marcar uma e some (zero) logo depois de marcar todas, sem precisar recarregar.",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 14:35:16",
+  "duracaoMs": 5517,
+  "situacao": "Falhou",
+  "obtido": "Início: API 13 não lidas, sino 13. Após marcar uma: API 12, sino 13. Após \"Marcar todas como lidas\" (mensagem \"10 notificação(ões) marcada(s) como lida(s).\"): API 2, sino 13. Após recarregar: sino 2.",
+  "falha": "após marcar uma, o sino continuou em 13 (API 12) | após marcar todas, o sino continuou em 13 (API 2)",
+  "observacoes": [
+    "Depois de \"Marcar todas como lidas\" ainda restaram 2 não lidas na API (mesmo defeito do CT-080)."
+  ],
+  "telas": [
+    "telas/CT-126_apos-marcar-uma.png",
+    "telas/CT-126_apos-marcar-todas.png",
+    "telas/CT-126_apos-recarregar.png"
+  ]
+}

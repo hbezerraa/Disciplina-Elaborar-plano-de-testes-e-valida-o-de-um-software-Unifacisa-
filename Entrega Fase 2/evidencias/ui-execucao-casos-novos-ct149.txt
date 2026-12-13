@@ -1,0 +1,5 @@
+Bateria de interface iniciada em 2026-12-10 15:53:14 contra http://localhost:8080
+✖ CT-149 · Filtro de médico da tela de Relatórios oferece médico desativado que tem consultas no período (4.9 s)
+    o filtro não oferece o Dr. Ricardo Alves, que tem consultas no período
+
+Fim: 15:53:20. 1 falhou.

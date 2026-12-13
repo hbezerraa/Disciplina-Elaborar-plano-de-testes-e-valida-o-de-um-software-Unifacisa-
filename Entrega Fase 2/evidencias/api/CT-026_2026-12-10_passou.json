@@ -1,0 +1,162 @@
+{
+  "id": "CT-026",
+  "requisitos": "RN06, RF02",
+  "titulo": "Cadastro de médico valida duração, CRM e valor da consulta",
+  "tecnica": "Partição de equivalência (duração fora da lista, CRM fora do formato, valor ≤ 0) com valor limite em 0,01",
+  "precondicoes": "Logado como admin.",
+  "passos": [
+    "POST /api/usuarios (médico) com duracaoConsulta 25",
+    "POST /api/usuarios (médico) com CRM \"CRM 12345\"",
+    "POST /api/usuarios (médico) com valorConsulta 0",
+    "POST /api/usuarios (médico) com valorConsulta 0,01 e os demais dados válidos"
+  ],
+  "esperado": "400 nos três primeiros, cada um com a mensagem do campo; 201 no último.",
+  "executadoEm": "2026-12-10 14:26:23",
+  "duracaoMs": 85,
+  "situacao": "Passou",
+  "obtido": "Duração 25: 400 (duracaoConsulta: 15, 20, 30, 40 ou 60 minutos). CRM inválido: 400 (crm: formato CRM/UF 12345). Valor 0: 400 (valorConsulta: maior que zero). Valor 0,01: 201.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:23",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "Dr. QA Validação 1",
+        "email": "qa.medico.valida.12101726231@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "MEDICO",
+        "crm": "CRM/PB 12345",
+        "especialidade": "Ortopedia",
+        "valorConsulta": 150,
+        "duracaoConsulta": 25,
+        "agenda": [
+          {
+            "diaSemana": 3,
+            "inicio": "08:00",
+            "fim": "12:00"
+          }
+        ]
+      },
+      "status": 400,
+      "ms": 4,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "duracaoConsulta: 15, 20, 30, 40 ou 60 minutos"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "Dr. QA Validação 2",
+        "email": "qa.medico.valida.12101726232@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "MEDICO",
+        "crm": "CRM 12345",
+        "especialidade": "Ortopedia",
+        "valorConsulta": 150,
+        "duracaoConsulta": 30,
+        "agenda": [
+          {
+            "diaSemana": 3,
+            "inicio": "08:00",
+            "fim": "12:00"
+          }
+        ]
+      },
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "crm: formato CRM/UF 12345"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "Dr. QA Validação 3",
+        "email": "qa.medico.valida.12101726233@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "MEDICO",
+        "crm": "CRM/PB 12345",
+        "especialidade": "Ortopedia",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "agenda": [
+          {
+            "diaSemana": 3,
+            "inicio": "08:00",
+            "fim": "12:00"
+          }
+        ]
+      },
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "valorConsulta: maior que zero"
+        ]
+      }
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "Dr. QA Validação 4",
+        "email": "qa.medico.valida.12101726234@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "MEDICO",
+        "crm": "CRM/PB 12345",
+        "especialidade": "Ortopedia",
+        "valorConsulta": 0.01,
+        "duracaoConsulta": 30,
+        "agenda": [
+          {
+            "diaSemana": 3,
+            "inicio": "08:00",
+            "fim": "12:00"
+          }
+        ]
+      },
+      "status": 201,
+      "ms": 76,
+      "resposta": {
+        "nome": "Dr. QA Validação 4",
+        "email": "qa.medico.valida.12101726234@teste.dev",
+        "perfil": "MEDICO",
+        "telefone": "",
+        "ativo": true,
+        "crm": "CRM/PB 12345",
+        "especialidade": "Ortopedia",
+        "valorConsulta": 0.01,
+        "duracaoConsulta": 30,
+        "agenda": [
+          {
+            "diaSemana": 3,
+            "inicio": "08:00",
+            "fim": "12:00"
+          }
+        ],
+        "_id": "6b1ae0bff5c5644793384301",
+        "createdAt": "2026-12-10T17:26:23.786Z",
+        "updatedAt": "2026-12-10T17:26:23.786Z"
+      }
+    }
+  ]
+}

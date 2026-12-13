@@ -1,0 +1,444 @@
+{
+  "id": "CT-116",
+  "requisitos": "RNF02",
+  "titulo": "Senhas guardadas só como hash e nunca devolvidas pela API",
+  "tecnica": "Suposição de erro (inspeção do banco e das respostas que trazem usuários)",
+  "precondicoes": "Dados iniciais; acesso de leitura ao MongoDB do ambiente de teste (contêiner medagenda-mongo-1).",
+  "passos": [
+    "Consultar no MongoDB, só para leitura, os campos de senha da coleção usuarios",
+    "Chamar login, GET /api/perfil, GET /api/usuarios (admin), POST /api/usuarios, GET /api/medicos e GET /api/consultas",
+    "Procurar nas respostas o campo senhaHash, qualquer hash bcrypt ou a senha em texto"
+  ],
+  "esperado": "No banco, todas as senhas são hash bcrypt (começam com $2) e não há campo com a senha em texto. Nenhuma resposta da API traz senhaHash, hash ou senha.",
+  "executadoEm": "2026-12-10 14:27:52",
+  "duracaoMs": 812,
+  "situacao": "Passou",
+  "obtido": "Banco: 38 de 38 senhas em hash bcrypt; 0 registro(s) com senha em texto. API: 0 de 6 respostas com senha ou hash.",
+  "falha": null,
+  "observacoes": [
+    "MongoDB: 38 usuários; exemplo de senhaHash: $2a$10$… (60 caracteres)."
+  ],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:52",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "ana.souza@email.dev",
+        "senha": "Paciente@2026"
+      },
+      "status": 200,
+      "ms": 71,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1ae0b312b16e0232b253a3",
+          "nome": "Ana Beatriz Souza",
+          "email": "ana.souza@email.dev",
+          "perfil": "PACIENTE",
+          "telefone": "(83) 99901-1001",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "paciente": "6b1ae0b312b16e0232b253a1",
+          "agenda": [],
+          "createdAt": "2026-12-10T17:26:11.853Z",
+          "updatedAt": "2026-12-10T17:26:11.853Z"
+        }
+      }
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/perfil",
+      "status": 200,
+      "ms": 5,
+      "resposta": {
+        "_id": "6b1ae0b312b16e0232b253a3",
+        "nome": "Ana Beatriz Souza",
+        "email": "ana.souza@email.dev",
+        "perfil": "PACIENTE",
+        "telefone": "(83) 99901-1001",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "paciente": {
+          "_id": "6b1ae0b312b16e0232b253a1",
+          "nome": "Ana Beatriz Souza",
+          "cpf": "123.456.700-88",
+          "dataNascimento": "1990-03-14T15:00:00.000Z",
+          "sexo": "F",
+          "telefone": "(83) 99901-1001",
+          "email": "ana.souza@email.dev",
+          "convenio": "Plano Saúde Vida",
+          "carteirinha": "PSV-004512",
+          "alergias": "Dipirona",
+          "observacoes": "",
+          "createdAt": "2026-12-10T17:26:11.851Z",
+          "updatedAt": "2026-12-10T17:26:11.851Z",
+          "__v": 0
+        },
+        "agenda": [],
+        "createdAt": "2026-12-10T17:26:11.853Z",
+        "updatedAt": "2026-12-10T17:26:11.853Z"
+      }
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/usuarios",
+      "status": 200,
+      "ms": 8,
+      "resposta": [
+        {
+          "_id": "6b1ae0b312b16e0232b25395",
+          "nome": "Administrador do Sistema",
+          "email": "admin@medagenda.dev",
+          "perfil": "ADMIN",
+          "telefone": "(83) 3333-0000",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-10T17:26:11.624Z",
+          "updatedAt": "2026-12-10T17:26:11.624Z"
+        },
+        {
+          "_id": "6b1ae0bdf5c56447933842b0",
+          "nome": "Dr. QA Cadastro",
+          "email": "qa.med.12101726203@teste.dev",
+          "perfil": "MEDICO",
+          "telefone": "",
+          "ativo": true,
+          "crm": "CRM/PB 54321",
+          "especialidade": "Dermatologia",
+          "valorConsulta": 220,
+          "duracaoConsulta": 30,
+          "agenda": [
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "12:00"
+            }
+          ],
+          "createdAt": "2026-12-10T17:26:21.670Z",
+          "updatedAt": "2026-12-10T17:26:21.670Z"
+        },
+        {
+          "_id": "6b1ae0bff5c5644793384301",
+          "nome": "Dr. QA Validação 4",
+          "email": "qa.medico.valida.12101726234@teste.dev",
+          "perfil": "MEDICO",
+          "telefone": "",
+          "ativo": true,
+          "crm": "CRM/PB 12345",
+          "especialidade": "Ortopedia",
+          "valorConsulta": 0.01,
+          "duracaoConsulta": 30,
+          "agenda": [
+            {
+              "diaSemana": 3,
+              "inicio": "08:00",
+              "fim": "12:00"
+            }
+          ],
+          "createdAt": "2026-12-10T17:26:23.786Z",
+          "updatedAt": "2026-12-10T17:26:23.786Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b25399",
+          "nome": "Dr. Ricardo Alves",
+          "email": "ricardo.alves@medagenda.dev",
+          "perfil": "MEDICO",
+          "telefone": "(83) 98811-2002",
+          "ativo": true,
+          "crm": "CRM/PB 20456",
+          "especialidade": "Cardiologia",
+          "valorConsulta": 350,
+          "duracaoConsulta": 40,
+          "agenda": [
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "17:00"
+            },
+            {
+              "diaSemana": 4,
+              "inicio": "08:00",
+              "fim": "17:00"
+            }
+          ],
+          "createdAt": "2026-12-10T17:26:11.705Z",
+          "updatedAt": "2026-12-10T17:26:11.705Z"
+        },
+        "... mais 34 itens (total 38)"
+      ]
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Secretária RNF02",
+        "email": "qa.rnf02.1210172751@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 201,
+      "ms": 71,
+      "resposta": {
+        "nome": "QA Secretária RNF02",
+        "email": "qa.rnf02.1210172751@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "_id": "6b1ae118f5c5644793384dac",
+        "agenda": [],
+        "createdAt": "2026-12-10T17:27:52.925Z",
+        "updatedAt": "2026-12-10T17:27:52.925Z"
+      }
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/medicos",
+      "status": 200,
+      "ms": 5,
+      "resposta": [
+        {
+          "_id": "6b1ae0bdf5c56447933842b0",
+          "nome": "Dr. QA Cadastro",
+          "crm": "CRM/PB 54321",
+          "especialidade": "Dermatologia",
+          "valorConsulta": 220,
+          "duracaoConsulta": 30,
+          "agenda": [
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "12:00"
+            }
+          ]
+        },
+        {
+          "_id": "6b1ae0bff5c5644793384301",
+          "nome": "Dr. QA Validação 4",
+          "crm": "CRM/PB 12345",
+          "especialidade": "Ortopedia",
+          "valorConsulta": 0.01,
+          "duracaoConsulta": 30,
+          "agenda": [
+            {
+              "diaSemana": 3,
+              "inicio": "08:00",
+              "fim": "12:00"
+            }
+          ]
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b25399",
+          "nome": "Dr. Ricardo Alves",
+          "crm": "CRM/PB 20456",
+          "especialidade": "Cardiologia",
+          "valorConsulta": 350,
+          "duracaoConsulta": 40,
+          "agenda": [
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "17:00"
+            },
+            {
+              "diaSemana": 4,
+              "inicio": "08:00",
+              "fim": "17:00"
+            }
+          ]
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b25397",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral",
+          "valorConsulta": 200,
+          "duracaoConsulta": 30,
+          "agenda": [
+            {
+              "diaSemana": 1,
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "diaSemana": 1,
+              "inicio": "14:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "14:00",
+              "fim": "18:00"
+            },
+            "... mais 6 itens (total 10)"
+          ]
+        },
+        "... mais 2 itens (total 6)"
+      ]
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas",
+      "status": 200,
+      "ms": 51,
+      "resposta": [
+        {
+          "_id": "6b1ae0b312b16e0232b253bd",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253a1",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25397",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-12T12:30:00.000Z",
+          "fim": "2026-10-12T13:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.957Z",
+          "updatedAt": "2026-12-10T17:26:11.957Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253be",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253b9",
+            "nome": "Helena Vitória Ramos",
+            "cpf": "123.465.636-17",
+            "dataNascimento": "2021-08-01T15:00:00.000Z",
+            "telefone": "(83) 99901-1009",
+            "convenio": "Bem Estar Saúde",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b2539b",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-10-12T16:40:00.000Z",
+          "fim": "2026-10-12T17:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "FALTOU",
+          "motivo": "",
+          "valor": 250,
+          "convenio": "Bem Estar Saúde",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.957Z",
+          "updatedAt": "2026-12-10T17:26:11.957Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253c1",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253ad",
+            "nome": "Luíza Martins Costa",
+            "cpf": "123.460.051-00",
+            "dataNascimento": "1962-01-30T15:00:00.000Z",
+            "telefone": "(83) 99901-1004",
+            "convenio": "Particular",
+            "alergias": "Penicilina"
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25399",
+            "nome": "Dr. Ricardo Alves",
+            "crm": "CRM/PB 20456",
+            "especialidade": "Cardiologia"
+          },
+          "inicio": "2026-10-13T11:40:00.000Z",
+          "fim": "2026-10-13T12:20:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "FALTOU",
+          "motivo": "",
+          "valor": 350,
+          "convenio": "Particular",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.958Z",
+          "updatedAt": "2026-12-10T17:26:11.958Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253bf",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253a1",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25397",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-13T14:00:00.000Z",
+          "fim": "2026-10-13T14:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.957Z",
+          "updatedAt": "2026-12-10T17:26:11.957Z"
+        },
+        "... mais 264 itens (total 268)"
+      ]
+    }
+  ]
+}

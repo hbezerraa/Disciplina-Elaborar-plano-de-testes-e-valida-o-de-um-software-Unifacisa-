@@ -1,0 +1,16 @@
+{
+  "inicio": "2026-12-10 15:45:41",
+  "fim": "2026-12-10 15:45:49",
+  "navegador": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "totais": {
+    "Falhou": 1
+  },
+  "casos": [
+    {
+      "id": "CT-145",
+      "titulo": "Período recusado na tela de Relatórios não deixa à mostra os números de outro período",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 15:45:41"
+    }
+  ]
+}

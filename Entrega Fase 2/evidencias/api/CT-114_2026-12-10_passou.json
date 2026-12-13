@@ -1,0 +1,301 @@
+{
+  "id": "CT-114",
+  "requisitos": "Permissões (linha 16), RF11, RF13",
+  "titulo": "Matriz, linha 16 — usar notificações e assistente virtual: todos os perfis",
+  "tecnica": "Tabela de decisão (ação × perfil)",
+  "precondicoes": "Tokens dos quatro perfis.",
+  "passos": [
+    "GET /api/notificacoes, GET /api/notificacoes/contagem e POST /api/chat com cada perfil"
+  ],
+  "esperado": "200, 200 e 201 para os quatro perfis.",
+  "executadoEm": "2026-12-10 14:27:51",
+  "duracaoMs": 54,
+  "situacao": "Passou",
+  "obtido": "Administrador — notificações: 200; Administrador — contador: 200; Administrador — assistente: 201; Secretária — notificações: 200; Secretária — contador: 200; Secretária — assistente: 201; Médico — notificações: 200; Médico — contador: 200; Médico — assistente: 201; Paciente — notificações: 200; Paciente — contador: 200; Paciente — assistente: 201.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:51",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/notificacoes",
+      "status": 200,
+      "ms": 5,
+      "resposta": [
+        {
+          "_id": "6b1ae0b412b16e0232b25495",
+          "usuario": "6b1ae0b312b16e0232b25395",
+          "tipo": "INFO",
+          "titulo": "Sistema pronto",
+          "mensagem": "Dados de demonstração carregados.",
+          "lida": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:12.001Z",
+          "updatedAt": "2026-12-10T17:26:12.001Z"
+        }
+      ]
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/notificacoes/contagem",
+      "status": 200,
+      "ms": 4,
+      "resposta": {
+        "naoLidas": 0
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Quais os horários da clínica?"
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b25395",
+        "autor": "ASSISTENTE",
+        "texto": "A clínica funciona de segunda a sexta, das 7h às 19h. Os horários de cada médico aparecem na tela de agendamento.",
+        "_id": "6b1ae117f5c5644793384d85",
+        "createdAt": "2026-12-10T17:27:51.706Z",
+        "updatedAt": "2026-12-10T17:27:51.706Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/notificacoes",
+      "status": 200,
+      "ms": 4,
+      "resposta": [
+        {
+          "_id": "6b1ae0b412b16e0232b25494",
+          "usuario": "6b1ae0b312b16e0232b2539d",
+          "tipo": "INFO",
+          "titulo": "Bem-vinda ao MedAgenda",
+          "mensagem": "Confirme as consultas das próximas 48 horas.",
+          "lida": false,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:12.001Z",
+          "updatedAt": "2026-12-10T17:26:12.001Z"
+        }
+      ]
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/notificacoes/contagem",
+      "status": 200,
+      "ms": 3,
+      "resposta": {
+        "naoLidas": 1
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Quais os horários da clínica?"
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b2539d",
+        "autor": "ASSISTENTE",
+        "texto": "A clínica funciona de segunda a sexta, das 7h às 19h. Os horários de cada médico aparecem na tela de agendamento.",
+        "_id": "6b1ae117f5c5644793384d8b",
+        "createdAt": "2026-12-10T17:27:51.718Z",
+        "updatedAt": "2026-12-10T17:27:51.718Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "helena",
+      "metodo": "GET",
+      "caminho": "/notificacoes",
+      "status": 200,
+      "ms": 4,
+      "resposta": [
+        {
+          "_id": "6b1ae0d8f5c56447933845e9",
+          "usuario": "6b1ae0b312b16e0232b25397",
+          "tipo": "CONSULTA",
+          "titulo": "Nova consulta na agenda",
+          "mensagem": "QA Paciente 121017262329 em 06/01/2027, 14:00.",
+          "lida": false,
+          "consulta": "6b1ae0d8f5c56447933845db",
+          "createdAt": "2026-12-10T17:26:48.482Z",
+          "updatedAt": "2026-12-10T17:26:48.482Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae0c1f5c56447933844be",
+          "usuario": "6b1ae0b312b16e0232b25397",
+          "tipo": "CONSULTA",
+          "titulo": "Nova consulta na agenda",
+          "mensagem": "Ana Beatriz Souza em 04/01/2027, 08:00.",
+          "lida": false,
+          "consulta": "6b1ae0c1f5c56447933844b6",
+          "createdAt": "2026-12-10T17:26:25.774Z",
+          "updatedAt": "2026-12-10T17:26:25.774Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae0c0f5c56447933843c2",
+          "usuario": "6b1ae0b312b16e0232b25397",
+          "tipo": "CONSULTA",
+          "titulo": "Nova consulta na agenda",
+          "mensagem": "QA Paciente 121017262311 em 01/01/2027, 16:00.",
+          "lida": false,
+          "consulta": "6b1ae0c0f5c56447933843bc",
+          "createdAt": "2026-12-10T17:26:24.477Z",
+          "updatedAt": "2026-12-10T17:26:24.477Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae0c0f5c56447933843b4",
+          "usuario": "6b1ae0b312b16e0232b25397",
+          "tipo": "CANCELAMENTO",
+          "titulo": "Consulta cancelada",
+          "mensagem": "QA Paciente 121017262310, 01/01/2027, 16:00, foi cancelada.",
+          "lida": false,
+          "consulta": "6b1ae0c0f5c564479338439f",
+          "createdAt": "2026-12-10T17:26:24.436Z",
+          "updatedAt": "2026-12-10T17:26:24.436Z",
+          "__v": 0
+        },
+        "... mais 10 itens (total 14)"
+      ]
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "helena",
+      "metodo": "GET",
+      "caminho": "/notificacoes/contagem",
+      "status": 200,
+      "ms": 5,
+      "resposta": {
+        "naoLidas": 14
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "helena",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Quais os horários da clínica?"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b25397",
+        "autor": "ASSISTENTE",
+        "texto": "A clínica funciona de segunda a sexta, das 7h às 19h. Os horários de cada médico aparecem na tela de agendamento.",
+        "_id": "6b1ae117f5c5644793384d91",
+        "createdAt": "2026-12-10T17:27:51.733Z",
+        "updatedAt": "2026-12-10T17:27:51.733Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/notificacoes",
+      "status": 200,
+      "ms": 5,
+      "resposta": [
+        {
+          "_id": "6b1ae0c1f5c56447933844bc",
+          "usuario": "6b1ae0b312b16e0232b253a3",
+          "tipo": "CONSULTA",
+          "titulo": "Consulta agendada",
+          "mensagem": "Sua consulta com Dra. Helena Costa foi agendada para 04/01/2027, 08:00.",
+          "lida": true,
+          "consulta": "6b1ae0c1f5c56447933844b6",
+          "createdAt": "2026-12-10T17:26:25.773Z",
+          "updatedAt": "2026-12-10T17:27:47.091Z",
+          "__v": 0
+        },
+        {
+          "_id": "6b1ae0b412b16e0232b25485",
+          "usuario": "6b1ae0b312b16e0232b253a3",
+          "tipo": "CONSULTA",
+          "titulo": "Consulta agendada",
+          "mensagem": "Sua consulta foi registrada pela recepção.",
+          "lida": true,
+          "createdAt": "2026-12-10T14:26:11.870Z",
+          "__v": 0,
+          "updatedAt": "2026-12-10T17:27:47.091Z"
+        },
+        {
+          "_id": "6b1ae0b412b16e0232b25486",
+          "usuario": "6b1ae0b312b16e0232b253a3",
+          "tipo": "LEMBRETE",
+          "titulo": "Lembrete de consulta",
+          "mensagem": "Você tem uma consulta nas próximas 24 horas.",
+          "lida": true,
+          "createdAt": "2026-12-10T11:26:11.870Z",
+          "__v": 0,
+          "updatedAt": "2026-12-10T17:27:47.091Z"
+        },
+        {
+          "_id": "6b1ae0b412b16e0232b25487",
+          "usuario": "6b1ae0b312b16e0232b253a3",
+          "tipo": "CONSULTA",
+          "titulo": "Consulta agendada",
+          "mensagem": "Sua consulta foi registrada pela recepção.",
+          "lida": true,
+          "createdAt": "2026-12-10T08:26:11.870Z",
+          "__v": 0,
+          "updatedAt": "2026-12-10T17:27:47.091Z"
+        },
+        "... mais 11 itens (total 15)"
+      ]
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/notificacoes/contagem",
+      "status": 200,
+      "ms": 3,
+      "resposta": {
+        "naoLidas": 5
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Quais os horários da clínica?"
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "A clínica funciona de segunda a sexta, das 7h às 19h. Os horários de cada médico aparecem na tela de agendamento.",
+        "_id": "6b1ae117f5c5644793384d97",
+        "createdAt": "2026-12-10T17:27:51.746Z",
+        "updatedAt": "2026-12-10T17:27:51.746Z",
+        "__v": 0
+      }
+    }
+  ]
+}

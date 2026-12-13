@@ -1,0 +1,225 @@
+{
+  "id": "CT-150",
+  "requisitos": "RF09, RN14",
+  "titulo": "Receita traz como data de emissão o registro feito pelo médico, e não a hora do download",
+  "tecnica": "Suposição de erro (documento baixado dias depois da consulta)",
+  "precondicoes": "Caso criado na sessão SE-02. Dados iniciais; consulta realizada em dia anterior com prescrição; logado como administrador.",
+  "passos": [
+    "Escolher uma consulta realizada antes de hoje com prescrição (GET /api/consultas/{id}: prontuario.registradoEm)",
+    "GET /api/consultas/{id}/receita.pdf e ler a linha \"Documento emitido eletronicamente em ...\""
+  ],
+  "esperado": "A data de emissão impressa é a do registro do prontuário (prontuario.registradoEm, no horário de Brasília), e não a data e hora em que o arquivo foi baixado.",
+  "executadoEm": "2026-12-10 21:25:19",
+  "duracaoMs": 236,
+  "situacao": "Falhou",
+  "obtido": "Consulta de Patrícia Gomes em 09/12/2026 17:30, prontuário registrado em 09/12/2026 18:00. Receita baixada em 10/12/2026 21:25: \"emitido eletronicamente em 10/12/2026, 21:25\".",
+  "falha": "a data de emissão impressa é a do download\n+ actual - expected\n\n+ '10/12/2026'\n- '09/12/2026'\n",
+  "observacoes": [],
+  "anexos": [
+    "pdf/CT-150_1.pdf"
+  ],
+  "chamadas": [
+    {
+      "hora": "21:25:19",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas",
+      "status": 200,
+      "ms": 63,
+      "resposta": [
+        {
+          "_id": "6b1b429481f7ccf34b29a071",
+          "paciente": {
+            "_id": "6b1b429481f7ccf34b29a055",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b429481f7ccf34b29a04b",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-12T12:30:00.000Z",
+          "fim": "2026-10-12T13:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b429481f7ccf34b29a051",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:23:48.431Z",
+          "updatedAt": "2026-12-11T00:23:48.431Z"
+        },
+        {
+          "_id": "6b1b429481f7ccf34b29a072",
+          "paciente": {
+            "_id": "6b1b429481f7ccf34b29a06d",
+            "nome": "Helena Vitória Ramos",
+            "cpf": "123.465.636-17",
+            "dataNascimento": "2021-08-01T15:00:00.000Z",
+            "telefone": "(83) 99901-1009",
+            "convenio": "Bem Estar Saúde",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b429481f7ccf34b29a04f",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-10-12T16:40:00.000Z",
+          "fim": "2026-10-12T17:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "FALTOU",
+          "motivo": "",
+          "valor": 250,
+          "convenio": "Bem Estar Saúde",
+          "criadaPor": "6b1b429481f7ccf34b29a051",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:23:48.432Z",
+          "updatedAt": "2026-12-11T00:23:48.432Z"
+        },
+        {
+          "_id": "6b1b429481f7ccf34b29a075",
+          "paciente": {
+            "_id": "6b1b429481f7ccf34b29a061",
+            "nome": "Luíza Martins Costa",
+            "cpf": "123.460.051-00",
+            "dataNascimento": "1962-01-30T15:00:00.000Z",
+            "telefone": "(83) 99901-1004",
+            "convenio": "Particular",
+            "alergias": "Penicilina"
+          },
+          "medico": {
+            "_id": "6b1b429481f7ccf34b29a04d",
+            "nome": "Dr. Ricardo Alves",
+            "crm": "CRM/PB 20456",
+            "especialidade": "Cardiologia"
+          },
+          "inicio": "2026-10-13T11:40:00.000Z",
+          "fim": "2026-10-13T12:20:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "FALTOU",
+          "motivo": "",
+          "valor": 350,
+          "convenio": "Particular",
+          "criadaPor": "6b1b429481f7ccf34b29a051",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:23:48.432Z",
+          "updatedAt": "2026-12-11T00:23:48.432Z"
+        },
+        {
+          "_id": "6b1b429481f7ccf34b29a073",
+          "paciente": {
+            "_id": "6b1b429481f7ccf34b29a055",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b429481f7ccf34b29a04b",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-13T14:00:00.000Z",
+          "fim": "2026-10-13T14:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b429481f7ccf34b29a051",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:23:48.432Z",
+          "updatedAt": "2026-12-11T00:23:48.432Z"
+        },
+        "... mais 194 itens (total 198)"
+      ]
+    },
+    {
+      "hora": "21:25:20",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1b429481f7ccf34b29a11d",
+      "status": 200,
+      "ms": 10,
+      "resposta": {
+        "_id": "6b1b429481f7ccf34b29a11d",
+        "paciente": {
+          "_id": "6b1b429481f7ccf34b29a069",
+          "nome": "Patrícia Gomes",
+          "cpf": "123.463.402-35",
+          "dataNascimento": "1993-04-04T15:00:00.000Z",
+          "telefone": "(83) 99901-1007",
+          "convenio": "Bem Estar Saúde",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1b429481f7ccf34b29a04b",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-09T20:30:00.000Z",
+        "fim": "2026-12-09T21:00:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "REALIZADA",
+        "motivo": "",
+        "valor": 200,
+        "convenio": "Bem Estar Saúde",
+        "criadaPor": "6b1b429481f7ccf34b29a051",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "Pressão alta na farmácia",
+          "anamnese": "Paciente relata o quadro descrito, sem outras queixas. Nega comorbidades não registradas.",
+          "diagnostico": "Hipertensão arterial estágio 1",
+          "conduta": "Dieta hipossódica, atividade física e medicação",
+          "prescricao": [
+            {
+              "medicamento": "Losartana 50 mg",
+              "posologia": "1 comprimido pela manhã, uso contínuo"
+            }
+          ],
+          "atestadoDias": 0,
+          "registradoPor": "6b1b429481f7ccf34b29a04b",
+          "registradoEm": "2026-12-09T21:00:00.000Z"
+        },
+        "lembreteEnviado": true,
+        "__v": 0,
+        "createdAt": "2026-12-11T00:23:48.438Z",
+        "updatedAt": "2026-12-11T00:23:48.438Z"
+      }
+    },
+    {
+      "hora": "21:25:20",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1b429481f7ccf34b29a11d/receita.pdf",
+      "status": 200,
+      "ms": 22,
+      "resposta": {
+        "pdf": "2169 bytes",
+        "arquivo": "pdf/CT-150_1.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nReceituário\nPaciente: Patrícia Gomes\nCPF: 123.463.402-35\nData da consulta: 09/12/2026, 17:30\n1. Losartana 50 mg\n1 comprimido pela manhã, uso contínuo\nDra. Helena Costa\nCRM/PB 10234 · Clínica Geral\nDocumento emitido eletronicamente em 10/12/2026, 21:25 · Código 6b1b429481f7ccf34b29a11d"
+      }
+    }
+  ]
+}

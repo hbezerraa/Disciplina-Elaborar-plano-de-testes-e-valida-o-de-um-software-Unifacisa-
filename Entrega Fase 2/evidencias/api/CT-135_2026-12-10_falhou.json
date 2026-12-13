@@ -1,0 +1,120 @@
+{
+  "id": "CT-135",
+  "requisitos": "RF13",
+  "titulo": "As cinco sugestões da tela do assistente recebem resposta sobre o próprio tema",
+  "tecnica": "Partição de equivalência (uma mensagem por sugestão oferecida na tela)",
+  "precondicoes": "Caso criado na sessão SE-01. Logada como ana.souza. Textos copiados dos botões de sugestão da tela Assistente virtual.",
+  "passos": [
+    "POST /api/chat com cada sugestão: \"Quando é minha próxima consulta?\", \"Como cancelo uma consulta?\", \"Quais médicos atendem aqui?\", \"Qual o horário de funcionamento?\", \"Como pego minha receita?\""
+  ],
+  "esperado": "Nenhuma sugestão recebe \"Não entendi\"; \"Como cancelo uma consulta?\" recebe a orientação de cancelamento (até 24 horas antes, pelo menu Minhas consultas).",
+  "executadoEm": "2026-12-10 14:54:23",
+  "duracaoMs": 175,
+  "situacao": "Falhou",
+  "obtido": "\"Quando é minha próxima consulta?\" → \"Sua próxima consulta é em 22/12/2026, 14:30, com D…\"; \"Como cancelo uma consulta?\" → \"Não entendi. Posso ajudar com: próxima consulta, a…\"; \"Quais médicos atendem aqui?\" → \"Nossos médicos: Dr. Ricardo Alves (Cardiologia); D…\"; \"Qual o horário de funcionamento?\" → \"A clínica funciona de segunda a sexta, das 7h às 1…\"; \"Como pego minha receita?\" → \"Depois da consulta, receita, atestado e comprovant…\". Sugestões sem resposta (\"Não entendi\"): 1.",
+  "falha": "sugestão da própria tela sem resposta: \"Como cancelo uma consulta?\"\n\n1 !== 0\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:54:23",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Quando é minha próxima consulta?"
+      },
+      "status": 201,
+      "ms": 13,
+      "resposta": {
+        "usuario": "6b1ae6c3b357cb043a5ecec1",
+        "autor": "ASSISTENTE",
+        "texto": "Sua próxima consulta é em 22/12/2026, 14:30, com Dra. Helena Costa (Clínica Geral). Status: agendada.",
+        "_id": "6b1ae74fe852a8e951c81d93",
+        "createdAt": "2026-12-10T17:54:23.356Z",
+        "updatedAt": "2026-12-10T17:54:23.356Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:54:23",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Como cancelo uma consulta?"
+      },
+      "status": 201,
+      "ms": 7,
+      "resposta": {
+        "usuario": "6b1ae6c3b357cb043a5ecec1",
+        "autor": "ASSISTENTE",
+        "texto": "Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios.",
+        "_id": "6b1ae74fe852a8e951c81d97",
+        "createdAt": "2026-12-10T17:54:23.364Z",
+        "updatedAt": "2026-12-10T17:54:23.364Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:54:23",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Quais médicos atendem aqui?"
+      },
+      "status": 201,
+      "ms": 8,
+      "resposta": {
+        "usuario": "6b1ae6c3b357cb043a5ecec1",
+        "autor": "ASSISTENTE",
+        "texto": "Nossos médicos: Dr. Ricardo Alves (Cardiologia); Dra. Helena Costa (Clínica Geral); Dra. Marina Duarte (Pediatria).",
+        "_id": "6b1ae74fe852a8e951c81d9c",
+        "createdAt": "2026-12-10T17:54:23.372Z",
+        "updatedAt": "2026-12-10T17:54:23.372Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:54:23",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Qual o horário de funcionamento?"
+      },
+      "status": 201,
+      "ms": 8,
+      "resposta": {
+        "usuario": "6b1ae6c3b357cb043a5ecec1",
+        "autor": "ASSISTENTE",
+        "texto": "A clínica funciona de segunda a sexta, das 7h às 19h. Os horários de cada médico aparecem na tela de agendamento.",
+        "_id": "6b1ae74fe852a8e951c81da0",
+        "createdAt": "2026-12-10T17:54:23.378Z",
+        "updatedAt": "2026-12-10T17:54:23.378Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:54:23",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Como pego minha receita?"
+      },
+      "status": 201,
+      "ms": 7,
+      "resposta": {
+        "usuario": "6b1ae6c3b357cb043a5ecec1",
+        "autor": "ASSISTENTE",
+        "texto": "Depois da consulta, receita, atestado e comprovante ficam disponíveis em Minhas consultas, no botão de cada documento, em PDF.",
+        "_id": "6b1ae74fe852a8e951c81da4",
+        "createdAt": "2026-12-10T17:54:23.386Z",
+        "updatedAt": "2026-12-10T17:54:23.386Z",
+        "__v": 0
+      }
+    }
+  ]
+}

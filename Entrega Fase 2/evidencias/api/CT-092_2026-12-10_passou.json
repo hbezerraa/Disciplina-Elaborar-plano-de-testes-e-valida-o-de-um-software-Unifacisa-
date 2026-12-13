@@ -1,0 +1,185 @@
+{
+  "id": "CT-092",
+  "requisitos": "RN16, RF15",
+  "titulo": "PDF do relatório de consultas apresenta os mesmos totais da tela",
+  "tecnica": "Partição de equivalência (mesmo período na tela e no PDF)",
+  "precondicoes": "Logada como joana.lima (secretária); período de 4 semanas terminando no último domingo.",
+  "passos": [
+    "GET /api/relatorios/consultas?…",
+    "GET /api/relatorios/consultas.pdf?… e extrair o texto"
+  ],
+  "esperado": "O PDF traz o período, o total, as contagens por situação, as duas taxas e os totais por médico iguais aos da tela.",
+  "executadoEm": "2026-12-10 14:27:48",
+  "duracaoMs": 148,
+  "situacao": "Passou",
+  "obtido": "200 application/pdf. 5 de 5 trechos da tela encontrados no PDF.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [
+    "pdf/CT-092_1.pdf"
+  ],
+  "chamadas": [
+    {
+      "hora": "14:27:48",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/relatorios/consultas?inicio=2026-11-09&fim=2026-12-06",
+      "status": 200,
+      "ms": 13,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-11-09",
+          "fim": "2026-12-06"
+        },
+        "total": 81,
+        "porStatus": {
+          "AGENDADA": 0,
+          "CONFIRMADA": 0,
+          "EM_ATENDIMENTO": 0,
+          "REALIZADA": 50,
+          "CANCELADA": 14,
+          "FALTOU": 17
+        },
+        "taxaFaltas": 0.20987654320987653,
+        "taxaCancelamento": 0.1728395061728395,
+        "porMedico": [
+          {
+            "medico": "Dra. Helena Costa",
+            "total": 38,
+            "realizadas": 21,
+            "faltas": 11
+          },
+          {
+            "medico": "Dra. Marina Duarte",
+            "total": 23,
+            "realizadas": 17,
+            "faltas": 2
+          },
+          {
+            "medico": "Dr. Ricardo Alves",
+            "total": 20,
+            "realizadas": 12,
+            "faltas": 4
+          }
+        ],
+        "consultas": [
+          {
+            "_id": "6b1ae0b312b16e0232b25417",
+            "paciente": {
+              "_id": "6b1ae0b312b16e0232b253a9",
+              "nome": "Fernanda Rocha Alves"
+            },
+            "medico": {
+              "_id": "6b1ae0b312b16e0232b25397",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-09T12:00:00.000Z",
+            "fim": "2026-11-09T12:30:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "FALTOU",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Plano Saúde Vida",
+            "criadaPor": "6b1ae0b312b16e0232b2539d",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-10T17:26:11.963Z",
+            "updatedAt": "2026-12-10T17:26:11.963Z"
+          },
+          {
+            "_id": "6b1ae0b312b16e0232b25416",
+            "paciente": {
+              "_id": "6b1ae0b312b16e0232b253ad",
+              "nome": "Luíza Martins Costa"
+            },
+            "medico": {
+              "_id": "6b1ae0b312b16e0232b25397",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-09T14:30:00.000Z",
+            "fim": "2026-11-09T15:00:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "CANCELADA",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Particular",
+            "criadaPor": "6b1ae0b312b16e0232b2539d",
+            "canceladaPor": "6b1ae0b312b16e0232b2539d",
+            "motivoCancelamento": "Solicitado pelo paciente por telefone",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-10T17:26:11.963Z",
+            "updatedAt": "2026-12-10T17:26:11.963Z"
+          },
+          {
+            "_id": "6b1ae0b312b16e0232b25415",
+            "paciente": {
+              "_id": "6b1ae0b312b16e0232b253b7",
+              "nome": "Thiago Barbosa"
+            },
+            "medico": {
+              "_id": "6b1ae0b312b16e0232b25397",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-09T17:00:00.000Z",
+            "fim": "2026-11-09T17:30:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "REALIZADA",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Particular",
+            "criadaPor": "6b1ae0b312b16e0232b2539d",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-10T17:26:11.963Z",
+            "updatedAt": "2026-12-10T17:26:11.963Z"
+          },
+          {
+            "_id": "6b1ae0b312b16e0232b25418",
+            "paciente": {
+              "_id": "6b1ae0b312b16e0232b253b1",
+              "nome": "Miguel Duarte Neves"
+            },
+            "medico": {
+              "_id": "6b1ae0b312b16e0232b2539b",
+              "nome": "Dra. Marina Duarte",
+              "especialidade": "Pediatria"
+            },
+            "inicio": "2026-11-09T18:40:00.000Z",
+            "fim": "2026-11-09T19:00:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "REALIZADA",
+            "motivo": "",
+            "valor": 250,
+            "convenio": "Plano Saúde Vida",
+            "criadaPor": "6b1ae0b312b16e0232b2539d",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-10T17:26:11.963Z",
+            "updatedAt": "2026-12-10T17:26:11.963Z"
+          },
+          "... mais 77 itens (total 81)"
+        ]
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/relatorios/consultas.pdf?inicio=2026-11-09&fim=2026-12-06",
+      "status": 200,
+      "ms": 54,
+      "resposta": {
+        "pdf": "7071 bytes",
+        "arquivo": "pdf/CT-092_1.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nRelatório de consultas\nPeríodo: 09/11/2026 a 06/12/2026\nEmitido por: Joana Lima\nResumo\nTotal Agend. Confirm. Em atend. Realiz. Cancel. Faltas % faltas % cancel.\n81 0 0 0 50 14 17 21,0% 17,3%\nPor médico\nMédico Total Realizadas Faltas\nDra. Helena Costa 38 21 11\nDra. Marina Duarte 23 17 2\nDr. Ricardo Alves 20 12 4\nConsultas do período\nData/hora Paciente Médico Tipo Situação\n09/11 12:00 Fernanda Rocha Alves Dra. Helena Costa Primeira Faltou\n09/11 14:30 Luíza Martins Costa Dra. Helena Costa Primeira Cancelada\n09/11 17:00 Thiago Barbosa Dra. Helena Costa Primeira Realizada\n09/11 18:40 Miguel Duarte Neves Dra. Marina Duarte Primeira Realizada\n10/11 12:30 Carlos Eduardo Lima Dra. Helena Costa Primeira Cancelada\n10/11 14:20 Thiago Barbosa Dr. Ricardo Alves Primeira Realizada\n10/11 14:30 Ana Beatriz Souza Dra. Helena Costa Primeira Realizada\n10/11 16:20 José Antônio Pereira Dr. Ricardo Alves Primeira Faltou\n11/11 14:30 Luíza Martins Costa Dra. Helena Costa Primeira Faltou\n11/11 17:00 Miguel Duarte Neves Dra. Marina Duarte Primeira Realizada\n11/11 18:00 José Antônio Pereira Dra. Helena Costa Primeira Realizada\n12/11 11:00 Roberto Farias Dr. Ricardo Alves Primeira Realizada\n12/11 11:40 Carlos Eduardo Lima Dr. Ricardo Alves Primeira Faltou\n12/11 16:20 Luíza Martins Costa Dr. Ricardo Alves Primeira Realizada\n12/11 20:30 Roberto Farias Dra. Helena Costa Primeira Realizada\n13/11 14:30 José Antônio Pereira Dra. Helena Costa Primeira Faltou\n13/11 17:20 Helena Vitória Ramos Dra. Marina Duarte Primeira Realizada\n13/11 19:30 José Antônio Pereira Dra. Helena Costa Primeira Realizada\n13/11 19:40 Miguel Duarte Neves Dra. Marina Duarte Primeira Realizada\n16/11 12:00 Carlos Eduardo Lima Dra. Helena Costa Primeira Cancelada\n16/11 18:00 Helena Vitória Ramos Dra. Marina Duarte Primeira Cancelada\n16/11 18:20 Miguel Duarte Neves Dra. Marina Duarte Primeira Realizada\n16/11 18:40 Miguel Duarte Neves Dra. Marina Duarte Primeira Realizada\n17/11 12:00 Thiago Barbosa Dra. Helena Costa Primeira Faltou\n17/11 13:30 Patrícia Gomes Dra. Helena Costa Primeira Realizada\n17/11 14:20 José Antônio Pereira Dr. Ricardo Alves Primeira Cancelada\n17/11 15:40 Luíza Martins Costa Dr. Ricardo Alves Primeira Realizada\n18/11 17:20 Helena Vitória Ramos Dra. Marina Duarte Primeira Realizada\n18/11 19:00 José Antônio Pereira Dra. Helena Costa Primeira Faltou\n18/11 19:20 Miguel Duarte Neves Dra. Marina Duarte Primeira Realizada\n18/11 20:00 Helena Vitória Ramos Dra. Marina Duarte Primeira Realizada\n19/11 12:00 Fernanda Rocha Alves Dra. Helena Costa Primeira Realizada\n19/11 14:20 Ana Beatriz Souza Dr. Ricardo Alves Primeira Realizada\n19/11 17:40 Thiago Barbosa Dr. Ricardo Alves Primeira Faltou\n20/11 11:30 Thiago Barbosa Dra. Helena Costa Primeira Faltou\n20/11 13:30 Fernanda Rocha Alves Dra. Helena Costa Primeira Faltou\n20/11 14:00 José Antônio Pereira Dra. Helena Costa Primeira Realizada\n20/11 18:20 Miguel Duarte Neves Dra. Marina Duarte Primeira Realizada\n23/11 11:00 Carlos Eduardo Lima Dra. Helena Costa Primeira Realizada\n23/11 17:00 Miguel Duarte Neves Dra. Marina Duarte Primeira Realizada\n23/11 17:30 Carlos Eduardo Lima Dra. Helena Costa Primeira Realizada\n23/11 19:00 Miguel Duarte Neves Dra. Marina Duarte Primeira Cancelada\n23/11 20:40 Helena Vitória Ramos Dra. Marina Duarte Primeira Realizada\n24/11 11:30 Patrícia Gomes Dra. Helena Costa Primeira Realizada\n24/11 11:40 Carlos Eduardo Lima Dr. Ricardo Alves Primeira Cancelada\n24/11 12:30 José Antônio Pereira Dra. Helena Costa Primeira Cancelada\n24/11 17:00 Roberto Farias Dr. Ricardo Alves Primeira Realizada\n24/11 17:30 Ana Beatriz Souza Dra. Helena Costa Primeira Realizada\n24/11 18:20 Roberto Farias Dr. Ricardo Alves Primeira Realizada\n24/11 19:00 Patrícia Gomes Dr. Ricardo Alves Primeira Realizada\n25/11 12:00 Thiago Barbosa Dra. Helena Costa Primeira Realizada\n25/11 13:30 Carlos Eduardo Lima Dra. Helena Costa Primeira Realizada\n25/11 17:40 Miguel Duarte Neves Dra. Marina Duarte Primeira Realizada\n25/11 20:00 Miguel Duarte Neves Dra. Marina Duarte Primeira Cancelada\n25/11 20:30 Ana Beatriz Souza Dra. Helena Costa Primeira Cancelada\n26/11 11:30 José Antônio Pereira Dra. Helena Costa Primeira Realizada\n26/11 14:20 Luíza Martins Costa Dr. Ricardo Alves Primeira Realizada\n26/11 15:00 Roberto Farias Dr. Ricardo Alves Primeira Realizada\n27/11 17:20 Helena Vitória Ramos Dra. Marina Duarte Primeira Realizada\n27/11 18:30 Carlos Eduardo Lima Dra. Helena Costa Primeira Realizada\n30/11 12:00 Ana Beatriz Souza Dra. Helena Costa Primeira Realizada\n30/11 16:40 Miguel Duarte Neves Dra. Marina Duarte Primeira Realizada\n30/11 18:00 Carlos Eduardo Lima Dra. Helena Costa Primeira Realizada\n30/11 20:00 Miguel Duarte Neves Dra. Marina Duarte Primeira Cancelada\n01/12 11:40 Patrícia Gomes Dr. Ricardo Alves Primeira Cancelada\n01/12 12:20 Carlos Eduardo Lima Dr. Ricardo Alves Primeira Realizada\n01/12 14:30 Carlos Eduardo Lima Dra. Helena Costa Primeira Faltou\n01/12 16:20 Thiago Barbosa Dr. Ricardo Alves Primeira Cancelada\n01/12 19:30 Patrícia Gomes Dra. Helena Costa Primeira Faltou\n02/12 13:30 Roberto Farias Dra. Helena Costa Primeira Faltou\n02/12 17:20 Helena Vitória Ramos Dra. Marina Duarte Primeira Realizada\n02/12 19:20 Helena Vitória Ramos Dra. Marina Duarte Primeira Faltou\n03/12 15:00 Fernanda Rocha Alves Dr. Ricardo Alves Primeira Realizada\n03/12 17:40 Carlos Eduardo Lima Dr. Ricardo Alves Primeira Faltou\n03/12 18:00 Carlos Eduardo Lima Dra. Helena Costa Primeira Faltou\n03/12 19:00 Carlos Eduardo Lima Dra. Helena Costa Primeira Realizada\n03/12 20:30 Luíza Martins Costa Dra. Helena Costa Primeira Realizada\n04/12 17:00 Miguel Duarte Neves Dra. Marina Duarte Primeira Realizada\n04/12 18:00 José Antônio Pereira Dra. Helena Costa Primeira Cancelada\n04/12 18:40 Helena Vitória Ramos Dra. Marina Duarte Primeira Faltou\n04/12 19:00 Roberto Farias Dra. Helena Costa Primeira Realizada\nGerado em 10/12/2026, 14:27 · Clínica MedAgenda"
+      }
+    }
+  ]
+}

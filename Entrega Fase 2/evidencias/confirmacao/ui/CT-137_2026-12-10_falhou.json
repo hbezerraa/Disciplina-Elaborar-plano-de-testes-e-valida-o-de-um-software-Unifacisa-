@@ -1,0 +1,23 @@
+{
+  "id": "CT-137",
+  "requisitos": "RNF04, RNF05",
+  "titulo": "No celular (390 px), o foco do teclado não passa por itens escondidos do menu",
+  "tecnica": "Verificação WCAG 2.1 AA (2.4.3 ordem do foco e 2.4.7 foco visível) na largura de 390 px",
+  "precondicoes": "Caso criado na sessão SE-01. Dados iniciais; ana.souza; Chrome 390 × 844.",
+  "passos": [
+    "Entrar como ana.souza com a tela em 390 × 844",
+    "Em Assistente virtual, Agendar consulta e Notificações: tirar o foco, voltar ao topo e pressionar Tab seis vezes",
+    "Registrar a posição horizontal de cada elemento que recebe o foco"
+  ],
+  "esperado": "Todo elemento que recebe o foco está dentro da tela e com indicador visível; o menu lateral recolhido não recebe foco enquanto está escondido.",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 21:51:34",
+  "duracaoMs": 8197,
+  "situacao": "Falhou",
+  "obtido": "Assistente virtual — paradas: \"⌂ Início\" (-250..-30 px, fora da tela) → \"▦ Minhas consultas\" (-250..-30 px, fora da tela) → \"+ Agendar consulta\" (-250..-30 px, fora da tela) → \"✦ Assistente virtual\" (-250..-30 px, fora da tela) → \"Abrir menu\" (16..48 px) → \"2\" (208..248 px). Agendar consulta — paradas: \"⌂ Início\" (-250..-30 px, fora da tela) → \"▦ Minhas consultas\" (-250..-30 px, fora da tela) → \"+ Agendar consulta\" (-250..-30 px, fora da tela) → \"✦ Assistente virtual\" (-250..-30 px, fora da tela) → \"Abrir menu\" (16..48 px) → \"2\" (208..248 px). Notificações — paradas: \"⌂ Início\" (-250..-30 px, fora da tela) → \"▦ Minhas consultas\" (-250..-30 px, fora da tela) → \"+ Agendar consulta\" (-250..-30 px, fora da tela) → \"✦ Assistente virtual\" (-250..-30 px, fora da tela) → \"Abrir menu\" (16..48 px) → \"2\" (208..248 px).",
+  "falha": "12 parada(s) de foco fora da tela, em itens do menu recolhido (Assistente virtual: \"⌂ Início\"; Assistente virtual: \"▦ Minhas consultas\"; Assistente virtual: \"+ Agendar consulta\"; Assistente virtual: \"✦ Assistente virtual\"…)",
+  "observacoes": [],
+  "telas": [
+    "telas/CT-137_celular-foco-em-item-escondido.png"
+  ]
+}

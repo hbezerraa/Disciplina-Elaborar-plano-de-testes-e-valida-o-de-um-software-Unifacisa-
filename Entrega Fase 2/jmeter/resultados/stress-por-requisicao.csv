@@ -1,0 +1,90 @@
+Requisição;Fase;Usuários;Amostras;Vazão (req/s);Média (ms);p95 (ms);Máx (ms);Erros (%);Tipos de erro
+01 Login;Degrau 1;50;50;0.4;69;98;101;0.0;
+01 Login;Degrau 2;100;50;0.4;68;118;124;0.0;
+01 Login;Degrau 3;200;100;0.8;81;138;214;0.0;
+01 Login;Degrau 4;400;200;1.7;250;584;707;0.0;
+01 Login;Degrau 5;600;200;1.7;1664;3744;4024;0.0;
+01 Login;Degrau 6;800;200;1.7;4983;9731;10335;0.0;
+01 Login;Degrau 7;1000;201;1.7;8525;15346;17433;0.0;
+01 Login;Degrau 8;1200;199;1.7;10450;20211;30002;4.02;SocketTimeoutException (Read timed out) (8)
+01 Login;Degrau 9;1400;200;1.7;13039;30001;30003;10.0;SocketTimeoutException (Read timed out) (20)
+01 Login;Degrau 10;1600;200;1.7;23791;30002;30003;37.5;SocketTimeoutException (Read timed out) (75)
+01 Login;Degrau 11;1800;200;1.7;29040;30003;30003;86.5;SocketTimeoutException (Read timed out) (173)
+01 Login;Degrau 12;2000;200;1.7;29708;30002;30003;95.5;SocketTimeoutException (Read timed out) (191)
+01 Login;Degrau 13;2200;200;1.7;29787;30002;30003;95.0;SocketTimeoutException (Read timed out) (190)
+01 Login;Degrau 14;2400;200;1.7;28686;30003;30004;90.0;SocketTimeoutException (Read timed out) (180)
+02 Painel inicial;Degrau 1;50;557;4.6;11;18;102;0.0;
+02 Painel inicial;Degrau 2;100;1166;9.7;11;17;125;0.0;
+02 Painel inicial;Degrau 3;200;2314;19.3;15;37;270;0.0;
+02 Painel inicial;Degrau 4;400;4582;38.2;42;243;803;0.0;
+02 Painel inicial;Degrau 5;600;6818;56.8;83;330;4053;0.0;
+02 Painel inicial;Degrau 6;800;8646;72.0;215;451;10445;0.0;
+02 Painel inicial;Degrau 7;1000;9331;77.8;727;1566;17478;0.0;
+02 Painel inicial;Degrau 8;1200;9439;78.7;1388;3169;30004;0.61;HTTP 401 (40), SocketTimeoutException (Read timed out) (18)
+02 Painel inicial;Degrau 9;1400;9561;79.7;1905;11005;30003;2.65;HTTP 401 (157), SocketTimeoutException (Read timed out) (96)
+02 Painel inicial;Degrau 10;1600;9939;82.8;2140;17915;30005;7.61;HTTP 401 (456), SocketTimeoutException (Read timed out) (300)
+02 Painel inicial;Degrau 11;1800;10598;88.3;2486;20789;30004;14.95;HTTP 401 (1133), SocketTimeoutException (Read timed out) (451)
+02 Painel inicial;Degrau 12;2000;11625;96.9;2534;27699;30005;22.31;HTTP 401 (2040), SocketTimeoutException (Read timed out) (551), NoHttpResponseException (localhost:3000 failed to respond) (3)
+02 Painel inicial;Degrau 13;2200;12301;102.5;2744;30001;30007;29.38;HTTP 401 (2912), SocketTimeoutException (Read timed out) (672), NoHttpResponseException (localhost:3000 failed to respond) (30)
+02 Painel inicial;Degrau 14;2400;13246;110.4;2423;24843;30012;35.52;HTTP 401 (4060), SocketTimeoutException (Read timed out) (618), NoHttpResponseException (localhost:3000 failed to respond) (27)
+02 Painel inicial;Recuperação;50;893;5.0;11;17;445;0.0;
+03 Notificações não lidas;Degrau 1;50;550;4.6;5;10;112;0.0;
+03 Notificações não lidas;Degrau 2;100;1150;9.6;5;8;68;0.0;
+03 Notificações não lidas;Degrau 3;200;2294;19.1;7;13;124;0.0;
+03 Notificações não lidas;Degrau 4;400;4541;37.8;19;107;681;0.0;
+03 Notificações não lidas;Degrau 5;600;6783;56.5;43;130;4023;0.0;
+03 Notificações não lidas;Degrau 6;800;8608;71.7;149;182;10323;0.0;
+03 Notificações não lidas;Degrau 7;1000;9275;77.3;448;475;17402;0.0;
+03 Notificações não lidas;Degrau 8;1200;9338;77.8;854;912;30003;0.58;HTTP 401 (40), SocketTimeoutException (Read timed out) (14)
+03 Notificações não lidas;Degrau 9;1400;9600;80.0;1489;13850;30003;2.68;HTTP 401 (151), SocketTimeoutException (Read timed out) (106)
+03 Notificações não lidas;Degrau 10;1600;9892;82.4;1798;16632;30003;7.51;HTTP 401 (446), SocketTimeoutException (Read timed out) (297)
+03 Notificações não lidas;Degrau 11;1800;10586;88.2;1997;18486;30006;14.58;HTTP 401 (1111), SocketTimeoutException (Read timed out) (432)
+03 Notificações não lidas;Degrau 12;2000;11555;96.3;2031;25645;30007;22.26;HTTP 401 (2025), SocketTimeoutException (Read timed out) (547)
+03 Notificações não lidas;Degrau 13;2200;12283;102.4;2192;30001;30007;29.03;HTTP 401 (2901), SocketTimeoutException (Read timed out) (652), NoHttpResponseException (localhost:3000 failed to respond) (13)
+03 Notificações não lidas;Degrau 14;2400;13182;109.8;2045;22658;30013;35.49;HTTP 401 (4052), SocketTimeoutException (Read timed out) (604), NoHttpResponseException (localhost:3000 failed to respond) (22)
+03 Notificações não lidas;Recuperação;50;891;5.0;5;9;430;0.0;
+04 Médicos ativos;Degrau 1;50;538;4.5;6;10;44;0.0;
+04 Médicos ativos;Degrau 2;100;1139;9.5;5;8;62;0.0;
+04 Médicos ativos;Degrau 3;200;2282;19.0;7;12;121;0.0;
+04 Médicos ativos;Degrau 4;400;4500;37.5;18;96;551;0.0;
+04 Médicos ativos;Degrau 5;600;6745;56.2;44;130;3904;0.0;
+04 Médicos ativos;Degrau 6;800;8558;71.3;147;175;10337;0.0;
+04 Médicos ativos;Degrau 7;1000;9252;77.1;412;456;17428;0.0;
+04 Médicos ativos;Degrau 8;1200;9331;77.8;833;854;30002;0.54;HTTP 401 (38), SocketTimeoutException (Read timed out) (12)
+04 Médicos ativos;Degrau 9;1400;9509;79.2;1303;10103;30003;2.45;HTTP 401 (150), SocketTimeoutException (Read timed out) (83)
+04 Médicos ativos;Degrau 10;1600;9858;82.2;1665;14756;30003;7.24;HTTP 401 (463), SocketTimeoutException (Read timed out) (251)
+04 Médicos ativos;Degrau 11;1800;10531;87.8;1774;12556;30004;14.28;HTTP 401 (1157), SocketTimeoutException (Read timed out) (347)
+04 Médicos ativos;Degrau 12;2000;11549;96.2;1920;18529;30003;21.97;HTTP 401 (2047), SocketTimeoutException (Read timed out) (488), NoHttpResponseException (localhost:3000 failed to respond) (2)
+04 Médicos ativos;Degrau 13;2200;12209;101.7;2016;22098;30010;28.79;HTTP 401 (2933), SocketTimeoutException (Read timed out) (563), NoHttpResponseException (localhost:3000 failed to respond) (19)
+04 Médicos ativos;Degrau 14;2400;13150;109.6;1970;19528;30008;35.58;HTTP 401 (4111), SocketTimeoutException (Read timed out) (545), NoHttpResponseException (localhost:3000 failed to respond) (23)
+04 Médicos ativos;Recuperação;50;888;5.0;5;9;69;0.0;
+05 Horários livres (RNF03);Degrau 1;50;532;4.4;7;11;101;0.0;
+05 Horários livres (RNF03);Degrau 2;100;1123;9.4;6;9;64;0.0;
+05 Horários livres (RNF03);Degrau 3;200;2259;18.8;8;16;187;0.0;
+05 Horários livres (RNF03);Degrau 4;400;4466;37.2;23;121;642;0.0;
+05 Horários livres (RNF03);Degrau 5;600;6695;55.8;53;172;3990;0.0;
+05 Horários livres (RNF03);Degrau 6;800;8540;71.2;145;240;10315;0.0;
+05 Horários livres (RNF03);Degrau 7;1000;9215;76.8;527;790;17429;0.0;
+05 Horários livres (RNF03);Degrau 8;1200;9271;77.3;946;1477;30003;0.68;HTTP 401 (35), SocketTimeoutException (Read timed out) (16), HTTP 404 (12)
+05 Horários livres (RNF03);Degrau 9;1400;9473;78.9;1361;5637;30003;3.29;HTTP 401 (148), SocketTimeoutException (Read timed out) (111), HTTP 404 (53)
+05 Horários livres (RNF03);Degrau 10;1600;9782;81.5;1692;14111;30003;8.46;HTTP 401 (431), SocketTimeoutException (Read timed out) (259), HTTP 404 (138)
+05 Horários livres (RNF03);Degrau 11;1800;10466;87.2;1793;11382;30004;15.0;HTTP 401 (1124), SocketTimeoutException (Read timed out) (326), HTTP 404 (120)
+05 Horários livres (RNF03);Degrau 12;2000;11499;95.8;1912;15591;30004;22.47;HTTP 401 (2010), SocketTimeoutException (Read timed out) (448), HTTP 404 (126)
+05 Horários livres (RNF03);Degrau 13;2200;12168;101.4;2105;23365;30011;29.24;HTTP 401 (2871), SocketTimeoutException (Read timed out) (561), HTTP 404 (112), NoHttpResponseException (localhost:3000 failed to respond) (14)
+05 Horários livres (RNF03);Degrau 14;2400;13118;109.3;2082;20291;30010;36.42;HTTP 401 (4020), SocketTimeoutException (Read timed out) (584), HTTP 404 (161), NoHttpResponseException (localhost:3000 failed to respond) (12)
+05 Horários livres (RNF03);Recuperação;50;889;5.0;6;10;70;0.0;
+06 Agenda do dia (RNF03);Degrau 1;50;517;4.3;7;11;57;0.0;
+06 Agenda do dia (RNF03);Degrau 2;100;1121;9.3;7;10;65;0.0;
+06 Agenda do dia (RNF03);Degrau 3;200;2243;18.7;8;18;126;0.0;
+06 Agenda do dia (RNF03);Degrau 4;400;4422;36.9;19;101;541;0.0;
+06 Agenda do dia (RNF03);Degrau 5;600;6667;55.6;47;145;3973;0.0;
+06 Agenda do dia (RNF03);Degrau 6;800;8479;70.7;150;225;10288;0.0;
+06 Agenda do dia (RNF03);Degrau 7;1000;9166;76.4;442;694;17402;0.0;
+06 Agenda do dia (RNF03);Degrau 8;1200;9262;77.2;970;4620;30002;0.48;HTTP 401 (35), SocketTimeoutException (Read timed out) (9)
+06 Agenda do dia (RNF03);Degrau 9;1400;9440;78.7;1513;12485;30003;2.72;HTTP 401 (140), SocketTimeoutException (Read timed out) (117)
+06 Agenda do dia (RNF03);Degrau 10;1600;9738;81.2;1762;15362;30003;7.13;HTTP 401 (418), SocketTimeoutException (Read timed out) (276)
+06 Agenda do dia (RNF03);Degrau 11;1800;10436;87.0;1784;12223;30003;13.52;HTTP 401 (1081), SocketTimeoutException (Read timed out) (330)
+06 Agenda do dia (RNF03);Degrau 12;2000;11429;95.2;1843;14148;30005;21.37;HTTP 401 (1999), SocketTimeoutException (Read timed out) (441), NoHttpResponseException (localhost:3000 failed to respond) (2)
+06 Agenda do dia (RNF03);Degrau 13;2200;12195;101.6;2112;23003;30008;28.55;HTTP 401 (2896), SocketTimeoutException (Read timed out) (565), NoHttpResponseException (localhost:3000 failed to respond) (21)
+06 Agenda do dia (RNF03);Degrau 14;2400;13067;108.9;1922;18447;30014;34.89;HTTP 401 (4009), SocketTimeoutException (Read timed out) (530), NoHttpResponseException (localhost:3000 failed to respond) (20)
+06 Agenda do dia (RNF03);Recuperação;50;883;4.9;6;10;39;0.0;

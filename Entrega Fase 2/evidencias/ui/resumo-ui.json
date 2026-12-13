@@ -1,0 +1,78 @@
+{
+  "inicio": "2026-12-10 14:33:51",
+  "fim": "2026-12-10 14:36:09",
+  "navegador": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "totais": {
+    "Falhou": 7,
+    "Passou": 3,
+    "Bloqueado": 1
+  },
+  "casos": [
+    {
+      "id": "CT-118",
+      "titulo": "Login acessível: nomes, contraste, ordem de foco e uso só pelo teclado",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 14:33:52"
+    },
+    {
+      "id": "CT-119",
+      "titulo": "Agendar consulta só pelo teclado, com nomes acessíveis, contraste e foco visível",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 14:33:56"
+    },
+    {
+      "id": "CT-120",
+      "titulo": "Notificações acessíveis: nome do sino, contraste e marcação só pelo teclado",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 14:34:03"
+    },
+    {
+      "id": "CT-121",
+      "titulo": "Assistente virtual acessível: nomes, contraste, região viva e uso só pelo teclado",
+      "situacao": "Passou",
+      "executadoEm": "2026-12-10 14:34:12"
+    },
+    {
+      "id": "CT-122",
+      "titulo": "Interface no Chrome em 1280 px e 390 px de largura",
+      "situacao": "Passou",
+      "executadoEm": "2026-12-10 14:34:17"
+    },
+    {
+      "id": "CT-123",
+      "titulo": "Interface no Firefox em 1280 px e 390 px de largura",
+      "situacao": "Bloqueado",
+      "executadoEm": "2026-12-10 14:35:03"
+    },
+    {
+      "id": "CT-124",
+      "titulo": "Mensagens de erro claras e visíveis perto da ação ou do campo",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 14:35:03"
+    },
+    {
+      "id": "CT-125",
+      "titulo": "Datas, horas e valores exibidos na interface no formato e fuso corretos",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 14:35:12"
+    },
+    {
+      "id": "CT-126",
+      "titulo": "Contador do sino acompanha na hora as notificações marcadas como lidas",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 14:35:16"
+    },
+    {
+      "id": "CT-127",
+      "titulo": "Duplo clique em Confirmar agendamento e recarga da página não duplicam a consulta",
+      "situacao": "Passou",
+      "executadoEm": "2026-12-10 14:35:22"
+    },
+    {
+      "id": "CT-128",
+      "titulo": "Cada perfil vê na tela só o menu, as rotas e os botões que a matriz permite",
+      "situacao": "Falhou",
+      "executadoEm": "2026-12-10 14:35:29"
+    }
+  ]
+}

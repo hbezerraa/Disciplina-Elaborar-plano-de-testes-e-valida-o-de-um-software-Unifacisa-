@@ -1,0 +1,64 @@
+{
+  "id": "CT-061",
+  "requisitos": "RN11",
+  "titulo": "Cancelar consulta em atendimento é recusado",
+  "tecnica": "Transição de estados (Em atendimento → Cancelada, inválida)",
+  "precondicoes": "Consulta de hoje em atendimento no médico de teste; logado como joana.lima.",
+  "passos": [
+    "PATCH /api/consultas/{id}/cancelar com motivo"
+  ],
+  "esperado": "422; a consulta continua EM_ATENDIMENTO (só Agendada ou Confirmada podem ser canceladas).",
+  "executadoEm": "2026-12-10 21:48:33",
+  "duracaoMs": 81,
+  "situacao": "Falhou",
+  "obtido": "200; situação EM_ATENDIMENTO → CANCELADA.",
+  "falha": "esperado 422, recebido 200\n\n200 !== 422\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:33",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1b4861f01808f583021771/cancelar",
+      "corpo": {
+        "motivo": "Teste de transição"
+      },
+      "status": 200,
+      "ms": 14,
+      "resposta": {
+        "_id": "6b1b4861f01808f583021771",
+        "paciente": {
+          "_id": "6b1b4861f01808f583021767",
+          "nome": "QA Paciente 121100481604",
+          "cpf": "997.840.546-12",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1b483af01808f583021695",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-11T00:54:00.000Z",
+        "fim": "2026-12-11T01:09:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CANCELADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1b483488e79c8d35187223",
+        "motivoCancelamento": "Teste de transição",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-11T00:48:33.927Z",
+        "updatedAt": "2026-12-11T00:48:33.963Z",
+        "__v": 0,
+        "canceladaPor": "6b1b483488e79c8d35187223"
+      }
+    }
+  ]
+}

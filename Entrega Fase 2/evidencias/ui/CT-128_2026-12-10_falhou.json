@@ -1,0 +1,36 @@
+{
+  "id": "CT-128",
+  "requisitos": "Matriz de permissões (linhas 1, 5, 6, 7, 9, 12, 13, 15), RNF07",
+  "titulo": "Cada perfil vê na tela só o menu, as rotas e os botões que a matriz permite",
+  "tecnica": "Tabela de decisão (perfil × tela/ação), pela interface",
+  "precondicoes": "Dados iniciais; contas admin, joana.lima, helena.costa e ana.souza.",
+  "passos": [
+    "Entrar com cada perfil e anotar os itens do menu lateral",
+    "Digitar na barra de endereço rotas que o perfil não pode usar (ex.: /usuarios, /usuarios/novo, /relatorios, /consultas/nova)",
+    "Secretária e médico: abrir Relatórios e conferir se a aba Financeiro é oferecida",
+    "Secretária: abrir a ficha da Ana e conferir o botão \"Criar acesso ao portal\"",
+    "Médico: abrir Meu perfil e conferir se o valor da consulta é editável",
+    "Paciente: abrir uma consulta própria (botões oferecidos) e uma consulta de outro paciente pela URL"
+  ],
+  "esperado": "Menu e rotas conforme a matriz (rota proibida volta para o Início); aba Financeiro só para o administrador; criação de conta só para o administrador; valor da consulta não editável pelo médico; paciente vê só Cancelar na própria consulta e não vê dados de outro paciente.",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 14:35:29",
+  "duracaoMs": 38942,
+  "situacao": "Falhou",
+  "obtido": "admin — menu: Início, Agenda, Agendar consulta, Pacientes, Usuários, Relatórios, Assistente virtual. admin — aba Financeiro: oferecida, 3 indicadores exibidos. joana — menu: Início, Agenda, Agendar consulta, Pacientes, Relatórios, Assistente virtual. joana — rotas proibidas digitadas: /usuarios, /usuarios/novo; abriram: /usuarios/novo. joana — aba Financeiro: oferecida; ao clicar, mensagem \"Você não tem permissão para esta ação\". joana — ficha da Ana: botão \"Criar acesso ao portal\" oferecido. helena — menu: Início, Agenda, Pacientes, Relatórios, Assistente virtual. helena — rotas proibidas digitadas: /consultas/nova, /pacientes/novo, /usuarios, /usuarios/novo; abriram: nenhuma (todas voltaram ao Início). helena — aba Financeiro: oferecida; ao clicar, mensagem \"Você não tem permissão para esta ação\". helena — Meu perfil: campo Valor da consulta editável (R$ 200). ana — menu: Início, Minhas consultas, Agendar consulta, Assistente virtual. ana — rotas proibidas digitadas: /pacientes, /pacientes/novo, /usuarios, /usuarios/novo, /relatorios; abriram: nenhuma (todas voltaram ao Início). ana — botões na própria consulta AGENDADA: Cancelar consulta, Comprovante (PDF). ana — consulta do Carlos pela URL: bloqueada (\"Consulta de outro paciente ou médico\").",
+  "falha": "joana abriu /usuarios/novo | joana: a tela oferece a aba Financeiro, que a matriz não permite (linha 13) | secretária vê \"Criar acesso ao portal\", mas a matriz reserva a criação de contas ao administrador (linha 1) | helena: a tela oferece a aba Financeiro, que a matriz não permite (linha 13) | médico pode editar o próprio valor de consulta na tela (linha 15)",
+  "observacoes": [],
+  "telas": [
+    "telas/CT-128_admin-menu.png",
+    "telas/CT-128_admin-relatorio-financeiro.png",
+    "telas/CT-128_joana-menu.png",
+    "telas/CT-128_joana-rota-usuarios-novo.png",
+    "telas/CT-128_joana-relatorio-financeiro.png",
+    "telas/CT-128_joana-ficha-criar-acesso.png",
+    "telas/CT-128_helena-menu.png",
+    "telas/CT-128_helena-relatorio-financeiro.png",
+    "telas/CT-128_helena-perfil-valor.png",
+    "telas/CT-128_ana-menu.png",
+    "telas/CT-128_ana-consulta-de-outro.png"
+  ]
+}

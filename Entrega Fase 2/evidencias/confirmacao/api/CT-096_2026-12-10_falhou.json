@@ -1,0 +1,176 @@
+{
+  "id": "CT-096",
+  "requisitos": "RN18, RF13",
+  "titulo": "Assistente informa a próxima consulta ativa (a mais próxima)",
+  "tecnica": "Partição de equivalência (paciente com várias consultas futuras ativas)",
+  "precondicoes": "Logada como ana.souza, com mais de uma consulta futura ativa.",
+  "passos": [
+    "Listar as consultas futuras ativas da Ana e achar a de data mais próxima",
+    "POST /api/chat \"Qual é a minha próxima consulta?\""
+  ],
+  "esperado": "A resposta cita a data, a hora e o médico da consulta ativa mais próxima.",
+  "executadoEm": "2026-12-10 21:48:35",
+  "duracaoMs": 36,
+  "situacao": "Falhou",
+  "obtido": "Consultas futuras ativas: 14/12/2026, 10:00 (Dra. Helena Costa); 15/12/2026, 09:20 (Dr. Ricardo Alves); 22/12/2026, 14:30 (Dra. Helena Costa); 04/01/2027, 08:00 (Dra. Helena Costa). Resposta: \"Sua próxima consulta é em 04/01/2027, 08:00, com Dra. Helena Costa (Clínica Geral). Status: agendada.\".",
+  "falha": "esperado 14/12/2026 10:00 com Dra. Helena Costa",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:35",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/consultas",
+      "status": 200,
+      "ms": 11,
+      "resposta": [
+        {
+          "_id": "6b1b483488e79c8d35187243",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187227",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-12T12:30:00.000Z",
+          "fim": "2026-10-12T13:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.646Z",
+          "updatedAt": "2026-12-11T00:47:48.646Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d35187245",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187227",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-13T14:00:00.000Z",
+          "fim": "2026-10-13T14:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.646Z",
+          "updatedAt": "2026-12-11T00:47:48.646Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d35187248",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187227",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721f",
+            "nome": "Dr. Ricardo Alves",
+            "crm": "CRM/PB 20456",
+            "especialidade": "Cardiologia"
+          },
+          "inicio": "2026-10-13T15:00:00.000Z",
+          "fim": "2026-10-13T15:40:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 350,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.646Z",
+          "updatedAt": "2026-12-11T00:47:48.646Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d35187265",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187227",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-22T12:00:00.000Z",
+          "fim": "2026-10-22T12:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.648Z",
+          "updatedAt": "2026-12-11T00:47:48.648Z"
+        },
+        "... mais 20 itens (total 24)"
+      ]
+    },
+    {
+      "hora": "21:48:35",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Qual é a minha próxima consulta?"
+      },
+      "status": 201,
+      "ms": 10,
+      "resposta": {
+        "usuario": "6b1b483488e79c8d35187229",
+        "autor": "ASSISTENTE",
+        "texto": "Sua próxima consulta é em 04/01/2027, 08:00, com Dra. Helena Costa (Clínica Geral). Status: agendada.",
+        "_id": "6b1b4863f01808f58302189d",
+        "createdAt": "2026-12-11T00:48:35.979Z",
+        "updatedAt": "2026-12-11T00:48:35.979Z",
+        "__v": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "id": "CT-141",
+  "requisitos": "RF09, RN14",
+  "titulo": "Comprovante mostra a situação da consulta por extenso, como na tela, e não o código interno",
+  "tecnica": "Partição de equivalência (uma consulta de cada situação)",
+  "precondicoes": "Caso criado na sessão SE-02. Dados iniciais; logado como administrador.",
+  "passos": [
+    "Para uma consulta de cada situação existente na massa, GET /api/consultas/{id}/comprovante.pdf",
+    "Ler a linha \"Situação:\" de cada comprovante"
+  ],
+  "esperado": "A linha \"Situação:\" usa os nomes da tela e do relatório (Agendada, Confirmada, Em atendimento, Realizada, Cancelada, Faltou), nunca o código interno em maiúsculas.",
+  "executadoEm": "2026-12-10 21:48:38",
+  "duracaoMs": 134,
+  "situacao": "Falhou",
+  "obtido": "Linha \"Situação:\" por situação da consulta: Agendada → \"AGENDADA\"; Confirmada → \"CONFIRMADA\"; Em atendimento → \"EM_ATENDIMENTO\"; Realizada → \"REALIZADA\"; Cancelada → \"CANCELADA\"; Faltou → \"FALTOU\".",
+  "falha": "situação com o código interno: AGENDADA, CONFIRMADA, EM_ATENDIMENTO, REALIZADA, CANCELADA, FALTOU\n\n6 !== 0\n",
+  "observacoes": [],
+  "anexos": [
+    "pdf/CT-141_1.pdf",
+    "pdf/CT-141_2.pdf",
+    "pdf/CT-141_3.pdf",
+    "pdf/CT-141_4.pdf",
+    "pdf/CT-141_5.pdf",
+    "pdf/CT-141_6.pdf"
+  ],
+  "chamadas": [
+    {
+      "hora": "21:48:38",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas",
+      "status": 200,
+      "ms": 25,
+      "resposta": [
+        {
+          "_id": "6b1b483488e79c8d35187243",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187227",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-12T12:30:00.000Z",
+          "fim": "2026-10-12T13:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.646Z",
+          "updatedAt": "2026-12-11T00:47:48.646Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d35187244",
+          "paciente": {
+            "_id": "6b1b483488e79c8d3518723f",
+            "nome": "Helena Vitória Ramos",
+            "cpf": "123.465.636-17",
+            "dataNascimento": "2021-08-01T15:00:00.000Z",
+            "telefone": "(83) 99901-1009",
+            "convenio": "Bem Estar Saúde",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d35187221",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-10-12T16:40:00.000Z",
+          "fim": "2026-10-12T17:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "FALTOU",
+          "motivo": "",
+          "valor": 250,
+          "convenio": "Bem Estar Saúde",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.646Z",
+          "updatedAt": "2026-12-11T00:47:48.646Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d35187247",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187233",
+            "nome": "Luíza Martins Costa",
+            "cpf": "123.460.051-00",
+            "dataNascimento": "1962-01-30T15:00:00.000Z",
+            "telefone": "(83) 99901-1004",
+            "convenio": "Particular",
+            "alergias": "Penicilina"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721f",
+            "nome": "Dr. Ricardo Alves",
+            "crm": "CRM/PB 20456",
+            "especialidade": "Cardiologia"
+          },
+          "inicio": "2026-10-13T11:40:00.000Z",
+          "fim": "2026-10-13T12:20:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "FALTOU",
+          "motivo": "",
+          "valor": 350,
+          "convenio": "Particular",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.646Z",
+          "updatedAt": "2026-12-11T00:47:48.646Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d35187245",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187227",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-13T14:00:00.000Z",
+          "fim": "2026-10-13T14:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.646Z",
+          "updatedAt": "2026-12-11T00:47:48.646Z"
+        },
+        "... mais 212 itens (total 216)"
+      ]
+    },
+    {
+      "hora": "21:48:38",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1b483af01808f583021654/comprovante.pdf",
+      "status": 200,
+      "ms": 23,
+      "resposta": {
+        "pdf": "2204 bytes",
+        "arquivo": "pdf/CT-141_1.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nComprovante de agendamento\nPaciente: QA Paciente 121100475401\nCPF: 681.829.165-18\nData da consulta: 09/12/2026, 10:10\nMédico: Dra. Helena Costa (Clínica Geral)\nTipo: Primeira consulta\nSituação: AGENDADA\nConvênio: Particular\nValor: R$ 200,00\nDocumento emitido eletronicamente em 10/12/2026, 21:48 · Código 6b1b483af01808f583021654"
+      }
+    },
+    {
+      "hora": "21:48:38",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1b483488e79c8d35187307/comprovante.pdf",
+      "status": 200,
+      "ms": 21,
+      "resposta": {
+        "pdf": "2212 bytes",
+        "arquivo": "pdf/CT-141_2.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nComprovante de agendamento\nPaciente: Carlos Eduardo Lima\nCPF: 123.457.817-42\nData da consulta: 11/12/2026, 08:00\nMédico: Dra. Helena Costa (Clínica Geral)\nTipo: Primeira consulta\nSituação: CONFIRMADA\nConvênio: Particular\nValor: R$ 200,00\nDocumento emitido eletronicamente em 10/12/2026, 21:48 · Código 6b1b483488e79c8d35187307"
+      }
+    },
+    {
+      "hora": "21:48:38",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1b4862f01808f58302180b/comprovante.pdf",
+      "status": 200,
+      "ms": 14,
+      "resposta": {
+        "pdf": "2214 bytes",
+        "arquivo": "pdf/CT-141_3.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nComprovante de agendamento\nPaciente: QA Paciente 121100483401\nCPF: 734.410.782-17\nData da consulta: 10/12/2026, 21:57\nMédico: Dra. QA Agenda Ampla (Clínica Geral)\nTipo: Primeira consulta\nSituação: EM_ATENDIMENTO\nConvênio: Particular\nValor: R$ 180,00\nDocumento emitido eletronicamente em 10/12/2026, 21:48 · Código 6b1b4862f01808f58302180b"
+      }
+    },
+    {
+      "hora": "21:48:38",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1b483488e79c8d35187243/comprovante.pdf",
+      "status": 200,
+      "ms": 15,
+      "resposta": {
+        "pdf": "2219 bytes",
+        "arquivo": "pdf/CT-141_4.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nComprovante de agendamento\nPaciente: Ana Beatriz Souza\nCPF: 123.456.700-88\nData da consulta: 12/10/2026, 09:30\nMédico: Dra. Helena Costa (Clínica Geral)\nTipo: Primeira consulta\nSituação: REALIZADA\nConvênio: Plano Saúde Vida\nValor: R$ 200,00\nDocumento emitido eletronicamente em 10/12/2026, 21:48 · Código 6b1b483488e79c8d35187243"
+      }
+    },
+    {
+      "hora": "21:48:38",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1b483488e79c8d3518725b/comprovante.pdf",
+      "status": 200,
+      "ms": 16,
+      "resposta": {
+        "pdf": "2227 bytes",
+        "arquivo": "pdf/CT-141_5.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nComprovante de agendamento\nPaciente: Miguel Duarte Neves\nCPF: 123.461.168-66\nData da consulta: 19/10/2026, 13:20\nMédico: Dra. Marina Duarte (Pediatria)\nTipo: Primeira consulta\nSituação: CANCELADA\nConvênio: Plano Saúde Vida\nValor: R$ 250,00\nDocumento emitido eletronicamente em 10/12/2026, 21:48 · Código 6b1b483488e79c8d3518725b"
+      }
+    },
+    {
+      "hora": "21:48:38",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1b483488e79c8d35187244/comprovante.pdf",
+      "status": 200,
+      "ms": 13,
+      "resposta": {
+        "pdf": "2233 bytes",
+        "arquivo": "pdf/CT-141_6.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nComprovante de agendamento\nPaciente: Helena Vitória Ramos\nCPF: 123.465.636-17\nData da consulta: 12/10/2026, 13:40\nMédico: Dra. Marina Duarte (Pediatria)\nTipo: Primeira consulta\nSituação: FALTOU\nConvênio: Bem Estar Saúde\nValor: R$ 250,00\nDocumento emitido eletronicamente em 10/12/2026, 21:48 · Código 6b1b483488e79c8d35187244"
+      }
+    }
+  ]
+}

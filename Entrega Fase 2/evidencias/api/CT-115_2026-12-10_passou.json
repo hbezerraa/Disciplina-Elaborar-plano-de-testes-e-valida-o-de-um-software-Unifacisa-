@@ -1,0 +1,308 @@
+{
+  "id": "CT-115",
+  "requisitos": "RNF01",
+  "titulo": "Cada situação do padrão da API responde com o código previsto",
+  "tecnica": "Partição de equivalência (uma situação por código: 201, 400, 401, 403, 404, 409 e 422)",
+  "precondicoes": "Dados iniciais; tokens de joana.lima, ana.souza e admin.",
+  "passos": [
+    "201: POST /api/pacientes com dados válidos",
+    "400: POST /api/pacientes sem corpo; corpo com JSON malformado",
+    "401: GET /api/consultas sem token",
+    "403: GET /api/relatorios/financeiro como paciente",
+    "404: GET /api/consultas/000000000000000000000000; GET /api/consultas/abc; GET /api/rota-inexistente",
+    "409: POST /api/usuarios com e-mail já cadastrado",
+    "422: PATCH /api/consultas/{cancelada}/confirmar"
+  ],
+  "esperado": "Os códigos 201, 400, 400, 401, 403, 404, 404, 404, 409 e 422, cada um com mensagem em português no campo \"erro\" (exceto o 201).",
+  "executadoEm": "2026-12-10 14:27:51",
+  "duracaoMs": 311,
+  "situacao": "Passou",
+  "obtido": "criação: 201; dados inválidos: 400 \"Dados inválidos\"; JSON malformado: 400 \"JSON inválido\"; sem autenticação: 401 \"Faça login para continuar\"; sem permissão: 403 \"Você não tem permissão para esta ação\"; recurso inexistente: 404 \"Consulta não encontrada\"; identificador malformado: 404 \"Consulta não encontrada\"; rota inexistente: 404 \"Rota não encontrada\"; conflito (e-mail repetido): 409 \"E-mail já cadastrado\"; regra de negócio: 422 \"Só consultas agendadas podem ser confirmadas\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:52",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas?status=CANCELADA",
+      "status": 200,
+      "ms": 12,
+      "resposta": [
+        {
+          "_id": "6b1ae0b312b16e0232b253d5",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253b1",
+            "nome": "Miguel Duarte Neves",
+            "cpf": "123.461.168-66",
+            "dataNascimento": "2019-05-09T15:00:00.000Z",
+            "telefone": "(83) 99901-1005",
+            "convenio": "Plano Saúde Vida",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b2539b",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-10-19T16:20:00.000Z",
+          "fim": "2026-10-19T16:40:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "CANCELADA",
+          "motivo": "",
+          "valor": 250,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "canceladaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "Solicitado pelo paciente por telefone",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.958Z",
+          "updatedAt": "2026-12-10T17:26:11.958Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253d9",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253b3",
+            "nome": "Roberto Farias",
+            "cpf": "123.462.285-83",
+            "dataNascimento": "1955-09-12T15:00:00.000Z",
+            "telefone": "(83) 99901-1006",
+            "convenio": "Particular",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25399",
+            "nome": "Dr. Ricardo Alves",
+            "crm": "CRM/PB 20456",
+            "especialidade": "Cardiologia"
+          },
+          "inicio": "2026-10-20T14:20:00.000Z",
+          "fim": "2026-10-20T15:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "CANCELADA",
+          "motivo": "",
+          "valor": 350,
+          "convenio": "Particular",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "canceladaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "Solicitado pelo paciente por telefone",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.958Z",
+          "updatedAt": "2026-12-10T17:26:11.958Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253de",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253b9",
+            "nome": "Helena Vitória Ramos",
+            "cpf": "123.465.636-17",
+            "dataNascimento": "2021-08-01T15:00:00.000Z",
+            "telefone": "(83) 99901-1009",
+            "convenio": "Bem Estar Saúde",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b2539b",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-10-21T19:20:00.000Z",
+          "fim": "2026-10-21T19:40:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "CANCELADA",
+          "motivo": "",
+          "valor": 250,
+          "convenio": "Bem Estar Saúde",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "canceladaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "Solicitado pelo paciente por telefone",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.959Z",
+          "updatedAt": "2026-12-10T17:26:11.959Z"
+        },
+        {
+          "_id": "6b1ae0b312b16e0232b253e2",
+          "paciente": {
+            "_id": "6b1ae0b312b16e0232b253a9",
+            "nome": "Fernanda Rocha Alves",
+            "cpf": "123.458.934-60",
+            "dataNascimento": "1985-07-21T15:00:00.000Z",
+            "telefone": "(83) 99901-1003",
+            "convenio": "Plano Saúde Vida",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1ae0b312b16e0232b25399",
+            "nome": "Dr. Ricardo Alves",
+            "crm": "CRM/PB 20456",
+            "especialidade": "Cardiologia"
+          },
+          "inicio": "2026-10-22T16:20:00.000Z",
+          "fim": "2026-10-22T17:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "CANCELADA",
+          "motivo": "",
+          "valor": 350,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1ae0b312b16e0232b2539d",
+          "canceladaPor": "6b1ae0b312b16e0232b2539d",
+          "motivoCancelamento": "Solicitado pelo paciente por telefone",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-10T17:26:11.959Z",
+          "updatedAt": "2026-12-10T17:26:11.959Z"
+        },
+        "... mais 37 itens (total 41)"
+      ]
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {
+        "nome": "QA Paciente RNF01 1210172751",
+        "cpf": "149.079.794-79",
+        "dataNascimento": "1990-01-01",
+        "telefone": "(83) 99999-0003"
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "nome": "QA Paciente RNF01 1210172751",
+        "cpf": "149.079.794-79",
+        "dataNascimento": "1990-01-01T00:00:00.000Z",
+        "sexo": "OUTRO",
+        "telefone": "(83) 99999-0003",
+        "email": "",
+        "convenio": "Particular",
+        "carteirinha": "",
+        "alergias": "",
+        "observacoes": "",
+        "_id": "6b1ae118f5c5644793384d9f",
+        "createdAt": "2026-12-10T17:27:52.139Z",
+        "updatedAt": "2026-12-10T17:27:52.139Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": {},
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "Dados inválidos",
+        "detalhes": [
+          "nome: de 3 a 120 caracteres",
+          "cpf: CPF inválido",
+          "dataNascimento: data inválida"
+        ]
+      }
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/pacientes",
+      "corpo": "{\"nome\": \"QA\",",
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "JSON inválido"
+      }
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "anônimo",
+      "metodo": "GET",
+      "caminho": "/consultas",
+      "status": 401,
+      "ms": 2,
+      "resposta": {
+        "erro": "Faça login para continuar"
+      }
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2026-11-01&fim=2026-11-30",
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/000000000000000000000000",
+      "status": 404,
+      "ms": 4,
+      "resposta": {
+        "erro": "Consulta não encontrada"
+      }
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/abc",
+      "status": 404,
+      "ms": 3,
+      "resposta": {
+        "erro": "Consulta não encontrada"
+      }
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/rota-inexistente",
+      "status": 404,
+      "ms": 2,
+      "resposta": {
+        "erro": "Rota não encontrada"
+      }
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Repetido",
+        "email": "joana.lima@medagenda.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 409,
+      "ms": 4,
+      "resposta": {
+        "erro": "E-mail já cadastrado"
+      }
+    },
+    {
+      "hora": "14:27:52",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae0b312b16e0232b253d5/confirmar",
+      "corpo": {},
+      "status": 422,
+      "ms": 5,
+      "resposta": {
+        "erro": "Só consultas agendadas podem ser confirmadas"
+      }
+    }
+  ]
+}

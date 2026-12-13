@@ -1,0 +1,65 @@
+{
+  "id": "CT-038",
+  "requisitos": "RN08, RF05",
+  "titulo": "Recepção agenda encaixe com menos de 2 horas de antecedência",
+  "tecnica": "Tabela de decisão (perfil recepção × antecedência menor que 2 h)",
+  "precondicoes": "Logado como joana.lima; ficha QA; médico de teste.",
+  "passos": [
+    "POST /api/consultas como secretária para daqui a 30 minutos"
+  ],
+  "esperado": "201 (a regra de 2 horas vale só para o paciente pelo portal).",
+  "executadoEm": "2026-12-10 14:26:25",
+  "duracaoMs": 45,
+  "situacao": "Passou",
+  "obtido": "Encaixe às 10/12/2026, 14:57: 201.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:25",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0c1f5c564479338441a",
+        "medicoId": "6b1ae0c0f5c56447933843ca",
+        "inicio": "2026-12-10T17:57:00.000Z"
+      },
+      "status": 201,
+      "ms": 22,
+      "resposta": {
+        "_id": "6b1ae0c1f5c5644793384424",
+        "paciente": {
+          "_id": "6b1ae0c1f5c564479338441a",
+          "nome": "QA Paciente 121017262318",
+          "cpf": "789.584.941-74",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:57:00.000Z",
+        "fim": "2026-12-10T18:12:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:25.213Z",
+        "updatedAt": "2026-12-10T17:26:25.213Z",
+        "__v": 0
+      }
+    }
+  ]
+}

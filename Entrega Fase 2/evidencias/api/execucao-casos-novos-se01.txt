@@ -1,0 +1,98 @@
+✖ CT-129 · Sinal de urgência com espaço duplo, quebra de linha ou hífen entre as palavras também orienta o SAMU (169.2574ms)
+✖ CT-130 · Sinal de urgência relatado com verbo conjugado ou palavra intercalada também orienta o SAMU (35.7949ms)
+✖ CT-131 · Pergunta administrativa com "tenho" recebe resposta administrativa, não a recusa clínica (99.6764ms)
+✖ CT-132 · Campo mensagem com número, lista ou objeto é recusado com 400 (33.0788ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 434.7341
+
+✖ failing tests:
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-129 · Sinal de urgência com espaço duplo, quebra de linha ou hífen entre as palavras também orienta o SAMU (169.2574ms)
+  AssertionError [ERR_ASSERTION]: 4 frase(s) de urgência sem orientação do 192
+  
+  4 !== 0
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/11-casos-das-sessoes.test.mjs:24:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-130 · Sinal de urgência relatado com verbo conjugado ou palavra intercalada também orienta o SAMU (35.7949ms)
+  AssertionError [ERR_ASSERTION]: 5 frase(s) de urgência sem orientação do 192
+  
+  5 !== 0
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/11-casos-das-sessoes.test.mjs:42:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-131 · Pergunta administrativa com "tenho" recebe resposta administrativa, não a recusa clínica (99.6764ms)
+  AssertionError [ERR_ASSERTION]: 4 pergunta(s) administrativa(s) receberam a recusa clínica
+  
+  4 !== 0
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/11-casos-das-sessoes.test.mjs:65:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-132 · Campo mensagem com número, lista ou objeto é recusado com 400 (33.0788ms)
+  AssertionError [ERR_ASSERTION]: tipo inválido aceito
+  + actual - expected
+  
+    [
+  +   201,
+  +   201,
+  +   201
+  -   400,
+  -   400,
+  -   400
+    ]
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/11-casos-das-sessoes.test.mjs:88:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 201, 201, 201 ],
+    expected: [ 400, 400, 400 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

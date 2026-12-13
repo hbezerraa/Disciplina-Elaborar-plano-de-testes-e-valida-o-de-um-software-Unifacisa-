@@ -1,0 +1,313 @@
+{
+  "id": "CT-146",
+  "requisitos": "Permissões (linha 12), RNF02",
+  "titulo": "Médico que informa o medicoId de outro médico recebe só o próprio relatório de consultas",
+  "tecnica": "Suposição de erro (filtro de outro médico enviado direto à API), complementando a tabela de decisão do CT-110",
+  "precondicoes": "Caso criado na sessão SE-02. Dados iniciais; logada como helena.costa; período de 01/11/2026 a 30/11/2026.",
+  "passos": [
+    "Como administrador, obter o id do Dr. Ricardo Alves (GET /api/usuarios?perfil=MEDICO)",
+    "Como Dra. Helena, GET /api/relatorios/consultas e /consultas.pdf com medicoId do Dr. Ricardo"
+  ],
+  "esperado": "Nenhuma consulta do Dr. Ricardo é devolvida: o relatório traz só as consultas da Dra. Helena (ou a API recusa com 403).",
+  "executadoEm": "2026-12-10 15:50:00",
+  "duracaoMs": 241,
+  "situacao": "Passou",
+  "obtido": "Relatório: 200, 40 consultas, médicos na lista: Dra. Helena Costa. PDF: 200, cabeçalho \"Médico: Dra. Helena Costa\", sem consultas do Dr. Ricardo.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [
+    "pdf/CT-146_1.pdf"
+  ],
+  "chamadas": [
+    {
+      "hora": "15:50:00",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/usuarios?perfil=MEDICO",
+      "status": 200,
+      "ms": 7,
+      "resposta": [
+        {
+          "_id": "6b1aef18d0a3489dc7ef54d4",
+          "nome": "Dr. Ricardo Alves",
+          "email": "ricardo.alves@medagenda.dev",
+          "perfil": "MEDICO",
+          "telefone": "(83) 98811-2002",
+          "ativo": true,
+          "crm": "CRM/PB 20456",
+          "especialidade": "Cardiologia",
+          "valorConsulta": 350,
+          "duracaoConsulta": 40,
+          "agenda": [
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "17:00"
+            },
+            {
+              "diaSemana": 4,
+              "inicio": "08:00",
+              "fim": "17:00"
+            }
+          ],
+          "createdAt": "2026-12-10T18:27:36.364Z",
+          "updatedAt": "2026-12-10T18:27:36.364Z"
+        },
+        {
+          "_id": "6b1aef18d0a3489dc7ef54d2",
+          "nome": "Dra. Helena Costa",
+          "email": "helena.costa@medagenda.dev",
+          "perfil": "MEDICO",
+          "telefone": "(83) 98811-2001",
+          "ativo": true,
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral",
+          "valorConsulta": 200,
+          "duracaoConsulta": 30,
+          "agenda": [
+            {
+              "diaSemana": 1,
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "diaSemana": 1,
+              "inicio": "14:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "14:00",
+              "fim": "18:00"
+            },
+            "... mais 6 itens (total 10)"
+          ],
+          "createdAt": "2026-12-10T18:27:36.360Z",
+          "updatedAt": "2026-12-10T18:39:58.292Z"
+        },
+        {
+          "_id": "6b1aef18d0a3489dc7ef54d6",
+          "nome": "Dra. Marina Duarte",
+          "email": "marina.duarte@medagenda.dev",
+          "perfil": "MEDICO",
+          "telefone": "(83) 98811-2003",
+          "ativo": true,
+          "crm": "CRM/PB 30789",
+          "especialidade": "Pediatria",
+          "valorConsulta": 250,
+          "duracaoConsulta": 20,
+          "agenda": [
+            {
+              "diaSemana": 1,
+              "inicio": "13:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 3,
+              "inicio": "13:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 5,
+              "inicio": "13:00",
+              "fim": "18:00"
+            }
+          ],
+          "createdAt": "2026-12-10T18:27:36.366Z",
+          "updatedAt": "2026-12-10T18:27:36.366Z"
+        },
+        {
+          "_id": "6b1af0b98543688902fd0edb",
+          "nome": "Dra. QA Agenda Ampla",
+          "email": "qa.medico.agenda@teste.dev",
+          "perfil": "MEDICO",
+          "telefone": "",
+          "ativo": true,
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral",
+          "valorConsulta": 180,
+          "duracaoConsulta": 15,
+          "agenda": [
+            {
+              "diaSemana": 0,
+              "inicio": "00:00",
+              "fim": "23:59"
+            },
+            {
+              "diaSemana": 1,
+              "inicio": "00:00",
+              "fim": "23:59"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "00:00",
+              "fim": "23:59"
+            },
+            {
+              "diaSemana": 3,
+              "inicio": "00:00",
+              "fim": "23:59"
+            },
+            "... mais 3 itens (total 7)"
+          ],
+          "createdAt": "2026-12-10T18:34:33.877Z",
+          "updatedAt": "2026-12-10T18:34:33.877Z"
+        }
+      ]
+    },
+    {
+      "hora": "15:50:00",
+      "conta": "helena",
+      "metodo": "GET",
+      "caminho": "/relatorios/consultas?inicio=2026-11-01&fim=2026-11-30&medicoId=6b1aef18d0a3489dc7ef54d4",
+      "status": 200,
+      "ms": 16,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-11-01",
+          "fim": "2026-11-30"
+        },
+        "total": 40,
+        "porStatus": {
+          "AGENDADA": 0,
+          "CONFIRMADA": 0,
+          "EM_ATENDIMENTO": 0,
+          "REALIZADA": 28,
+          "CANCELADA": 5,
+          "FALTOU": 7
+        },
+        "taxaFaltas": 0.175,
+        "taxaCancelamento": 0.125,
+        "porMedico": [
+          {
+            "medico": "Dra. Helena Costa",
+            "total": 40,
+            "realizadas": 28,
+            "faltas": 7
+          }
+        ],
+        "consultas": [
+          {
+            "_id": "6b1aef18d0a3489dc7ef553c",
+            "paciente": {
+              "_id": "6b1aef18d0a3489dc7ef54f6",
+              "nome": "José Antônio Pereira"
+            },
+            "medico": {
+              "_id": "6b1aef18d0a3489dc7ef54d2",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-02T14:00:00.000Z",
+            "fim": "2026-11-02T14:30:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "REALIZADA",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Bem Estar Saúde",
+            "criadaPor": "6b1aef18d0a3489dc7ef54d8",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-10T18:27:36.609Z",
+            "updatedAt": "2026-12-10T18:27:36.609Z"
+          },
+          {
+            "_id": "6b1aef18d0a3489dc7ef553b",
+            "paciente": {
+              "_id": "6b1aef18d0a3489dc7ef54ee",
+              "nome": "Roberto Farias"
+            },
+            "medico": {
+              "_id": "6b1aef18d0a3489dc7ef54d2",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-02T18:00:00.000Z",
+            "fim": "2026-11-02T18:30:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "REALIZADA",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Particular",
+            "criadaPor": "6b1aef18d0a3489dc7ef54d8",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-10T18:27:36.609Z",
+            "updatedAt": "2026-12-10T18:27:36.609Z"
+          },
+          {
+            "_id": "6b1aef18d0a3489dc7ef553a",
+            "paciente": {
+              "_id": "6b1aef18d0a3489dc7ef54e8",
+              "nome": "Luíza Martins Costa"
+            },
+            "medico": {
+              "_id": "6b1aef18d0a3489dc7ef54d2",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-02T20:00:00.000Z",
+            "fim": "2026-11-02T20:30:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "REALIZADA",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Particular",
+            "criadaPor": "6b1aef18d0a3489dc7ef54d8",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-10T18:27:36.609Z",
+            "updatedAt": "2026-12-10T18:27:36.609Z"
+          },
+          {
+            "_id": "6b1aef18d0a3489dc7ef553f",
+            "paciente": {
+              "_id": "6b1aef18d0a3489dc7ef54f6",
+              "nome": "José Antônio Pereira"
+            },
+            "medico": {
+              "_id": "6b1aef18d0a3489dc7ef54d2",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-03T11:30:00.000Z",
+            "fim": "2026-11-03T12:00:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "REALIZADA",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Bem Estar Saúde",
+            "criadaPor": "6b1aef18d0a3489dc7ef54d8",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-10T18:27:36.609Z",
+            "updatedAt": "2026-12-10T18:27:36.609Z"
+          },
+          "... mais 36 itens (total 40)"
+        ]
+      }
+    },
+    {
+      "hora": "15:50:00",
+      "conta": "helena",
+      "metodo": "GET",
+      "caminho": "/relatorios/consultas.pdf?inicio=2026-11-01&fim=2026-11-30&medicoId=6b1aef18d0a3489dc7ef54d4",
+      "status": 200,
+      "ms": 47,
+      "resposta": {
+        "pdf": "4639 bytes",
+        "arquivo": "pdf/CT-146_1.pdf",
+        "texto": "Clínica MedAgenda\nRua das Acácias, 120 · Centro · (83) 3333-0000\nRelatório de consultas\nPeríodo: 01/11/2026 a 30/11/2026\nMédico: Dra. Helena Costa\nEmitido por: Dra. Helena Costa\nResumo\nTotal Agend. Confirm. Em atend. Realiz. Cancel. Faltas % faltas % cancel.\n40 0 0 0 28 5 7 17,5% 12,5%\nPor médico\nMédico Total Realizadas Faltas\nDra. Helena Costa 40 28 7\nConsultas do período\nData/hora Paciente Médico Tipo Situação\n02/11 14:00 José Antônio Pereira Dra. Helena Costa Primeira Realizada\n02/11 18:00 Roberto Farias Dra. Helena Costa Primeira Realizada\n02/11 20:00 Luíza Martins Costa Dra. Helena Costa Primeira Realizada\n03/11 11:30 José Antônio Pereira Dra. Helena Costa Primeira Realizada\n03/11 14:30 Ana Beatriz Souza Dra. Helena Costa Primeira Realizada\n04/11 12:30 Fernanda Rocha Alves Dra. Helena Costa Primeira Realizada\n04/11 14:30 José Antônio Pereira Dra. Helena Costa Primeira Realizada\n04/11 18:30 Ana Beatriz Souza Dra. Helena Costa Primeira Realizada\n05/11 13:00 Roberto Farias Dra. Helena Costa Primeira Realizada\n05/11 19:00 Ana Beatriz Souza Dra. Helena Costa Primeira Realizada\n06/11 14:00 Luíza Martins Costa Dra. Helena Costa Primeira Realizada\n06/11 19:30 Ana Beatriz Souza Dra. Helena Costa Primeira Realizada\n09/11 12:00 Fernanda Rocha Alves Dra. Helena Costa Primeira Faltou\n09/11 14:30 Luíza Martins Costa Dra. Helena Costa Primeira Cancelada\n09/11 17:00 Thiago Barbosa Dra. Helena Costa Primeira Realizada\n10/11 12:30 Carlos Eduardo Lima Dra. Helena Costa Primeira Cancelada\n10/11 14:30 Ana Beatriz Souza Dra. Helena Costa Primeira Realizada\n11/11 14:30 Luíza Martins Costa Dra. Helena Costa Primeira Faltou\n11/11 18:00 José Antônio Pereira Dra. Helena Costa Primeira Realizada\n12/11 20:30 Roberto Farias Dra. Helena Costa Primeira Realizada\n13/11 14:30 José Antônio Pereira Dra. Helena Costa Primeira Faltou\n13/11 19:30 José Antônio Pereira Dra. Helena Costa Primeira Realizada\n16/11 12:00 Carlos Eduardo Lima Dra. Helena Costa Primeira Cancelada\n17/11 12:00 Thiago Barbosa Dra. Helena Costa Primeira Faltou\n17/11 13:30 Patrícia Gomes Dra. Helena Costa Primeira Realizada\n18/11 19:00 José Antônio Pereira Dra. Helena Costa Primeira Faltou\n19/11 12:00 Fernanda Rocha Alves Dra. Helena Costa Primeira Realizada\n20/11 11:30 Thiago Barbosa Dra. Helena Costa Primeira Faltou\n20/11 13:30 Fernanda Rocha Alves Dra. Helena Costa Primeira Faltou\n20/11 14:00 José Antônio Pereira Dra. Helena Costa Primeira Realizada\n23/11 11:00 Carlos Eduardo Lima Dra. Helena Costa Primeira Realizada\n23/11 17:30 Carlos Eduardo Lima Dra. Helena Costa Primeira Realizada\n24/11 11:30 Patrícia Gomes Dra. Helena Costa Primeira Realizada\n24/11 12:30 José Antônio Pereira Dra. Helena Costa Primeira Cancelada\n24/11 17:30 Ana Beatriz Souza Dra. Helena Costa Primeira Realizada\n25/11 12:00 Thiago Barbosa Dra. Helena Costa Primeira Realizada\n25/11 13:30 Carlos Eduardo Lima Dra. Helena Costa Primeira Realizada\n25/11 20:30 Ana Beatriz Souza Dra. Helena Costa Primeira Cancelada\n26/11 11:30 José Antônio Pereira Dra. Helena Costa Primeira Realizada\n27/11 18:30 Carlos Eduardo Lima Dra. Helena Costa Primeira Realizada\nGerado em 10/12/2026, 15:50 · Clínica MedAgenda"
+      }
+    }
+  ]
+}

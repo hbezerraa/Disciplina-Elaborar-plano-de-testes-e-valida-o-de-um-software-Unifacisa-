@@ -1,0 +1,124 @@
+{
+  "id": "CT-151",
+  "requisitos": "RN17, RN10",
+  "titulo": "Retorno gratuito realizado conta como atendimento e não soma receita no financeiro",
+  "tecnica": "Partição de equivalência (consulta paga × retorno gratuito) com verificação do cálculo do ticket médio",
+  "precondicoes": "Caso criado na sessão SE-02. Ficha e médico de teste criados no próprio caso; primeira consulta realizada hoje com o médico de teste.",
+  "passos": [
+    "Criar a ficha, realizar uma primeira consulta com o médico de teste e ler o financeiro de hoje a depois de amanhã",
+    "Marcar um retorno com o mesmo médico (tipo RETORNO), confirmar, iniciar, registrar o prontuário e finalizar",
+    "Ler o financeiro com o mesmo período"
+  ],
+  "esperado": "O retorno tem valor 0; depois dele, o financeiro tem um atendimento a mais, a mesma receita e o ticket médio igual a receita ÷ atendimentos.",
+  "executadoEm": "2026-12-10 21:28:30",
+  "duracaoMs": 498,
+  "situacao": "Passou",
+  "obtido": "Retorno: tipo RETORNO, valor 0. Financeiro (2026-12-10 a 2026-12-12): antes 13 atendimentos, receita 2210, ticket 170.00; depois 14 atendimentos, receita 2210, ticket 157.86.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:28:30",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2026-12-10&fim=2026-12-12",
+      "status": 200,
+      "ms": 9,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-12-10",
+          "fim": "2026-12-12"
+        },
+        "receita": 2210,
+        "atendimentos": 13,
+        "ticketMedio": 170,
+        "porMedico": [
+          {
+            "medico": "Dra. Helena Costa",
+            "atendimentos": 9,
+            "receita": 1600
+          },
+          {
+            "medico": "Dra. QA Agenda Ampla",
+            "atendimentos": 3,
+            "receita": 360
+          },
+          {
+            "medico": "Dra. Marina Duarte",
+            "atendimentos": 1,
+            "receita": 250
+          }
+        ],
+        "porConvenio": [
+          {
+            "convenio": "Particular",
+            "atendimentos": 7,
+            "receita": 1180
+          },
+          {
+            "convenio": "Bem Estar Saúde",
+            "atendimentos": 3,
+            "receita": 650
+          },
+          {
+            "convenio": "Plano Saúde Vida",
+            "atendimentos": 3,
+            "receita": 380
+          }
+        ]
+      }
+    },
+    {
+      "hora": "21:28:30",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2026-12-10&fim=2026-12-12",
+      "status": 200,
+      "ms": 7,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-12-10",
+          "fim": "2026-12-12"
+        },
+        "receita": 2210,
+        "atendimentos": 14,
+        "ticketMedio": 157.85714285714286,
+        "porMedico": [
+          {
+            "medico": "Dra. Helena Costa",
+            "atendimentos": 9,
+            "receita": 1600
+          },
+          {
+            "medico": "Dra. QA Agenda Ampla",
+            "atendimentos": 4,
+            "receita": 360
+          },
+          {
+            "medico": "Dra. Marina Duarte",
+            "atendimentos": 1,
+            "receita": 250
+          }
+        ],
+        "porConvenio": [
+          {
+            "convenio": "Particular",
+            "atendimentos": 8,
+            "receita": 1180
+          },
+          {
+            "convenio": "Bem Estar Saúde",
+            "atendimentos": 3,
+            "receita": 650
+          },
+          {
+            "convenio": "Plano Saúde Vida",
+            "atendimentos": 3,
+            "receita": 380
+          }
+        ]
+      }
+    }
+  ]
+}

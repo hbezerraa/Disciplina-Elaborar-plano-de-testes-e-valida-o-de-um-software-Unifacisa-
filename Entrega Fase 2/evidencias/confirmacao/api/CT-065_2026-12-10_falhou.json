@@ -1,0 +1,64 @@
+{
+  "id": "CT-065",
+  "requisitos": "RN12",
+  "titulo": "Paciente não cancela pelo portal com 23h59 de antecedência",
+  "tecnica": "Análise de valor limite (um passo abaixo de 24 horas)",
+  "precondicoes": "Paciente QA com conta e consulta no médico de teste para daqui a 23h59min30s.",
+  "passos": [
+    "Logado como o paciente, PATCH /api/consultas/{id}/cancelar com motivo"
+  ],
+  "esperado": "422 \"Cancelamento pelo paciente só é possível até 24 horas antes. Fale com a recepção.\"; a consulta continua ativa.",
+  "executadoEm": "2026-12-10 21:48:34",
+  "duracaoMs": 196,
+  "situacao": "Falhou",
+  "obtido": "Consulta de 11/12/2026, 21:48, antecedência no envio 23h59min29s: 200, consulta cancelada pelo paciente (situação CANCELADA).",
+  "falha": "esperado 422, recebido 200\n\n200 !== 422\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:34",
+      "conta": "qa.paciente.121100481607@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1b4862f01808f5830217c6/cancelar",
+      "corpo": {
+        "motivo": "Não poderei comparecer"
+      },
+      "status": 200,
+      "ms": 15,
+      "resposta": {
+        "_id": "6b1b4862f01808f5830217c6",
+        "paciente": {
+          "_id": "6b1b4862f01808f5830217bb",
+          "nome": "QA Paciente 121100481606",
+          "cpf": "235.797.665-97",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1b483af01808f583021695",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-12T00:48:04.124Z",
+        "fim": "2026-12-12T01:03:04.124Z",
+        "tipo": "PRIMEIRA",
+        "status": "CANCELADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1b483488e79c8d35187223",
+        "motivoCancelamento": "Não poderei comparecer",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-11T00:48:34.137Z",
+        "updatedAt": "2026-12-11T00:48:34.226Z",
+        "__v": 0,
+        "canceladaPor": "6b1b4862f01808f5830217c0"
+      }
+    }
+  ]
+}

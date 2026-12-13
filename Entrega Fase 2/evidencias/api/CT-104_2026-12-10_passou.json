@@ -1,0 +1,171 @@
+{
+  "id": "CT-104",
+  "requisitos": "Permissões (linha 6), RF05, RF06",
+  "titulo": "Matriz, linha 6 — agendar: admin e secretária para qualquer paciente, paciente só para si, médico não",
+  "tecnica": "Tabela de decisão (ação × perfil)",
+  "precondicoes": "Médico de teste; fichas QA; paciente QA com conta.",
+  "passos": [
+    "POST /api/consultas com cada perfil; o paciente envia no corpo o pacienteId de outra pessoa"
+  ],
+  "esperado": "Admin e secretária: 201. Médico: 403. Paciente: 201, mas a consulta fica no nome dele, nunca no do outro.",
+  "executadoEm": "2026-12-10 14:27:49",
+  "duracaoMs": 263,
+  "situacao": "Passou",
+  "obtido": "Administrador — agendar para ficha QA: 201; Secretária — agendar para ficha QA: 201; Médico — agendar: 403; Paciente — agendar informando outro paciente: 201.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:50",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae115f5c5644793384bb9",
+        "medicoId": "6b1ae0c0f5c56447933843ca",
+        "inicio": "2026-12-15T17:28:00.000Z"
+      },
+      "status": 201,
+      "ms": 15,
+      "resposta": {
+        "_id": "6b1ae116f5c5644793384bcb",
+        "paciente": {
+          "_id": "6b1ae115f5c5644793384bb9",
+          "nome": "QA Paciente 121017274803",
+          "cpf": "766.717.826-79",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-15T17:28:00.000Z",
+        "fim": "2026-12-15T17:43:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b25395",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:50.054Z",
+        "updatedAt": "2026-12-10T17:27:50.054Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:50",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae115f5c5644793384bbb",
+        "medicoId": "6b1ae0c0f5c56447933843ca",
+        "inicio": "2026-12-15T17:43:00.000Z"
+      },
+      "status": 201,
+      "ms": 16,
+      "resposta": {
+        "_id": "6b1ae116f5c5644793384bde",
+        "paciente": {
+          "_id": "6b1ae115f5c5644793384bbb",
+          "nome": "QA Paciente 121017274804",
+          "cpf": "635.508.073-25",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-15T17:43:00.000Z",
+        "fim": "2026-12-15T17:58:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:50.080Z",
+        "updatedAt": "2026-12-10T17:27:50.080Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:50",
+      "conta": "helena",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae115f5c5644793384bb9",
+        "medicoId": "6b1ae0c0f5c56447933843ca",
+        "inicio": "2026-12-15T17:57:00.000Z"
+      },
+      "status": 403,
+      "ms": 4,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "14:27:50",
+      "conta": "qa.paciente.121017274806@teste.dev",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae115f5c5644793384bbb",
+        "medicoId": "6b1ae0c0f5c56447933843ca",
+        "inicio": "2026-12-15T18:12:00.000Z"
+      },
+      "status": 201,
+      "ms": 15,
+      "resposta": {
+        "_id": "6b1ae116f5c5644793384bf5",
+        "paciente": {
+          "_id": "6b1ae115f5c5644793384bbd",
+          "nome": "QA Paciente 121017274805",
+          "cpf": "146.727.196-93",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-15T18:12:00.000Z",
+        "fim": "2026-12-15T18:27:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae115f5c5644793384bc2",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:50.122Z",
+        "updatedAt": "2026-12-10T17:27:50.122Z",
+        "__v": 0
+      }
+    }
+  ]
+}

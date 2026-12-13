@@ -1,0 +1,93 @@
+{
+  "id": "CT-013",
+  "requisitos": "RN03, RF14",
+  "titulo": "Troca da própria senha não aceita senha fraca",
+  "tecnica": "Partição de equivalência (nova senha fora da regra)",
+  "precondicoes": "Secretária QA criada pelo admin e logada.",
+  "passos": [
+    "PUT /api/perfil/senha com a senha atual correta e novaSenha abc",
+    "Tentar login com a senha abc"
+  ],
+  "esperado": "400 com a regra de senha (mínimo de 8 caracteres, maiúscula, minúscula e número); a senha antiga continua valendo.",
+  "executadoEm": "2026-12-10 21:47:53",
+  "duracaoMs": 354,
+  "situacao": "Falhou",
+  "obtido": "Troca respondeu 204 (senha trocada). Login com a senha \"abc\": 200.",
+  "falha": "esperado 400, recebido 204\n\n204 !== 400\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:47:53",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Secretária Teste",
+        "email": "qa.secretaria.12110047522@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 201,
+      "ms": 74,
+      "resposta": {
+        "nome": "QA Secretária Teste",
+        "email": "qa.secretaria.12110047522@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "_id": "6b1b4839f01808f583021630",
+        "agenda": [],
+        "createdAt": "2026-12-11T00:47:53.376Z",
+        "updatedAt": "2026-12-11T00:47:53.376Z"
+      }
+    },
+    {
+      "hora": "21:47:53",
+      "conta": "qa.secretaria.12110047522@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/perfil/senha",
+      "corpo": {
+        "senhaAtual": "QaTeste@2026",
+        "novaSenha": "abc"
+      },
+      "status": 204,
+      "ms": 139,
+      "resposta": null
+    },
+    {
+      "hora": "21:47:53",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "qa.secretaria.12110047522@teste.dev",
+        "senha": "abc"
+      },
+      "status": 200,
+      "ms": 70,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1b4839f01808f583021630",
+          "nome": "QA Secretária Teste",
+          "email": "qa.secretaria.12110047522@teste.dev",
+          "perfil": "SECRETARIA",
+          "telefone": "",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-11T00:47:53.376Z",
+          "updatedAt": "2026-12-11T00:47:53.586Z"
+        }
+      }
+    }
+  ]
+}

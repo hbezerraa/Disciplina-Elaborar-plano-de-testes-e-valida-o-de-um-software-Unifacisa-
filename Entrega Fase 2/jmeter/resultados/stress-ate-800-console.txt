@@ -1,0 +1,77 @@
+﻿Seed iniciado: 2026-12-10 09:37:55
+
+> medagenda-api@1.0.0 seed
+> node src/seed.js
+
+Seed: 3 médicos, 10 pacientes, 198 consultas
+JMeter iniciado: 2026-12-10 09:38:01
+09:38:02 Creating summariser <summary>
+09:38:02 Created the tree successfully using stress.jmx
+09:38:02 Starting standalone test @ 2026 Dec 10 09:38:02 GMT-03:00 (1796906282893)
+09:38:02 Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+09:38:04 summary +      1 in 00:00:02 =    0.6/s Avg:    85 Min:    85 Max:    85 Err:     0 (0.00%) Active: 4 Started: 4 Finished: 0
+09:38:30 summary +    406 in 00:00:25 =   16.0/s Avg:    15 Min:     3 Max:   109 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+09:38:30 summary =    407 in 00:00:27 =   15.0/s Avg:    15 Min:     3 Max:   109 Err:     0 (0.00%)
+09:39:00 summary +    747 in 00:00:30 =   24.9/s Avg:     5 Min:     3 Max:    22 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+09:39:00 summary =   1154 in 00:00:57 =   20.2/s Avg:     9 Min:     3 Max:   109 Err:     0 (0.00%)
+09:39:30 summary +    747 in 00:00:30 =   24.9/s Avg:     6 Min:     2 Max:    24 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+09:39:30 summary =   1901 in 00:01:27 =   21.8/s Avg:     8 Min:     2 Max:   109 Err:     0 (0.00%)
+09:40:00 summary +    754 in 00:00:30 =   25.1/s Avg:     5 Min:     2 Max:    17 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+09:40:00 summary =   2655 in 00:01:57 =   22.7/s Avg:     7 Min:     2 Max:   109 Err:     0 (0.00%)
+09:40:30 summary +   1143 in 00:00:30 =   38.1/s Avg:    11 Min:     2 Max:   113 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+09:40:30 summary =   3798 in 00:02:27 =   25.8/s Avg:     8 Min:     2 Max:   113 Err:     0 (0.00%)
+09:41:00 summary +   1477 in 00:00:30 =   49.1/s Avg:     5 Min:     2 Max:    30 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+09:41:00 summary =   5275 in 00:02:57 =   29.8/s Avg:     7 Min:     2 Max:   113 Err:     0 (0.00%)
+09:41:30 summary +   1492 in 00:00:30 =   49.8/s Avg:     5 Min:     2 Max:    18 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+09:41:30 summary =   6767 in 00:03:27 =   32.7/s Avg:     7 Min:     2 Max:   113 Err:     0 (0.00%)
+09:42:00 summary +   1493 in 00:00:30 =   49.8/s Avg:     5 Min:     2 Max:    33 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+09:42:00 summary =   8260 in 00:03:57 =   34.8/s Avg:     7 Min:     2 Max:   113 Err:     0 (0.00%)
+09:42:30 summary +   2270 in 00:00:30 =   75.7/s Avg:    19 Min:     2 Max:   243 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+09:42:30 summary =  10530 in 00:04:27 =   39.4/s Avg:     9 Min:     2 Max:   243 Err:     0 (0.00%)
+09:43:00 summary +   2990 in 00:00:30 =   99.7/s Avg:     6 Min:     2 Max:    33 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+09:43:00 summary =  13520 in 00:04:57 =   45.5/s Avg:     8 Min:     2 Max:   243 Err:     0 (0.00%)
+09:43:30 summary +   3007 in 00:00:30 =  100.2/s Avg:     5 Min:     2 Max:    27 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+09:43:30 summary =  16527 in 00:05:27 =   50.5/s Avg:     8 Min:     2 Max:   243 Err:     0 (0.00%)
+09:44:00 summary +   3005 in 00:00:30 =  100.2/s Avg:     5 Min:     2 Max:    32 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+09:44:00 summary =  19532 in 00:05:57 =   54.7/s Avg:     7 Min:     2 Max:   243 Err:     0 (0.00%)
+09:44:30 summary +   4406 in 00:00:30 =  146.9/s Avg:    83 Min:     2 Max:   625 Err:     0 (0.00%) Active: 400 Started: 400 Finished: 0
+09:44:30 summary =  23938 in 00:06:27 =   61.8/s Avg:    21 Min:     2 Max:   625 Err:     0 (0.00%)
+09:45:00 summary +   6008 in 00:00:30 =  200.3/s Avg:     6 Min:     1 Max:    62 Err:     0 (0.00%) Active: 400 Started: 400 Finished: 0
+09:45:00 summary =  29946 in 00:06:57 =   71.8/s Avg:    18 Min:     1 Max:   625 Err:     0 (0.00%)
+09:45:30 summary +   5943 in 00:00:30 =  198.1/s Avg:     5 Min:     1 Max:    56 Err:     0 (0.00%) Active: 400 Started: 400 Finished: 0
+09:45:30 summary =  35889 in 00:07:27 =   80.3/s Avg:    16 Min:     1 Max:   625 Err:     0 (0.00%)
+09:46:00 summary +   6018 in 00:00:30 =  200.5/s Avg:     5 Min:     2 Max:    41 Err:     0 (0.00%) Active: 400 Started: 400 Finished: 0
+09:46:00 summary =  41907 in 00:07:57 =   87.8/s Avg:    15 Min:     1 Max:   625 Err:     0 (0.00%)
+09:46:30 summary +   6897 in 00:00:30 =  230.1/s Avg:   198 Min:     2 Max:  2754 Err:     0 (0.00%) Active: 600 Started: 600 Finished: 0
+09:46:30 summary =  48804 in 00:08:27 =   96.3/s Avg:    40 Min:     1 Max:  2754 Err:     0 (0.00%)
+09:47:00 summary +   8940 in 00:00:30 =  298.0/s Avg:     7 Min:     1 Max:    73 Err:     0 (0.00%) Active: 600 Started: 600 Finished: 0
+09:47:00 summary =  57744 in 00:08:57 =  107.5/s Avg:    35 Min:     1 Max:  2754 Err:     0 (0.00%)
+09:47:30 summary +   8971 in 00:00:30 =  299.0/s Avg:     8 Min:     1 Max:    89 Err:     0 (0.00%) Active: 600 Started: 600 Finished: 0
+09:47:30 summary =  66715 in 00:09:27 =  117.7/s Avg:    32 Min:     1 Max:  2754 Err:     0 (0.00%)
+09:48:00 summary +   8940 in 00:00:30 =  298.0/s Avg:     7 Min:     1 Max:   108 Err:     0 (0.00%) Active: 600 Started: 600 Finished: 0
+09:48:00 summary =  75655 in 00:09:57 =  126.7/s Avg:    29 Min:     1 Max:  2754 Err:     0 (0.00%)
+09:48:30 summary +   8345 in 00:00:30 =  278.2/s Avg:   411 Min:     1 Max:  7248 Err:     0 (0.00%) Active: 800 Started: 800 Finished: 0
+09:48:30 summary =  84000 in 00:10:27 =  134.0/s Avg:    67 Min:     1 Max:  7248 Err:     0 (0.00%)
+09:49:00 summary +  11671 in 00:00:30 =  389.0/s Avg:   150 Min:     1 Max:  8114 Err:     0 (0.00%) Active: 800 Started: 800 Finished: 0
+09:49:00 summary =  95671 in 00:10:57 =  145.6/s Avg:    77 Min:     1 Max:  8114 Err:     0 (0.00%)
+09:49:30 summary +  11797 in 00:00:30 =  393.2/s Avg:    40 Min:     2 Max:   250 Err:     0 (0.00%) Active: 800 Started: 800 Finished: 0
+09:49:30 summary = 107468 in 00:11:27 =  156.4/s Avg:    73 Min:     1 Max:  8114 Err:     0 (0.00%)
+09:50:00 summary +  11683 in 00:00:30 =  389.4/s Avg:    40 Min:     2 Max:   373 Err:     0 (0.00%) Active: 800 Started: 800 Finished: 0
+09:50:00 summary = 119151 in 00:11:57 =  166.2/s Avg:    70 Min:     1 Max:  8114 Err:     0 (0.00%)
+09:50:30 summary +   1868 in 00:00:30 =   62.2/s Avg:    59 Min:     3 Max:   302 Err:     0 (0.00%) Active: 50 Started: 800 Finished: 750
+09:50:30 summary = 121019 in 00:12:27 =  162.0/s Avg:    69 Min:     1 Max:  8114 Err:     0 (0.00%)
+09:51:00 summary +    740 in 00:00:30 =   24.7/s Avg:     9 Min:     3 Max:    65 Err:     0 (0.00%) Active: 50 Started: 800 Finished: 750
+09:51:00 summary = 121759 in 00:12:57 =  156.7/s Avg:    69 Min:     1 Max:  8114 Err:     0 (0.00%)
+09:51:30 summary +    743 in 00:00:30 =   24.7/s Avg:    10 Min:     3 Max:    32 Err:     0 (0.00%) Active: 50 Started: 800 Finished: 750
+09:51:30 summary = 122502 in 00:13:27 =  151.8/s Avg:    69 Min:     1 Max:  8114 Err:     0 (0.00%)
+09:52:00 summary +    737 in 00:00:30 =   24.6/s Avg:     9 Min:     3 Max:    45 Err:     0 (0.00%) Active: 50 Started: 800 Finished: 750
+09:52:00 summary = 123239 in 00:13:57 =  147.2/s Avg:    68 Min:     1 Max:  8114 Err:     0 (0.00%)
+09:52:30 summary +    738 in 00:00:30 =   24.6/s Avg:    11 Min:     3 Max:    47 Err:     0 (0.00%) Active: 50 Started: 800 Finished: 750
+09:52:30 summary = 123977 in 00:14:27 =  143.0/s Avg:    68 Min:     1 Max:  8114 Err:     0 (0.00%)
+09:53:00 summary +    728 in 00:00:30 =   24.3/s Avg:     8 Min:     3 Max:   109 Err:     0 (0.00%) Active: 50 Started: 800 Finished: 750
+09:53:00 summary = 124705 in 00:14:57 =  139.0/s Avg:    68 Min:     1 Max:  8114 Err:     0 (0.00%)
+09:53:02 summary +     77 in 00:00:03 =   25.9/s Avg:     6 Min:     3 Max:    13 Err:     0 (0.00%) Active: 0 Started: 800 Finished: 800
+09:53:02 summary = 124782 in 00:15:00 =  138.6/s Avg:    68 Min:     1 Max:  8114 Err:     0 (0.00%)
+09:53:02 Tidying up ...    @ 2026 Dec 10 09:53:02 GMT-03:00 (1796907182979)
+09:53:06 ... end of run
+JMeter terminou: 2026-12-10 09:53:07

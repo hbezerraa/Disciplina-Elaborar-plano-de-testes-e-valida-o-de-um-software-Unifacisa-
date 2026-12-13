@@ -1,0 +1,281 @@
+{
+  "id": "CT-112",
+  "requisitos": "Permissões (linha 14), RF14",
+  "titulo": "Matriz, linha 14 — alterar o próprio nome e telefone: todos os perfis",
+  "tecnica": "Tabela de decisão (ação × perfil)",
+  "precondicoes": "Tokens dos quatro perfis.",
+  "passos": [
+    "GET /api/perfil e PUT /api/perfil com o mesmo nome e um telefone novo, com cada perfil"
+  ],
+  "esperado": "200 para os quatro perfis, com o telefone novo na resposta e sem senha.",
+  "executadoEm": "2026-12-10 14:27:51",
+  "duracaoMs": 35,
+  "situacao": "Passou",
+  "obtido": "Administrador — alterar telefone: 200; Secretária — alterar telefone: 200; Médico — alterar telefone: 200; Paciente — alterar telefone: 200.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:51",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/perfil",
+      "status": 200,
+      "ms": 5,
+      "resposta": {
+        "_id": "6b1ae0b312b16e0232b25395",
+        "nome": "Administrador do Sistema",
+        "email": "admin@medagenda.dev",
+        "perfil": "ADMIN",
+        "telefone": "(83) 3333-0000",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "agenda": [],
+        "createdAt": "2026-12-10T17:26:11.624Z",
+        "updatedAt": "2026-12-10T17:26:11.624Z"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/perfil",
+      "status": 200,
+      "ms": 4,
+      "resposta": {
+        "_id": "6b1ae0b312b16e0232b2539d",
+        "nome": "Joana Lima",
+        "email": "joana.lima@medagenda.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "(83) 98822-3001",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "agenda": [],
+        "createdAt": "2026-12-10T17:26:11.779Z",
+        "updatedAt": "2026-12-10T17:26:11.779Z"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "helena",
+      "metodo": "GET",
+      "caminho": "/perfil",
+      "status": 200,
+      "ms": 3,
+      "resposta": {
+        "_id": "6b1ae0b312b16e0232b25397",
+        "nome": "Dra. Helena Costa",
+        "email": "helena.costa@medagenda.dev",
+        "perfil": "MEDICO",
+        "telefone": "(83) 98811-2001",
+        "ativo": true,
+        "crm": "CRM/PB 10234",
+        "especialidade": "Clínica Geral",
+        "valorConsulta": 200,
+        "duracaoConsulta": 30,
+        "agenda": [
+          {
+            "diaSemana": 1,
+            "inicio": "08:00",
+            "fim": "12:00"
+          },
+          {
+            "diaSemana": 1,
+            "inicio": "14:00",
+            "fim": "18:00"
+          },
+          {
+            "diaSemana": 2,
+            "inicio": "08:00",
+            "fim": "12:00"
+          },
+          {
+            "diaSemana": 2,
+            "inicio": "14:00",
+            "fim": "18:00"
+          },
+          "... mais 6 itens (total 10)"
+        ],
+        "createdAt": "2026-12-10T17:26:11.699Z",
+        "updatedAt": "2026-12-10T17:26:11.699Z"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "ana",
+      "metodo": "GET",
+      "caminho": "/perfil",
+      "status": 200,
+      "ms": 4,
+      "resposta": {
+        "_id": "6b1ae0b312b16e0232b253a3",
+        "nome": "Ana Beatriz Souza",
+        "email": "ana.souza@email.dev",
+        "perfil": "PACIENTE",
+        "telefone": "(83) 99901-1001",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "paciente": {
+          "_id": "6b1ae0b312b16e0232b253a1",
+          "nome": "Ana Beatriz Souza",
+          "cpf": "123.456.700-88",
+          "dataNascimento": "1990-03-14T15:00:00.000Z",
+          "sexo": "F",
+          "telefone": "(83) 99901-1001",
+          "email": "ana.souza@email.dev",
+          "convenio": "Plano Saúde Vida",
+          "carteirinha": "PSV-004512",
+          "alergias": "Dipirona",
+          "observacoes": "",
+          "createdAt": "2026-12-10T17:26:11.851Z",
+          "updatedAt": "2026-12-10T17:26:11.851Z",
+          "__v": 0
+        },
+        "agenda": [],
+        "createdAt": "2026-12-10T17:26:11.853Z",
+        "updatedAt": "2026-12-10T17:26:11.853Z"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "admin",
+      "metodo": "PUT",
+      "caminho": "/perfil",
+      "corpo": {
+        "nome": "Administrador do Sistema",
+        "telefone": "(83) 3333-0000"
+      },
+      "status": 200,
+      "ms": 5,
+      "resposta": {
+        "_id": "6b1ae0b312b16e0232b25395",
+        "nome": "Administrador do Sistema",
+        "email": "admin@medagenda.dev",
+        "perfil": "ADMIN",
+        "telefone": "(83) 3333-0000",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "agenda": [],
+        "createdAt": "2026-12-10T17:26:11.624Z",
+        "updatedAt": "2026-12-10T17:26:11.624Z"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "joana",
+      "metodo": "PUT",
+      "caminho": "/perfil",
+      "corpo": {
+        "nome": "Joana Lima",
+        "telefone": "(83) 98822-3001"
+      },
+      "status": 200,
+      "ms": 4,
+      "resposta": {
+        "_id": "6b1ae0b312b16e0232b2539d",
+        "nome": "Joana Lima",
+        "email": "joana.lima@medagenda.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "(83) 98822-3001",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "agenda": [],
+        "createdAt": "2026-12-10T17:26:11.779Z",
+        "updatedAt": "2026-12-10T17:26:11.779Z"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "helena",
+      "metodo": "PUT",
+      "caminho": "/perfil",
+      "corpo": {
+        "nome": "Dra. Helena Costa",
+        "telefone": "(83) 98811-2001"
+      },
+      "status": 200,
+      "ms": 5,
+      "resposta": {
+        "_id": "6b1ae0b312b16e0232b25397",
+        "nome": "Dra. Helena Costa",
+        "email": "helena.costa@medagenda.dev",
+        "perfil": "MEDICO",
+        "telefone": "(83) 98811-2001",
+        "ativo": true,
+        "crm": "CRM/PB 10234",
+        "especialidade": "Clínica Geral",
+        "valorConsulta": 200,
+        "duracaoConsulta": 30,
+        "agenda": [
+          {
+            "diaSemana": 1,
+            "inicio": "08:00",
+            "fim": "12:00"
+          },
+          {
+            "diaSemana": 1,
+            "inicio": "14:00",
+            "fim": "18:00"
+          },
+          {
+            "diaSemana": 2,
+            "inicio": "08:00",
+            "fim": "12:00"
+          },
+          {
+            "diaSemana": 2,
+            "inicio": "14:00",
+            "fim": "18:00"
+          },
+          "... mais 6 itens (total 10)"
+        ],
+        "createdAt": "2026-12-10T17:26:11.699Z",
+        "updatedAt": "2026-12-10T17:26:11.699Z"
+      }
+    },
+    {
+      "hora": "14:27:51",
+      "conta": "ana",
+      "metodo": "PUT",
+      "caminho": "/perfil",
+      "corpo": {
+        "nome": "Ana Beatriz Souza",
+        "telefone": "(83) 99901-1001"
+      },
+      "status": 200,
+      "ms": 4,
+      "resposta": {
+        "_id": "6b1ae0b312b16e0232b253a3",
+        "nome": "Ana Beatriz Souza",
+        "email": "ana.souza@email.dev",
+        "perfil": "PACIENTE",
+        "telefone": "(83) 99901-1001",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "paciente": "6b1ae0b312b16e0232b253a1",
+        "agenda": [],
+        "createdAt": "2026-12-10T17:26:11.853Z",
+        "updatedAt": "2026-12-10T17:26:11.853Z"
+      }
+    }
+  ]
+}

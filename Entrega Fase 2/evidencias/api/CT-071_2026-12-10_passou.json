@@ -1,0 +1,240 @@
+{
+  "id": "CT-071",
+  "requisitos": "RN13",
+  "titulo": "Atestado com 0, 1, 14 e 15 dias é aceito",
+  "tecnica": "Análise de valor limite (nos limites 0 e 15 e logo depois/antes deles)",
+  "precondicoes": "Consulta de hoje em atendimento com o médico de teste.",
+  "passos": [
+    "PUT /api/consultas/{id}/prontuario com atestadoDias 0, depois 1, 14 e 15"
+  ],
+  "esperado": "200 nas quatro gravações, com o valor gravado igual ao enviado.",
+  "executadoEm": "2026-12-10 14:27:45",
+  "duracaoMs": 87,
+  "situacao": "Passou",
+  "obtido": "0 dia(s): 200, gravado 0; 1 dia(s): 200, gravado 1; 14 dia(s): 200, gravado 14; 15 dia(s): 200, gravado 15.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:45",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae111f5c5644793384958/prontuario",
+      "corpo": {
+        "queixa": "Lombalgia",
+        "diagnostico": "Lombalgia mecânica",
+        "conduta": "Alongamento",
+        "atestadoDias": 0
+      },
+      "status": 200,
+      "ms": 9,
+      "resposta": {
+        "_id": "6b1ae111f5c5644793384958",
+        "paciente": {
+          "_id": "6b1ae111f5c564479338494e",
+          "nome": "QA Paciente 121017274504",
+          "cpf": "469.559.457-93",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:39:00.000Z",
+        "fim": "2026-12-10T17:54:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "Lombalgia",
+          "anamnese": "",
+          "diagnostico": "Lombalgia mecânica",
+          "conduta": "Alongamento",
+          "prescricao": [],
+          "atestadoDias": 0,
+          "registradoPor": "6b1ae0c0f5c56447933843ca",
+          "registradoEm": "2026-12-10T17:27:45.809Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:45.776Z",
+        "updatedAt": "2026-12-10T17:27:45.810Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:45",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae111f5c5644793384958/prontuario",
+      "corpo": {
+        "queixa": "Lombalgia",
+        "diagnostico": "Lombalgia mecânica",
+        "conduta": "Alongamento",
+        "atestadoDias": 1
+      },
+      "status": 200,
+      "ms": 7,
+      "resposta": {
+        "_id": "6b1ae111f5c5644793384958",
+        "paciente": {
+          "_id": "6b1ae111f5c564479338494e",
+          "nome": "QA Paciente 121017274504",
+          "cpf": "469.559.457-93",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:39:00.000Z",
+        "fim": "2026-12-10T17:54:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "Lombalgia",
+          "anamnese": "",
+          "diagnostico": "Lombalgia mecânica",
+          "conduta": "Alongamento",
+          "prescricao": [],
+          "atestadoDias": 1,
+          "registradoPor": "6b1ae0c0f5c56447933843ca",
+          "registradoEm": "2026-12-10T17:27:45.817Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:45.776Z",
+        "updatedAt": "2026-12-10T17:27:45.817Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:45",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae111f5c5644793384958/prontuario",
+      "corpo": {
+        "queixa": "Lombalgia",
+        "diagnostico": "Lombalgia mecânica",
+        "conduta": "Alongamento",
+        "atestadoDias": 14
+      },
+      "status": 200,
+      "ms": 8,
+      "resposta": {
+        "_id": "6b1ae111f5c5644793384958",
+        "paciente": {
+          "_id": "6b1ae111f5c564479338494e",
+          "nome": "QA Paciente 121017274504",
+          "cpf": "469.559.457-93",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:39:00.000Z",
+        "fim": "2026-12-10T17:54:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "Lombalgia",
+          "anamnese": "",
+          "diagnostico": "Lombalgia mecânica",
+          "conduta": "Alongamento",
+          "prescricao": [],
+          "atestadoDias": 14,
+          "registradoPor": "6b1ae0c0f5c56447933843ca",
+          "registradoEm": "2026-12-10T17:27:45.824Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:45.776Z",
+        "updatedAt": "2026-12-10T17:27:45.825Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:45",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae111f5c5644793384958/prontuario",
+      "corpo": {
+        "queixa": "Lombalgia",
+        "diagnostico": "Lombalgia mecânica",
+        "conduta": "Alongamento",
+        "atestadoDias": 15
+      },
+      "status": 200,
+      "ms": 8,
+      "resposta": {
+        "_id": "6b1ae111f5c5644793384958",
+        "paciente": {
+          "_id": "6b1ae111f5c564479338494e",
+          "nome": "QA Paciente 121017274504",
+          "cpf": "469.559.457-93",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:39:00.000Z",
+        "fim": "2026-12-10T17:54:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "Lombalgia",
+          "anamnese": "",
+          "diagnostico": "Lombalgia mecânica",
+          "conduta": "Alongamento",
+          "prescricao": [],
+          "atestadoDias": 15,
+          "registradoPor": "6b1ae0c0f5c56447933843ca",
+          "registradoEm": "2026-12-10T17:27:45.833Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:45.776Z",
+        "updatedAt": "2026-12-10T17:27:45.833Z",
+        "__v": 0
+      }
+    }
+  ]
+}

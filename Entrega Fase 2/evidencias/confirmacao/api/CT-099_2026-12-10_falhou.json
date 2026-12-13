@@ -1,0 +1,131 @@
+{
+  "id": "CT-099",
+  "requisitos": "Permissões (linha 1), RN01",
+  "titulo": "Matriz, linha 1 — criar contas de acesso: só o administrador",
+  "tecnica": "Tabela de decisão (ação × perfil)",
+  "precondicoes": "Tokens dos quatro perfis (admin, joana.lima, helena.costa, ana.souza); ficha QA sem conta.",
+  "passos": [
+    "POST /api/usuarios com cada perfil (secretária QA; para a secretária, também uma conta de paciente vinculada a uma ficha QA)"
+  ],
+  "esperado": "Administrador: 201. Secretária, médico e paciente: 403 em todas as tentativas.",
+  "executadoEm": "2026-12-10 21:48:36",
+  "duracaoMs": 494,
+  "situacao": "Falhou",
+  "obtido": "Administrador — criar secretária: 201; Secretária — criar secretária: 403; Secretária — criar conta de paciente: 201 (esperado 403); Médico — criar secretária: 403; Paciente — criar secretária: 403.",
+  "falha": "1 combinação(ões) fora da matriz: Secretária/criar conta de paciente\n\n1 !== 0\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:36",
+      "conta": "admin",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Secretária Matriz",
+        "email": "qa.matriz.12110048361@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 201,
+      "ms": 73,
+      "resposta": {
+        "nome": "QA Secretária Matriz",
+        "email": "qa.matriz.12110048361@teste.dev",
+        "perfil": "SECRETARIA",
+        "telefone": "",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "_id": "6b1b4864f01808f5830218a6",
+        "agenda": [],
+        "createdAt": "2026-12-11T00:48:36.468Z",
+        "updatedAt": "2026-12-11T00:48:36.468Z"
+      }
+    },
+    {
+      "hora": "21:48:36",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Secretária Matriz",
+        "email": "qa.matriz.12110048362@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 403,
+      "ms": 4,
+      "resposta": {
+        "erro": "Apenas o administrador pode criar contas"
+      }
+    },
+    {
+      "hora": "21:48:36",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Paciente 121100483601",
+        "email": "qa.matriz.12110048363@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "PACIENTE",
+        "pacienteId": "6b1b4864f01808f5830218a3"
+      },
+      "status": 201,
+      "ms": 73,
+      "resposta": {
+        "nome": "QA Paciente 121100483601",
+        "email": "qa.matriz.12110048363@teste.dev",
+        "perfil": "PACIENTE",
+        "telefone": "",
+        "ativo": true,
+        "crm": "",
+        "especialidade": "",
+        "valorConsulta": 0,
+        "duracaoConsulta": 30,
+        "paciente": "6b1b4864f01808f5830218a3",
+        "_id": "6b1b4864f01808f5830218ab",
+        "agenda": [],
+        "createdAt": "2026-12-11T00:48:36.546Z",
+        "updatedAt": "2026-12-11T00:48:36.546Z"
+      }
+    },
+    {
+      "hora": "21:48:36",
+      "conta": "helena",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Secretária Matriz",
+        "email": "qa.matriz.12110048364@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Apenas o administrador pode criar contas"
+      }
+    },
+    {
+      "hora": "21:48:36",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/usuarios",
+      "corpo": {
+        "nome": "QA Secretária Matriz",
+        "email": "qa.matriz.12110048365@teste.dev",
+        "senha": "QaTeste@2026",
+        "perfil": "SECRETARIA"
+      },
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Apenas o administrador pode criar contas"
+      }
+    }
+  ]
+}

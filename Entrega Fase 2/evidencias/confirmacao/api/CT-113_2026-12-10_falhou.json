@@ -1,0 +1,327 @@
+{
+  "id": "CT-113",
+  "requisitos": "Permissões (linha 15), RN06",
+  "titulo": "Matriz, linha 15 — alterar valor, duração, agenda e CRM do médico: só o administrador",
+  "tecnica": "Tabela de decisão (ação × perfil e caminho usado)",
+  "precondicoes": "Médico de teste (valor R$ 180,00); tokens dos quatro perfis.",
+  "passos": [
+    "PUT /api/usuarios/{médico de teste} com valorConsulta 190 por cada perfil",
+    "O próprio médico: PUT /api/perfil com valorConsulta 1",
+    "Conferir o valor em GET /api/medicos e devolver o valor original"
+  ],
+  "esperado": "Administrador: 200. Secretária, paciente e o próprio médico: 403 em /usuarios. Pelo /perfil, o médico não consegue mudar o valor (o campo é recusado ou ignorado).",
+  "executadoEm": "2026-12-10 21:48:37",
+  "duracaoMs": 37,
+  "situacao": "Falhou",
+  "obtido": "Secretária — alterar valor: 403; Paciente — alterar valor: 403; Próprio médico — alterar valor em /usuarios: 403; Próprio médico — alterar valor em /perfil: 200 (esperado valor continua R$ 180,00); Administrador — alterar valor: 200.",
+  "falha": "1 combinação(ões) fora da matriz: Próprio médico/alterar valor em /perfil\n\n1 !== 0\n",
+  "observacoes": [
+    "Valor do médico de teste devolvido para R$ 180,00 pelo administrador (200)."
+  ],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:37",
+      "conta": "joana",
+      "metodo": "PUT",
+      "caminho": "/usuarios/6b1b483af01808f583021695",
+      "corpo": {
+        "valorConsulta": 190
+      },
+      "status": 403,
+      "ms": 3,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "21:48:37",
+      "conta": "ana",
+      "metodo": "PUT",
+      "caminho": "/usuarios/6b1b483af01808f583021695",
+      "corpo": {
+        "valorConsulta": 190
+      },
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "21:48:37",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/usuarios/6b1b483af01808f583021695",
+      "corpo": {
+        "valorConsulta": 190
+      },
+      "status": 403,
+      "ms": 2,
+      "resposta": {
+        "erro": "Você não tem permissão para esta ação"
+      }
+    },
+    {
+      "hora": "21:48:37",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/perfil",
+      "corpo": {
+        "valorConsulta": 1
+      },
+      "status": 200,
+      "ms": 6,
+      "resposta": {
+        "_id": "6b1b483af01808f583021695",
+        "nome": "Dra. QA Agenda Ampla",
+        "email": "qa.medico.agenda@teste.dev",
+        "perfil": "MEDICO",
+        "telefone": "",
+        "ativo": true,
+        "crm": "CRM/PB 99001",
+        "especialidade": "Clínica Geral",
+        "valorConsulta": 1,
+        "duracaoConsulta": 15,
+        "agenda": [
+          {
+            "diaSemana": 0,
+            "inicio": "00:00",
+            "fim": "23:59"
+          },
+          {
+            "diaSemana": 1,
+            "inicio": "00:00",
+            "fim": "23:59"
+          },
+          {
+            "diaSemana": 2,
+            "inicio": "00:00",
+            "fim": "23:59"
+          },
+          {
+            "diaSemana": 3,
+            "inicio": "00:00",
+            "fim": "23:59"
+          },
+          "... mais 3 itens (total 7)"
+        ],
+        "createdAt": "2026-12-11T00:47:54.475Z",
+        "updatedAt": "2026-12-11T00:48:37.337Z"
+      }
+    },
+    {
+      "hora": "21:48:37",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/medicos",
+      "status": 200,
+      "ms": 5,
+      "resposta": [
+        {
+          "_id": "6b1b483488e79c8d3518721f",
+          "nome": "Dr. Ricardo Alves",
+          "crm": "CRM/PB 20456",
+          "especialidade": "Cardiologia",
+          "valorConsulta": 350,
+          "duracaoConsulta": 40,
+          "agenda": [
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "17:00"
+            },
+            {
+              "diaSemana": 4,
+              "inicio": "08:00",
+              "fim": "17:00"
+            }
+          ]
+        },
+        {
+          "_id": "6b1b483488e79c8d3518721d",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral",
+          "valorConsulta": 200,
+          "duracaoConsulta": 30,
+          "agenda": [
+            {
+              "diaSemana": 1,
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "diaSemana": 1,
+              "inicio": "14:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "14:00",
+              "fim": "18:00"
+            },
+            "... mais 6 itens (total 10)"
+          ]
+        },
+        {
+          "_id": "6b1b483488e79c8d35187221",
+          "nome": "Dra. Marina Duarte",
+          "crm": "CRM/PB 30789",
+          "especialidade": "Pediatria",
+          "valorConsulta": 250,
+          "duracaoConsulta": 20,
+          "agenda": [
+            {
+              "diaSemana": 1,
+              "inicio": "13:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 3,
+              "inicio": "13:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 5,
+              "inicio": "13:00",
+              "fim": "18:00"
+            }
+          ]
+        },
+        {
+          "_id": "6b1b483af01808f583021695",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral",
+          "valorConsulta": 1,
+          "duracaoConsulta": 15,
+          "agenda": [
+            {
+              "diaSemana": 0,
+              "inicio": "00:00",
+              "fim": "23:59"
+            },
+            {
+              "diaSemana": 1,
+              "inicio": "00:00",
+              "fim": "23:59"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "00:00",
+              "fim": "23:59"
+            },
+            {
+              "diaSemana": 3,
+              "inicio": "00:00",
+              "fim": "23:59"
+            },
+            "... mais 3 itens (total 7)"
+          ]
+        }
+      ]
+    },
+    {
+      "hora": "21:48:37",
+      "conta": "admin",
+      "metodo": "PUT",
+      "caminho": "/usuarios/6b1b483af01808f583021695",
+      "corpo": {
+        "valorConsulta": 190
+      },
+      "status": 200,
+      "ms": 6,
+      "resposta": {
+        "_id": "6b1b483af01808f583021695",
+        "nome": "Dra. QA Agenda Ampla",
+        "email": "qa.medico.agenda@teste.dev",
+        "perfil": "MEDICO",
+        "telefone": "",
+        "ativo": true,
+        "crm": "CRM/PB 99001",
+        "especialidade": "Clínica Geral",
+        "valorConsulta": 190,
+        "duracaoConsulta": 15,
+        "agenda": [
+          {
+            "diaSemana": 0,
+            "inicio": "00:00",
+            "fim": "23:59"
+          },
+          {
+            "diaSemana": 1,
+            "inicio": "00:00",
+            "fim": "23:59"
+          },
+          {
+            "diaSemana": 2,
+            "inicio": "00:00",
+            "fim": "23:59"
+          },
+          {
+            "diaSemana": 3,
+            "inicio": "00:00",
+            "fim": "23:59"
+          },
+          "... mais 3 itens (total 7)"
+        ],
+        "createdAt": "2026-12-11T00:47:54.475Z",
+        "updatedAt": "2026-12-11T00:48:37.348Z"
+      }
+    },
+    {
+      "hora": "21:48:37",
+      "conta": "admin",
+      "metodo": "PUT",
+      "caminho": "/usuarios/6b1b483af01808f583021695",
+      "corpo": {
+        "valorConsulta": 180
+      },
+      "status": 200,
+      "ms": 6,
+      "resposta": {
+        "_id": "6b1b483af01808f583021695",
+        "nome": "Dra. QA Agenda Ampla",
+        "email": "qa.medico.agenda@teste.dev",
+        "perfil": "MEDICO",
+        "telefone": "",
+        "ativo": true,
+        "crm": "CRM/PB 99001",
+        "especialidade": "Clínica Geral",
+        "valorConsulta": 180,
+        "duracaoConsulta": 15,
+        "agenda": [
+          {
+            "diaSemana": 0,
+            "inicio": "00:00",
+            "fim": "23:59"
+          },
+          {
+            "diaSemana": 1,
+            "inicio": "00:00",
+            "fim": "23:59"
+          },
+          {
+            "diaSemana": 2,
+            "inicio": "00:00",
+            "fim": "23:59"
+          },
+          {
+            "diaSemana": 3,
+            "inicio": "00:00",
+            "fim": "23:59"
+          },
+          "... mais 3 itens (total 7)"
+        ],
+        "createdAt": "2026-12-11T00:47:54.475Z",
+        "updatedAt": "2026-12-11T00:48:37.355Z"
+      }
+    }
+  ]
+}

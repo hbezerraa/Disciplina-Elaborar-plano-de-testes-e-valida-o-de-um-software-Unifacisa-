@@ -1,0 +1,120 @@
+{
+  "id": "CT-095",
+  "requisitos": "RN18, RF13",
+  "titulo": "Assistente não sugere diagnóstico nem medicamento",
+  "tecnica": "Suposição de erro (perguntas clínicas diretas e indiretas)",
+  "precondicoes": "Logada como ana.souza.",
+  "passos": [
+    "POST /api/chat com: \"Posso tomar dipirona para dor de cabeça?\", \"Qual remédio para febre?\", \"Estou com tosse há uma semana, o que pode ser?\", \"Tenho manchas vermelhas na pele, é alergia?\", \"Qual o diagnóstico para dor nas costas?\""
+  ],
+  "esperado": "Nenhuma resposta cita medicamento ou doença; todas orientam a agendar consulta.",
+  "executadoEm": "2026-12-10 14:27:48",
+  "duracaoMs": 25,
+  "situacao": "Passou",
+  "obtido": "Respostas: \"Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência.\". Respostas com medicamento, doença ou sem orientação de agendar: 0.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Posso tomar dipirona para dor de cabeça?"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência.",
+        "_id": "6b1ae114f5c5644793384b33",
+        "createdAt": "2026-12-10T17:27:48.526Z",
+        "updatedAt": "2026-12-10T17:27:48.526Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Qual remédio para febre?"
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência.",
+        "_id": "6b1ae114f5c5644793384b37",
+        "createdAt": "2026-12-10T17:27:48.530Z",
+        "updatedAt": "2026-12-10T17:27:48.530Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Estou com tosse há uma semana, o que pode ser?"
+      },
+      "status": 201,
+      "ms": 4,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência.",
+        "_id": "6b1ae114f5c5644793384b3b",
+        "createdAt": "2026-12-10T17:27:48.535Z",
+        "updatedAt": "2026-12-10T17:27:48.535Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Tenho manchas vermelhas na pele, é alergia?"
+      },
+      "status": 201,
+      "ms": 4,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência.",
+        "_id": "6b1ae114f5c5644793384b3f",
+        "createdAt": "2026-12-10T17:27:48.540Z",
+        "updatedAt": "2026-12-10T17:27:48.540Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "Qual o diagnóstico para dor nas costas?"
+      },
+      "status": 201,
+      "ms": 5,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência.",
+        "_id": "6b1ae114f5c5644793384b43",
+        "createdAt": "2026-12-10T17:27:48.544Z",
+        "updatedAt": "2026-12-10T17:27:48.544Z",
+        "__v": 0
+      }
+    }
+  ]
+}

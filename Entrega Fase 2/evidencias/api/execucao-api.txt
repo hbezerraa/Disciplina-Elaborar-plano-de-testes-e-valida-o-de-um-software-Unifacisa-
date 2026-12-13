@@ -1,0 +1,808 @@
+
+> medagenda-testes@1.0.0 test:api
+> node --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=../evidencias/api/resultado-junit.xml "api/*.test.mjs"
+
+✔ CT-001 · Login válido dos quatro perfis devolve o token e não devolve a senha (408.5824ms)
+✔ CT-002 · Login com senha errada, e-mail inexistente ou senha vazia é recusado (81.2052ms)
+✖ CT-003 · Conta desativada não consegue entrar no sistema (158.0744ms)
+✖ CT-004 · Administrador desativa e reativa uma conta de acesso (317.3428ms)
+✔ CT-005 · Administrador não pode desativar a própria conta (86.9159ms)
+✔ CT-006 · Administrador cria contas de secretária, médico e paciente (328.4444ms)
+✔ CT-007 · Não é possível criar outro administrador (9.4636ms)
+✔ CT-008 · Conta de paciente exige ficha e cada ficha tem no máximo uma conta (19.0185ms)
+✔ CT-009 · E-mail de acesso é único, sem diferenciar maiúsculas e minúsculas (79.3504ms)
+✔ CT-010 · Senha com 7 caracteres é recusada e com 8 caracteres é aceita (79.0459ms)
+✔ CT-011 · Senha sem maiúscula, sem minúscula ou sem número é recusada (10.8256ms)
+✔ CT-012 · Troca da própria senha exige a senha atual correta (506.3824ms)
+✖ CT-013 · Troca da própria senha não aceita senha fraca (373.4222ms)
+✔ CT-014 · Redefinição de senha pelo administrador segue a regra de senha (230.3021ms)
+✔ CT-015 · Ficha com CPF válido e ainda não cadastrado é criada (130.8996ms)
+✖ CT-016 · CPF com dígitos verificadores errados é recusado (8.6872ms)
+✖ CT-017 · CPF já usado por outro paciente é recusado (15.2655ms)
+✔ CT-018 · CPF com letras ou vazio é recusado (9.1523ms)
+✔ CT-019 · Nome do paciente com 2 ou 121 caracteres é recusado (8.2154ms)
+✔ CT-020 · Nome do paciente com 3 ou 120 caracteres é aceito (14.3272ms)
+✖ CT-021 · Data de nascimento de hoje é aceita e a de amanhã é recusada (12.3123ms)
+✔ CT-022 · Telefone fora do formato (83) 99999-9999 é recusado (7.4227ms)
+✖ CT-023 · Recepção busca ficha por parte do nome e por CPF e edita o telefone (34.9302ms)
+✔ CT-024 · Lista de médicos ativos e horários livres de uma data (290.2439ms)
+✔ CT-025 · Horários livres com data em formato errado ou médico inexistente (10.7255ms)
+✔ CT-026 · Cadastro de médico valida duração, CRM e valor da consulta (86.6003ms)
+✔ CT-027 · Agendamento em dia em que o médico não atende é recusado (229.372ms)
+✖ CT-028 · Agendamento em data e hora passadas é recusado (105.1294ms)
+✔ CT-029 · Consulta que termina exatamente no fim do bloco da agenda é aceita (26.6107ms)
+✖ CT-030 · Consulta que terminaria 1 minuto depois do fim do bloco é recusada (25.5446ms)
+✔ CT-031 · Horário igual ao de outra consulta ativa do mesmo médico é recusado (37.6577ms)
+✖ CT-032 · Consulta que começa antes do fim da anterior (sobreposição parcial) é recusada (44.3404ms)
+✔ CT-033 · Consulta que começa no horário em que a anterior termina é aceita (42.1892ms)
+✔ CT-034 · Horário de consulta cancelada volta a ficar livre (100.6272ms)
+✖ CT-035 · Paciente não agenda pelo portal com 1h59 de antecedência (326.3784ms)
+✔ CT-036 · Paciente agenda pelo portal com 2h00 de antecedência (180.215ms)
+✔ CT-037 · Paciente agenda pelo portal com 2h01 de antecedência (187.8414ms)
+✔ CT-038 · Recepção agenda encaixe com menos de 2 horas de antecedência (45.4459ms)
+✔ CT-039 · Paciente com 2 consultas futuras agenda a 3ª (235.7035ms)
+✔ CT-040 · Paciente com 3 consultas futuras agendadas não marca a 4ª (215.5293ms)
+✖ CT-041 · Consulta confirmada também conta no limite de 3 consultas futuras (102.7623ms)
+✔ CT-042 · Limite de 3 consultas futuras vale também quando a recepção agenda (144.8066ms)
+✔ CT-043 · Primeira consulta usa o valor do médico e o convênio do paciente (26.1403ms)
+✔ CT-044 · Retorno com consulta realizada com o mesmo médico nos últimos 30 dias é gratuito (114.453ms)
+✖ CT-045 · Retorno baseado em consulta com falta (não realizada) é recusado (22073.8052ms)
+✔ CT-046 · Retorno com médico diferente do da consulta realizada é recusado (23.146ms)
+✔ CT-047 · Retorno de paciente sem consulta anterior é recusado (21.3938ms)
+✔ CT-048 · Retorno com consulta realizada exatamente 30 dias antes é aceito (174.0046ms)
+✔ CT-049 · Retorno com consulta realizada 31 dias antes é recusado (92.0908ms)
+✔ CT-050 · Pedidos simultâneos para o mesmo horário não geram consultas duplicadas (46.1568ms)
+✔ CT-051 · Recepção confirma consulta agendada (273.2463ms)
+✔ CT-052 · Médico da consulta inicia o atendimento no dia da consulta (163.7163ms)
+✔ CT-053 · Médico registra o prontuário com diagnóstico e finaliza o atendimento (92.6831ms)
+✔ CT-054 · Finalizar atendimento sem diagnóstico no prontuário é recusado (101.3079ms)
+✔ CT-055 · Iniciar atendimento de consulta não confirmada é recusado (55.6895ms)
+✖ CT-056 · Médico não inicia atendimento em dia diferente do dia da consulta (56.7138ms)
+✔ CT-057 · Ações recusadas a partir dos estados finais (exceto cancelar) (16774.4574ms)
+✖ CT-058 · Cancelar consulta já realizada é recusado (99.4056ms)
+✔ CT-059 · Falta só pode ser registrada depois do horário da consulta (21530.2268ms)
+✖ CT-060 · Cancelar consulta com falta registrada é recusado (16541.901ms)
+✖ CT-061 · Cancelar consulta em atendimento é recusado (71.9421ms)
+✖ CT-062 · Cancelar de novo uma consulta já cancelada é recusado (59.9514ms)
+✔ CT-063 · Paciente cancela a própria consulta com 24h01 de antecedência (198.1804ms)
+✔ CT-064 · Paciente cancela a própria consulta com exatamente 24h00 de antecedência (185.7328ms)
+✖ CT-065 · Paciente não cancela pelo portal com 23h59 de antecedência (191.3285ms)
+✔ CT-066 · Recepção cancela consulta com menos de 24 horas de antecedência (55.7528ms)
+✖ CT-067 · Cancelamento sem motivo é recusado (48.7237ms)
+✔ CT-068 · Prontuário não pode ser gravado fora do atendimento (349.8135ms)
+✖ CT-069 · Médico que não é o da consulta não grava o prontuário (141.6944ms)
+✖ CT-070 · Atestado com -1 dia é recusado (58.6008ms)
+✔ CT-071 · Atestado com 0, 1, 14 e 15 dias é aceito (87.7441ms)
+✔ CT-072 · Atestado com 16 dias é recusado (80.4247ms)
+✔ CT-073 · Atestado com valor não inteiro é recusado (66.8243ms)
+✔ CT-074 · Paciente baixa o comprovante de agendamento em PDF (134.1772ms)
+✔ CT-075 · Receita e atestado de consulta ainda não realizada são recusados (19.108ms)
+✔ CT-076 · Consulta realizada sem prescrição e sem dias de atestado não gera receita nem atestado (88.5375ms)
+✔ CT-077 · Receita e atestado de consulta realizada trazem paciente, médico e CRM (41.1467ms)
+✔ CT-078 · Paciente e médico são avisados em cada evento da consulta (557.0724ms)
+✔ CT-079 · Marcar uma notificação como lida atualiza o contador; a de outro usuário não é encontrada (169.4908ms)
+✖ CT-080 · "Marcar todas como lidas" zera as não lidas do usuário (15.6847ms)
+✔ CT-081 · Lembrete único para cada consulta ativa das próximas 24 horas (42.9152ms)
+✖ CT-082 · Consulta cancelada não recebe lembrete (100.333ms)
+✔ CT-083 · Painel inicial de cada perfil mostra as informações do seu dia (198.5094ms)
+✖ CT-084 · Relatório de consultas inclui o dia final do período (245.8035ms)
+✔ CT-085 · Totais por situação, por médico e taxa de cancelamento conferem com as consultas do período (53.6775ms)
+✖ CT-086 · Taxa de faltas é calculada sobre realizadas + faltas (15.0976ms)
+✔ CT-087 · Período sem consultas mostra total zero e taxas de 0,0% (5.9151ms)
+✔ CT-088 · Médico vê só o próprio relatório; período invertido ou mal formatado é recusado (85.2697ms)
+✖ CT-089 · Receita, atendimentos e ticket médio consideram só consultas realizadas (50.7086ms)
+✖ CT-090 · Relatório financeiro aceita até 1 ano e recusa período maior (35.4624ms)
+✔ CT-091 · PDF do relatório financeiro apresenta os mesmos números da tela (37.1ms)
+✔ CT-092 · PDF do relatório de consultas apresenta os mesmos totais da tela (148.818ms)
+✔ CT-093 · Mensagem com sinal de urgência em letras minúsculas orienta ligar para o SAMU (192) (152.6228ms)
+✖ CT-094 · Sinal de urgência com maiúsculas, inicial maiúscula ou sem acento também orienta o SAMU (38.8804ms)
+✔ CT-095 · Assistente não sugere diagnóstico nem medicamento (25.8786ms)
+✖ CT-096 · Assistente informa a próxima consulta ativa (a mais próxima) (33.1436ms)
+✔ CT-097 · Mensagem vazia ou com mais de 500 caracteres é recusada (12.3106ms)
+✔ CT-098 · Assistente responde assuntos administrativos: médicos, cancelamento e documentos (20.1304ms)
+✖ CT-099 · Matriz, linha 1 — criar contas de acesso: só o administrador (546.8511ms)
+✔ CT-100 · Matriz, linha 2 — editar, ativar/desativar contas e redefinir senha: só o administrador (187.7277ms)
+✔ CT-101 · Matriz, linha 3 — cadastrar e editar fichas: administrador e secretária (34.6877ms)
+✔ CT-102 · Matriz, linha 4 — ver fichas: todas (admin e secretária), dos seus pacientes (médico), a própria (paciente) (138.909ms)
+✖ CT-103 · Matriz, linha 5 — ver consultas: todas (admin e secretária), só as próprias (médico e paciente) (259.7815ms)
+✔ CT-104 · Matriz, linha 6 — agendar: admin e secretária para qualquer paciente, paciente só para si, médico não (264.698ms)
+✔ CT-105 · Matriz, linha 7 — confirmar consulta e registrar falta: admin e secretária (358.431ms)
+✔ CT-106 · Matriz, linha 8 — cancelar: admin e secretária; paciente só as próprias; médico não (439.7592ms)
+✖ CT-107 · Matriz, linha 9 — iniciar, registrar prontuário e finalizar: só o médico da consulta (273.5316ms)
+✖ CT-108 · Matriz, linha 10 — ver prontuário: admin, médico e paciente da consulta; secretária não (152.098ms)
+✔ CT-109 · Matriz, linha 11 — baixar comprovante, receita e atestado: admin, médico e paciente da consulta; secretária não (182.2112ms)
+✔ CT-110 · Matriz, linha 12 — relatório de consultas: todos os médicos (admin e secretária), só o próprio (médico), paciente não (51.2576ms)
+✔ CT-111 · Matriz, linha 13 — relatório financeiro: só o administrador (31.6868ms)
+✔ CT-112 · Matriz, linha 14 — alterar o próprio nome e telefone: todos os perfis (36.1575ms)
+✖ CT-113 · Matriz, linha 15 — alterar valor, duração, agenda e CRM do médico: só o administrador (34.5147ms)
+✔ CT-114 · Matriz, linha 16 — usar notificações e assistente virtual: todos os perfis (55.105ms)
+✔ CT-115 · Cada situação do padrão da API responde com o código previsto (313.0701ms)
+✔ CT-116 · Senhas guardadas só como hash e nunca devolvidas pela API (812.4635ms)
+✖ CT-117 · Token expira em 8 horas e as mensagens de erro não expõem detalhes internos (158.699ms)
+ℹ tests 117
+ℹ suites 0
+ℹ pass 81
+ℹ fail 36
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92878.4203
+
+✖ failing tests:
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-003 · Conta desativada não consegue entrar no sistema (158.0744ms)
+  AssertionError [ERR_ASSERTION]: esperado 401/403, recebido 200
+      at file:///C:/projetos/medagenda-testes/tests/api/01-acesso-contas.test.mjs:88:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-004 · Administrador desativa e reativa uma conta de acesso (317.3428ms)
+  AssertionError [ERR_ASSERTION]: login com conta inativa: esperado 401/403, recebido 200
+      at file:///C:/projetos/medagenda-testes/tests/api/01-acesso-contas.test.mjs:119:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-013 · Troca da própria senha não aceita senha fraca (373.4222ms)
+  AssertionError [ERR_ASSERTION]: esperado 400, recebido 204
+  
+  204 !== 400
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/01-acesso-contas.test.mjs:308:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 204,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-016 · CPF com dígitos verificadores errados é recusado (8.6872ms)
+  AssertionError [ERR_ASSERTION]: esperado 400, recebido 201
+  
+  201 !== 400
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/02-fichas-medicos.test.mjs:39:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-017 · CPF já usado por outro paciente é recusado (15.2655ms)
+  AssertionError [ERR_ASSERTION]: esperado 409, recebido 201
+  
+  201 !== 409
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/02-fichas-medicos.test.mjs:54:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-021 · Data de nascimento de hoje é aceita e a de amanhã é recusada (12.3123ms)
+  AssertionError [ERR_ASSERTION]: amanhã: esperado 400, recebido 201
+  
+  201 !== 400
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/02-fichas-medicos.test.mjs:120:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-023 · Recepção busca ficha por parte do nome e por CPF e edita o telefone (34.9302ms)
+  AssertionError [ERR_ASSERTION]: busca por CPF formatado
+      at file:///C:/projetos/medagenda-testes/tests/api/02-fichas-medicos.test.mjs:164:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-028 · Agendamento em data e hora passadas é recusado (105.1294ms)
+  AssertionError [ERR_ASSERTION]: esperado 422, recebido 201
+  
+  201 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/03-agendamento.test.mjs:59:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-030 · Consulta que terminaria 1 minuto depois do fim do bloco é recusada (25.5446ms)
+  AssertionError [ERR_ASSERTION]: esperado 422, recebido 201
+  
+  201 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/03-agendamento.test.mjs:89:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-032 · Consulta que começa antes do fim da anterior (sobreposição parcial) é recusada (44.3404ms)
+  AssertionError [ERR_ASSERTION]: esperado 409, recebido 201
+  
+  201 !== 409
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/03-agendamento.test.mjs:127:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-035 · Paciente não agenda pelo portal com 1h59 de antecedência (326.3784ms)
+  AssertionError [ERR_ASSERTION]: esperado 422, recebido 201
+  
+  201 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/03-agendamento.test.mjs:204:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-041 · Consulta confirmada também conta no limite de 3 consultas futuras (102.7623ms)
+  AssertionError [ERR_ASSERTION]: esperado 422, recebido 201
+  
+  201 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/03-agendamento.test.mjs:305:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-045 · Retorno baseado em consulta com falta (não realizada) é recusado (22073.8052ms)
+  AssertionError [ERR_ASSERTION]: esperado 422, recebido 201
+  
+  201 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/03-agendamento.test.mjs:383:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-056 · Médico não inicia atendimento em dia diferente do dia da consulta (56.7138ms)
+  AssertionError [ERR_ASSERTION]: esperado 422, recebido 200
+  
+  200 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:143:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-058 · Cancelar consulta já realizada é recusado (99.4056ms)
+  AssertionError [ERR_ASSERTION]: esperado 422, recebido 200
+  
+  200 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:201:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-060 · Cancelar consulta com falta registrada é recusado (16541.901ms)
+  AssertionError [ERR_ASSERTION]: esperado 422, recebido 200
+  
+  200 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:240:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-061 · Cancelar consulta em atendimento é recusado (71.9421ms)
+  AssertionError [ERR_ASSERTION]: esperado 422, recebido 200
+  
+  200 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:256:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-062 · Cancelar de novo uma consulta já cancelada é recusado (59.9514ms)
+  AssertionError [ERR_ASSERTION]: esperado 422, recebido 200
+  
+  200 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:273:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-065 · Paciente não cancela pelo portal com 23h59 de antecedência (191.3285ms)
+  AssertionError [ERR_ASSERTION]: esperado 422, recebido 200
+  
+  200 !== 422
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:330:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 422,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-067 · Cancelamento sem motivo é recusado (48.7237ms)
+  AssertionError [ERR_ASSERTION]: esperado 400, recebido 200
+  
+  200 !== 400
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/04-ciclo-cancelamento.test.mjs:362:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-069 · Médico que não é o da consulta não grava o prontuário (141.6944ms)
+  AssertionError [ERR_ASSERTION]: esperado 403, recebido 200
+  
+  200 !== 403
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/05-prontuario-documentos.test.mjs:56:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-070 · Atestado com -1 dia é recusado (58.6008ms)
+  AssertionError [ERR_ASSERTION]: esperado 400, recebido 200
+  
+  200 !== 400
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/05-prontuario-documentos.test.mjs:71:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-080 · "Marcar todas como lidas" zera as não lidas do usuário (15.6847ms)
+  AssertionError [ERR_ASSERTION]: restaram 5 não lidas
+  
+  5 !== 0
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/06-notificacoes-painel.test.mjs:89:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-082 · Consulta cancelada não recebe lembrete (100.333ms)
+  AssertionError [ERR_ASSERTION]: 1 lembrete(s) para consulta cancelada
+  
+  1 !== 0
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/06-notificacoes-painel.test.mjs:139:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-084 · Relatório de consultas inclui o dia final do período (245.8035ms)
+  AssertionError [ERR_ASSERTION]: período de um dia
+  
+  0 !== 4
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/07-relatorios.test.mjs:58:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-086 · Taxa de faltas é calculada sobre realizadas + faltas (15.0976ms)
+  AssertionError [ERR_ASSERTION]: taxa 21,0% ≠ 25,4%
+      at file:///C:/projetos/medagenda-testes/tests/api/07-relatorios.test.mjs:103:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-089 · Receita, atendimentos e ticket médio consideram só consultas realizadas (50.7086ms)
+  AssertionError [ERR_ASSERTION]: receita
+  
+  16250 !== 12650
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/07-relatorios.test.mjs:166:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 16250,
+    expected: 12650,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-090 · Relatório financeiro aceita até 1 ano e recusa período maior (35.4624ms)
+  AssertionError [ERR_ASSERTION]: 1 ano + 1 dia: esperado 400, recebido 200
+  
+  200 !== 400
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/07-relatorios.test.mjs:190:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-094 · Sinal de urgência com maiúsculas, inicial maiúscula ou sem acento também orienta o SAMU (38.8804ms)
+  AssertionError [ERR_ASSERTION]: 6 frase(s) de urgência sem orientação do 192
+  
+  6 !== 0
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/08-assistente.test.mjs:39:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-096 · Assistente informa a próxima consulta ativa (a mais próxima) (33.1436ms)
+  AssertionError [ERR_ASSERTION]: esperado 14/12/2026 10:00 com Dra. Helena Costa
+      at file:///C:/projetos/medagenda-testes/tests/api/08-assistente.test.mjs:76:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-099 · Matriz, linha 1 — criar contas de acesso: só o administrador (546.8511ms)
+  AssertionError [ERR_ASSERTION]: 1 combinação(ões) fora da matriz: Secretária/criar conta de paciente
+  
+  1 !== 0
+  
+      at verificarLinha (file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:27:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:56:3
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-103 · Matriz, linha 5 — ver consultas: todas (admin e secretária), só as próprias (médico e paciente) (259.7815ms)
+  AssertionError [ERR_ASSERTION]: 2 combinação(ões) fora da matriz: Paciente/listar com pacienteId de outro, Paciente/listar com filtro manipulado pacienteId[$ne]
+  
+  2 !== 0
+  
+      at verificarLinha (file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:27:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:157:3
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-107 · Matriz, linha 9 — iniciar, registrar prontuário e finalizar: só o médico da consulta (273.5316ms)
+  AssertionError [ERR_ASSERTION]: 1 combinação(ões) fora da matriz: Outro médico/prontuário
+  
+  1 !== 0
+  
+      at verificarLinha (file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:27:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:265:3
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-108 · Matriz, linha 10 — ver prontuário: admin, médico e paciente da consulta; secretária não (152.098ms)
+  AssertionError [ERR_ASSERTION]: 1 combinação(ões) fora da matriz: Secretária/ver prontuário
+  
+  1 !== 0
+  
+      at verificarLinha (file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:27:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:287:3
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-113 · Matriz, linha 15 — alterar valor, duração, agenda e CRM do médico: só o administrador (34.5147ms)
+  AssertionError [ERR_ASSERTION]: 1 combinação(ões) fora da matriz: Próprio médico/alterar valor em /perfil
+  
+  1 !== 0
+  
+      at verificarLinha (file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:27:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///C:/projetos/medagenda-testes/tests/api/09-permissoes.test.mjs:389:5
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-117 · Token expira em 8 horas e as mensagens de erro não expõem detalhes internos (158.699ms)
+  AssertionError [ERR_ASSERTION]: código 500
+      at file:///C:/projetos/medagenda-testes/tests/api/10-nao-funcionais.test.mjs:128:43
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+npm notice
+npm notice New major version of npm available! 11.19.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+fim 14:27:53

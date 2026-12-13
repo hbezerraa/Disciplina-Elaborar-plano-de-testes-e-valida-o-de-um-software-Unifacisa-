@@ -1,0 +1,24 @@
+{
+  "id": "CT-127",
+  "requisitos": "RNF06",
+  "titulo": "Duplo clique em Confirmar agendamento e recarga da página não duplicam a consulta",
+  "tecnica": "Suposição de erro (ação repetida pelo usuário)",
+  "precondicoes": "Dados iniciais; joana.lima; paciente Roberto com uma consulta futura; Dr. Ricardo Alves com horário livre em 17/12/2026.",
+  "passos": [
+    "Como joana.lima, em Agendar consulta, escolher Roberto, Dr. Ricardo Alves, 17/12/2026 e o primeiro horário livre",
+    "Dar duplo clique em Confirmar agendamento, contando as requisições POST /api/consultas enviadas pela página",
+    "Na tela de detalhe aberta, recarregar a página (F5)",
+    "Pela API, listar as consultas do Roberto com o Dr. Ricardo nesse dia"
+  ],
+  "esperado": "Uma única requisição de agendamento e uma única consulta criada; a recarga não reenvia nada.",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 14:35:22",
+  "duracaoMs": 6895,
+  "situacao": "Passou",
+  "obtido": "Horário escolhido 08:00. POST /api/consultas enviados: 1 após o duplo clique, 1 no total após recarregar. Consultas do Roberto com o Dr. Ricardo em 17/12/2026: 1 (17/12/2026 08:00).",
+  "falha": null,
+  "observacoes": [],
+  "telas": [
+    "telas/CT-127_apos-duplo-clique.png"
+  ]
+}

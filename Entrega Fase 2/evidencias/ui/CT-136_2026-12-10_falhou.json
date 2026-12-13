@@ -1,0 +1,26 @@
+{
+  "id": "CT-136",
+  "requisitos": "RNF07, RF13",
+  "titulo": "Com o servidor fora do ar, o assistente avisa em português claro e libera o envio",
+  "tecnica": "Suposição de erro (falha do servidor durante o uso)",
+  "precondicoes": "Caso criado na sessão SE-01. Dados iniciais; Chrome 1280 × 800; permissão para parar e subir o contêiner medagenda-api-1 (ambiente local de teste).",
+  "passos": [
+    "Entrar como ana.souza e abrir Assistente virtual",
+    "Parar o contêiner da API (docker stop medagenda-api-1)",
+    "Enviar \"Quais médicos atendem aqui?\" e observar a tela por até 75 segundos",
+    "Subir o contêiner da API de novo (docker start medagenda-api-1)"
+  ],
+  "esperado": "A tela mostra, perto do campo de mensagem, um aviso em português que explique o problema (por exemplo, \"Não foi possível falar com o servidor. Tente de novo em instantes.\"), sem código técnico como \"Erro 504\", e o botão Enviar volta a ficar disponível.",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 14:58:33",
+  "duracaoMs": 65902,
+  "situacao": "Falhou",
+  "obtido": "Depois de enviar com a API parada: \"Digitando…\" por 60 s; aviso exibido: \"Erro 504\"; botão Enviar disponível. API de volta 63 s depois do início do caso.",
+  "falha": "aviso sem explicação em português (Erro 504)",
+  "observacoes": [
+    "O usuário espera 60 s sem nenhuma informação até o aviso aparecer."
+  ],
+  "telas": [
+    "telas/CT-136_assistente-servidor-fora.png"
+  ]
+}

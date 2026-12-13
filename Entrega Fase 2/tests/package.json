@@ -1,0 +1,12 @@
+{
+  "name": "medagenda-testes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Casos de teste automatizados do MedAgenda (API e interface)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test:api": "node --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=../evidencias/api/resultado-junit.xml \"api/*.test.mjs\"",
+    "test:ui": "node ui/verificacoes-ui.mjs"
+  }
+}

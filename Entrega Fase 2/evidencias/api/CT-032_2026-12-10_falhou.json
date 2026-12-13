@@ -1,0 +1,111 @@
+{
+  "id": "CT-032",
+  "requisitos": "RN07",
+  "titulo": "Consulta que começa antes do fim da anterior (sobreposição parcial) é recusada",
+  "tecnica": "Análise de valor limite (09:29, um minuto antes do fim da consulta das 09:00)",
+  "precondicoes": "Logado como joana.lima; duas fichas QA; consulta da Dra. Helena às 09:00 (até 09:30).",
+  "passos": [
+    "Agendar a primeira ficha às 09:00",
+    "Agendar a segunda ficha às 09:29 do mesmo dia"
+  ],
+  "esperado": "Segunda consulta recusada com 409 \"Horário já ocupado\" (sobreposição de 1 minuto).",
+  "executadoEm": "2026-12-10 14:26:24",
+  "duracaoMs": 44,
+  "situacao": "Falhou",
+  "obtido": "Consulta das 09:00: 201. Consulta das 09:29: 201 (as duas ficaram ativas ao mesmo tempo entre 09:29 e 09:30).",
+  "falha": "esperado 409, recebido 201\n\n201 !== 409\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:24",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0c0f5c5644793384353",
+        "medicoId": "6b1ae0b312b16e0232b25397",
+        "inicio": "2026-12-30T12:00:00.000Z"
+      },
+      "status": 201,
+      "ms": 16,
+      "resposta": {
+        "_id": "6b1ae0c0f5c564479338435b",
+        "paciente": {
+          "_id": "6b1ae0c0f5c5644793384353",
+          "nome": "QA Paciente 121017262306",
+          "cpf": "774.037.752-01",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0b312b16e0232b25397",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-30T12:00:00.000Z",
+        "fim": "2026-12-30T12:30:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 200,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:24.316Z",
+        "updatedAt": "2026-12-10T17:26:24.316Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:26:24",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0c0f5c5644793384355",
+        "medicoId": "6b1ae0b312b16e0232b25397",
+        "inicio": "2026-12-30T12:29:00.000Z"
+      },
+      "status": 201,
+      "ms": 16,
+      "resposta": {
+        "_id": "6b1ae0c0f5c564479338436a",
+        "paciente": {
+          "_id": "6b1ae0c0f5c5644793384355",
+          "nome": "QA Paciente 121017262307",
+          "cpf": "812.576.233-70",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0b312b16e0232b25397",
+          "nome": "Dra. Helena Costa",
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-30T12:29:00.000Z",
+        "fim": "2026-12-30T12:59:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 200,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:24.332Z",
+        "updatedAt": "2026-12-10T17:26:24.332Z",
+        "__v": 0
+      }
+    }
+  ]
+}

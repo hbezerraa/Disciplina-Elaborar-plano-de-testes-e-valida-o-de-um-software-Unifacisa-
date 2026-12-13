@@ -1,0 +1,37 @@
+{
+  "id": "CT-072",
+  "requisitos": "RN13",
+  "titulo": "Atestado com 16 dias é recusado",
+  "tecnica": "Análise de valor limite (acima do máximo 15)",
+  "precondicoes": "Consulta de hoje em atendimento com o médico de teste.",
+  "passos": [
+    "PUT /api/consultas/{id}/prontuario com atestadoDias = 16"
+  ],
+  "esperado": "400 \"atestadoDias: de 0 a 15\".",
+  "executadoEm": "2026-12-10 14:27:45",
+  "duracaoMs": 80,
+  "situacao": "Passou",
+  "obtido": "400 \"atestadoDias: de 0 a 15\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:45",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae111f5c564479338498a/prontuario",
+      "corpo": {
+        "queixa": "Lombalgia",
+        "diagnostico": "Lombalgia mecânica",
+        "conduta": "Alongamento",
+        "atestadoDias": 16
+      },
+      "status": 400,
+      "ms": 6,
+      "resposta": {
+        "erro": "atestadoDias: de 0 a 15"
+      }
+    }
+  ]
+}

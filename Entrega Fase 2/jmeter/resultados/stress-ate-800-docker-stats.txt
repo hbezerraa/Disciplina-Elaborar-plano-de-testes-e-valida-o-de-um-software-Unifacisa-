@@ -1,0 +1,302 @@
+﻿
+=== 09:38:03
+medagenda-mongo-1;38.79%;307.7MiB / 7.611GiB;3.95%;6.19MB / 11.1MB;42
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;11.96%;162.2MiB / 7.611GiB;2.08%;15.6MB / 18.1MB;22
+=== 09:38:15
+medagenda-mongo-1;2.25%;307.8MiB / 7.611GiB;3.95%;6.28MB / 11.2MB;42
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;17.70%;136.6MiB / 7.611GiB;1.75%;15.8MB / 18.4MB;22
+=== 09:38:27
+medagenda-mongo-1;1.75%;307.6MiB / 7.611GiB;3.95%;6.51MB / 11.7MB;42
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;5.05%;146.5MiB / 7.611GiB;1.88%;16.4MB / 19.2MB;22
+=== 09:38:39
+medagenda-mongo-1;2.43%;307.6MiB / 7.611GiB;3.95%;6.76MB / 12.2MB;42
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;6.69%;158.2MiB / 7.611GiB;2.03%;17.1MB / 19.9MB;22
+=== 09:38:51
+medagenda-mongo-1;39.61%;307.8MiB / 7.611GiB;3.95%;7.01MB / 12.7MB;42
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;4.98%;158.8MiB / 7.611GiB;2.04%;17.8MB / 20.8MB;22
+=== 09:39:03
+medagenda-mongo-1;3.55%;307.9MiB / 7.611GiB;3.95%;7.27MB / 13.2MB;42
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;11.68%;158.9MiB / 7.611GiB;2.04%;18.5MB / 21.6MB;22
+=== 09:39:15
+medagenda-mongo-1;3.15%;307.6MiB / 7.611GiB;3.95%;7.52MB / 13.7MB;42
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;8.34%;159.7MiB / 7.611GiB;2.05%;19.1MB / 22.4MB;22
+=== 09:39:27
+medagenda-mongo-1;3.29%;308MiB / 7.611GiB;3.95%;7.77MB / 14.2MB;42
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;8.66%;159.8MiB / 7.611GiB;2.05%;19.8MB / 23.2MB;22
+=== 09:39:39
+medagenda-mongo-1;37.57%;308.5MiB / 7.611GiB;3.96%;8.01MB / 14.7MB;42
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;7.68%;159.5MiB / 7.611GiB;2.05%;20.5MB / 23.9MB;22
+=== 09:39:51
+medagenda-mongo-1;3.82%;307.3MiB / 7.611GiB;3.94%;8.28MB / 15.2MB;42
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;10.42%;160.4MiB / 7.611GiB;2.06%;21.2MB / 24.8MB;22
+=== 09:40:03
+medagenda-mongo-1;3.21%;307.8MiB / 7.611GiB;3.95%;8.53MB / 15.7MB;42
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;14.14%;160.3MiB / 7.611GiB;2.06%;21.9MB / 25.6MB;22
+=== 09:40:15
+medagenda-mongo-1;4.21%;307.7MiB / 7.611GiB;3.95%;8.87MB / 16.4MB;44
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;15.50%;160.7MiB / 7.611GiB;2.06%;22.8MB / 26.7MB;22
+=== 09:40:27
+medagenda-mongo-1;36.79%;308MiB / 7.611GiB;3.95%;9.33MB / 17.3MB;45
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;16.18%;161.1MiB / 7.611GiB;2.07%;24.1MB / 28.2MB;22
+=== 09:40:39
+medagenda-mongo-1;5.28%;307.6MiB / 7.611GiB;3.95%;9.81MB / 18.3MB;45
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;15.65%;161.7MiB / 7.611GiB;2.07%;25.4MB / 29.8MB;22
+=== 09:40:51
+medagenda-mongo-1;5.30%;297MiB / 7.611GiB;3.81%;10.3MB / 19.3MB;45
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;15.36%;161.6MiB / 7.611GiB;2.07%;26.8MB / 31.4MB;22
+=== 09:41:04
+medagenda-mongo-1;4.86%;297.3MiB / 7.611GiB;3.81%;10.8MB / 20.3MB;45
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;16.99%;161.8MiB / 7.611GiB;2.08%;28.2MB / 33MB;22
+=== 09:41:16
+medagenda-mongo-1;37.44%;297.2MiB / 7.611GiB;3.81%;11.3MB / 21.3MB;45
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;15.81%;161MiB / 7.611GiB;2.07%;29.6MB / 34.6MB;22
+=== 09:41:28
+medagenda-mongo-1;4.02%;296.7MiB / 7.611GiB;3.81%;11.8MB / 22.3MB;45
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;11.63%;160.8MiB / 7.611GiB;2.06%;30.9MB / 36.2MB;22
+=== 09:41:40
+medagenda-mongo-1;6.87%;297.1MiB / 7.611GiB;3.81%;12.2MB / 23.3MB;45
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;19.51%;162MiB / 7.611GiB;2.08%;32.3MB / 37.8MB;22
+=== 09:41:52
+medagenda-mongo-1;5.96%;297.2MiB / 7.611GiB;3.81%;12.7MB / 24.4MB;45
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;17.40%;162.3MiB / 7.611GiB;2.08%;33.7MB / 39.4MB;22
+=== 09:42:04
+medagenda-mongo-1;32.20%;297.6MiB / 7.611GiB;3.82%;13.2MB / 25.4MB;47
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;47.16%;161MiB / 7.611GiB;2.07%;35.1MB / 41.1MB;22
+=== 09:42:16
+medagenda-mongo-1;8.33%;297.8MiB / 7.611GiB;3.82%;13.9MB / 26.8MB;51
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;60.53%;162.2MiB / 7.611GiB;2.08%;37MB / 43.3MB;22
+=== 09:42:28
+medagenda-mongo-1;9.79%;298.8MiB / 7.611GiB;3.83%;14.8MB / 28.6MB;53
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;34.25%;163.1MiB / 7.611GiB;2.09%;39.6MB / 46.4MB;22
+=== 09:42:40
+medagenda-mongo-1;9.55%;299.3MiB / 7.611GiB;3.84%;15.8MB / 30.6MB;53
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;29.44%;163.1MiB / 7.611GiB;2.09%;42.3MB / 49.5MB;22
+=== 09:42:52
+medagenda-mongo-1;29.44%;299.3MiB / 7.611GiB;3.84%;16.7MB / 32.6MB;53
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;32.30%;162.9MiB / 7.611GiB;2.09%;45MB / 52.6MB;22
+=== 09:43:04
+medagenda-mongo-1;9.15%;299.6MiB / 7.611GiB;3.84%;17.7MB / 34.6MB;53
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;28.14%;163.5MiB / 7.611GiB;2.10%;47.8MB / 55.8MB;22
+=== 09:43:16
+medagenda-mongo-1;8.50%;299.4MiB / 7.611GiB;3.84%;18.7MB / 36.6MB;53
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;29.83%;163.3MiB / 7.611GiB;2.10%;50.5MB / 59MB;22
+=== 09:43:28
+medagenda-mongo-1;11.19%;299.5MiB / 7.611GiB;3.84%;19.6MB / 38.7MB;53
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;38.31%;163.5MiB / 7.611GiB;2.10%;53.3MB / 62.2MB;22
+=== 09:43:40
+medagenda-mongo-1;17.11%;299.1MiB / 7.611GiB;3.84%;20.6MB / 40.6MB;53
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;28.64%;163.3MiB / 7.611GiB;2.10%;56MB / 65.3MB;22
+=== 09:43:52
+medagenda-mongo-1;8.02%;299.2MiB / 7.611GiB;3.84%;21.5MB / 42.6MB;53
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;24.12%;163.1MiB / 7.611GiB;2.09%;58.7MB / 68.4MB;22
+=== 09:44:04
+medagenda-mongo-1;7.77%;300.1MiB / 7.611GiB;3.85%;22.5MB / 44.6MB;55
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;70.63%;163.9MiB / 7.611GiB;2.10%;61.5MB / 71.7MB;22
+=== 09:44:16
+medagenda-mongo-1;12.90%;303.1MiB / 7.611GiB;3.89%;23.9MB / 47.4MB;72
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;92.84%;169.3MiB / 7.611GiB;2.17%;65.2MB / 76.2MB;22
+=== 09:44:28
+medagenda-mongo-1;24.88%;305.1MiB / 7.611GiB;3.91%;25.8MB / 51.1MB;79
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;60.24%;173.3MiB / 7.611GiB;2.22%;70.3MB / 82.3MB;22
+=== 09:44:40
+medagenda-mongo-1;16.40%;305.5MiB / 7.611GiB;3.92%;27.7MB / 55MB;79
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;53.73%;172.4MiB / 7.611GiB;2.21%;75.7MB / 88.5MB;22
+=== 09:44:53
+medagenda-mongo-1;14.56%;305MiB / 7.611GiB;3.91%;29.6MB / 59MB;79
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;51.37%;172.1MiB / 7.611GiB;2.21%;81.1MB / 94.7MB;22
+=== 09:45:05
+medagenda-mongo-1;21.70%;421MiB / 7.611GiB;5.40%;31.4MB / 62.9MB;85
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;44.47%;175.8MiB / 7.611GiB;2.26%;86.5MB / 101MB;22
+=== 09:45:17
+medagenda-mongo-1;13.81%;305.3MiB / 7.611GiB;3.92%;33.3MB / 66.9MB;79
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;49.89%;171.1MiB / 7.611GiB;2.20%;91.9MB / 107MB;22
+=== 09:45:29
+medagenda-mongo-1;15.06%;304.9MiB / 7.611GiB;3.91%;35.2MB / 70.8MB;79
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;49.84%;171MiB / 7.611GiB;2.19%;97.3MB / 113MB;22
+=== 09:45:41
+medagenda-mongo-1;15.32%;304.8MiB / 7.611GiB;3.91%;37.1MB / 74.8MB;79
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;55.44%;171.4MiB / 7.611GiB;2.20%;103MB / 120MB;22
+=== 09:45:53
+medagenda-mongo-1;40.95%;461.9MiB / 7.611GiB;5.93%;39MB / 78.8MB;92
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;49.48%;179.5MiB / 7.611GiB;2.30%;108MB / 126MB;22
+=== 09:46:05
+medagenda-mongo-1;10.73%;306.8MiB / 7.611GiB;3.94%;40.9MB / 82.7MB;81
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;100.13%;177.6MiB / 7.611GiB;2.28%;114MB / 132MB;22
+=== 09:46:17
+medagenda-mongo-1;15.07%;308.5MiB / 7.611GiB;3.96%;43.2MB / 87.1MB;90
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;100.01%;185.1MiB / 7.611GiB;2.37%;120MB / 139MB;22
+=== 09:46:29
+medagenda-mongo-1;19.95%;310.3MiB / 7.611GiB;3.98%;46MB / 92.5MB;96
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;71.94%;197.2MiB / 7.611GiB;2.53%;127MB / 148MB;22
+=== 09:46:41
+medagenda-mongo-1;57.84%;310.1MiB / 7.611GiB;3.98%;48.8MB / 98.4MB;96
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;72.48%;181.9MiB / 7.611GiB;2.33%;135MB / 158MB;22
+=== 09:46:53
+medagenda-mongo-1;18.80%;310.2MiB / 7.611GiB;3.98%;51.6MB / 104MB;96
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;64.81%;194.3MiB / 7.611GiB;2.49%;143MB / 167MB;22
+=== 09:47:05
+medagenda-mongo-1;19.52%;310.3MiB / 7.611GiB;3.98%;54.4MB / 110MB;96
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;65.52%;181.8MiB / 7.611GiB;2.33%;151MB / 176MB;22
+=== 09:47:17
+medagenda-mongo-1;23.56%;310.2MiB / 7.611GiB;3.98%;57.2MB / 116MB;96
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;79.96%;189.1MiB / 7.611GiB;2.43%;160MB / 186MB;22
+=== 09:47:29
+medagenda-mongo-1;55.90%;309.3MiB / 7.611GiB;3.97%;60.1MB / 122MB;96
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;68.32%;188MiB / 7.611GiB;2.41%;168MB / 195MB;22
+=== 09:47:41
+medagenda-mongo-1;19.26%;310.4MiB / 7.611GiB;3.98%;62.8MB / 128MB;96
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;69.46%;188.4MiB / 7.611GiB;2.42%;176MB / 205MB;22
+=== 09:47:53
+medagenda-mongo-1;19.30%;310.2MiB / 7.611GiB;3.98%;65.7MB / 134MB;96
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;69.80%;183.4MiB / 7.611GiB;2.35%;184MB / 214MB;22
+=== 09:48:05
+medagenda-mongo-1;17.52%;311.1MiB / 7.611GiB;3.99%;68.5MB / 140MB;108
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;104.34%;190MiB / 7.611GiB;2.44%;192MB / 223MB;22
+=== 09:48:17
+medagenda-mongo-1;53.51%;314.1MiB / 7.611GiB;4.03%;71.5MB / 146MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;102.30%;189.1MiB / 7.611GiB;2.43%;200MB / 233MB;22
+=== 09:48:29
+medagenda-mongo-1;17.85%;314.9MiB / 7.611GiB;4.04%;74.4MB / 151MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;100.03%;194.7MiB / 7.611GiB;2.50%;207MB / 242MB;22
+=== 09:48:41
+medagenda-mongo-1;25.69%;315MiB / 7.611GiB;4.04%;78.1MB / 159MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;87.61%;207.3MiB / 7.611GiB;2.66%;218MB / 254MB;22
+=== 09:48:54
+medagenda-mongo-1;26.02%;315.3MiB / 7.611GiB;4.05%;81.9MB / 167MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;88.59%;225.1MiB / 7.611GiB;2.89%;229MB / 267MB;22
+=== 09:49:06
+medagenda-mongo-1;73.61%;315.1MiB / 7.611GiB;4.04%;85.7MB / 175MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;99.34%;208.7MiB / 7.611GiB;2.68%;239MB / 279MB;22
+=== 09:49:18
+medagenda-mongo-1;29.27%;314.9MiB / 7.611GiB;4.04%;89.4MB / 182MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;99.99%;215.6MiB / 7.611GiB;2.77%;250MB / 292MB;22
+=== 09:49:30
+medagenda-mongo-1;29.64%;315.5MiB / 7.611GiB;4.05%;93.1MB / 190MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;100.66%;227MiB / 7.611GiB;2.91%;261MB / 304MB;22
+=== 09:49:42
+medagenda-mongo-1;30.37%;315.2MiB / 7.611GiB;4.04%;96.9MB / 198MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;97.74%;227.8MiB / 7.611GiB;2.92%;272MB / 317MB;22
+=== 09:49:54
+medagenda-mongo-1;69.45%;480.5MiB / 7.611GiB;6.17%;101MB / 206MB;129
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;101.92%;234.4MiB / 7.611GiB;3.01%;282MB / 329MB;22
+=== 09:50:07
+medagenda-mongo-1;3.84%;315.3MiB / 7.611GiB;4.05%;103MB / 210MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;13.11%;207.6MiB / 7.611GiB;2.66%;289MB / 337MB;22
+=== 09:50:18
+medagenda-mongo-1;4.28%;315MiB / 7.611GiB;4.04%;103MB / 211MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;12.01%;208.1MiB / 7.611GiB;2.67%;289MB / 337MB;22
+=== 09:50:30
+medagenda-mongo-1;2.03%;315MiB / 7.611GiB;4.04%;103MB / 211MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;7.61%;132.2MiB / 7.611GiB;1.70%;290MB / 338MB;22
+=== 09:50:42
+medagenda-mongo-1;30.90%;468.3MiB / 7.611GiB;6.01%;104MB / 212MB;127
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;19.74%;148.6MiB / 7.611GiB;1.91%;291MB / 339MB;22
+=== 09:50:54
+medagenda-mongo-1;5.88%;315.5MiB / 7.611GiB;4.05%;104MB / 212MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;16.10%;164.9MiB / 7.611GiB;2.12%;291MB / 340MB;22
+=== 09:51:06
+medagenda-mongo-1;4.73%;314.9MiB / 7.611GiB;4.04%;104MB / 213MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;16.23%;167.3MiB / 7.611GiB;2.15%;292MB / 341MB;22
+=== 09:51:18
+medagenda-mongo-1;4.23%;315.4MiB / 7.611GiB;4.05%;104MB / 213MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;21.45%;145.4MiB / 7.611GiB;1.87%;293MB / 341MB;22
+=== 09:51:30
+medagenda-mongo-1;41.99%;478MiB / 7.611GiB;6.13%;105MB / 214MB;129
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;18.17%;164.7MiB / 7.611GiB;2.11%;293MB / 342MB;22
+=== 09:51:42
+medagenda-mongo-1;5.59%;315.6MiB / 7.611GiB;4.05%;105MB / 214MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;12.85%;166.8MiB / 7.611GiB;2.14%;294MB / 343MB;22
+=== 09:51:54
+medagenda-mongo-1;2.98%;315MiB / 7.611GiB;4.04%;105MB / 215MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;12.40%;167.1MiB / 7.611GiB;2.14%;295MB / 344MB;22
+=== 09:52:06
+medagenda-mongo-1;3.53%;315MiB / 7.611GiB;4.04%;105MB / 215MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;10.46%;167.4MiB / 7.611GiB;2.15%;295MB / 345MB;22
+=== 09:52:18
+medagenda-mongo-1;44.68%;316.9MiB / 7.611GiB;4.07%;106MB / 216MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;11.41%;167.6MiB / 7.611GiB;2.15%;296MB / 345MB;22
+=== 09:52:31
+medagenda-mongo-1;4.93%;314.8MiB / 7.611GiB;4.04%;106MB / 216MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;14.53%;167.6MiB / 7.611GiB;2.15%;297MB / 346MB;22
+=== 09:52:43
+medagenda-mongo-1;2.88%;315.1MiB / 7.611GiB;4.04%;106MB / 217MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;7.01%;168.3MiB / 7.611GiB;2.16%;297MB / 347MB;22
+=== 09:52:55
+medagenda-mongo-1;3.02%;314.2MiB / 7.611GiB;4.03%;106MB / 217MB;116
+medagenda-web-1;0.00%;16.79MiB / 7.611GiB;0.22%;2.67kB / 1.41kB;17
+medagenda-api-1;9.27%;168.7MiB / 7.611GiB;2.16%;298MB / 348MB;22
+=== 09:53:07

@@ -1,0 +1,75 @@
+{
+  "id": "CT-059",
+  "requisitos": "RF07, RN11",
+  "titulo": "Falta só pode ser registrada depois do horário da consulta",
+  "tecnica": "Transição de estados (Confirmada → Faltou, antes e depois do horário)",
+  "precondicoes": "Consulta confirmada no médico de teste marcada para daqui a 20 segundos; logado como joana.lima.",
+  "passos": [
+    "PATCH /api/consultas/{id}/falta antes do horário",
+    "Aguardar o horário passar",
+    "PATCH /api/consultas/{id}/falta de novo"
+  ],
+  "esperado": "Antes: 422 \"Só é possível registrar falta depois do horário da consulta\". Depois: 200 e situação FALTOU.",
+  "executadoEm": "2026-12-10 14:27:06",
+  "duracaoMs": 21530,
+  "situacao": "Passou",
+  "obtido": "Antes do horário: 422 \"Só é possível registrar falta depois do horário da consulta\". Depois: 200, situação FALTOU.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:06",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae0eaf5c5644793384799/falta",
+      "corpo": {},
+      "status": 422,
+      "ms": 6,
+      "resposta": {
+        "erro": "Só é possível registrar falta depois do horário da consulta"
+      }
+    },
+    {
+      "hora": "14:27:27",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae0eaf5c5644793384799/falta",
+      "corpo": {},
+      "status": 200,
+      "ms": 12,
+      "resposta": {
+        "_id": "6b1ae0eaf5c5644793384799",
+        "paciente": {
+          "_id": "6b1ae0eaf5c5644793384793",
+          "nome": "QA Paciente 121017264811",
+          "cpf": "318.719.895-31",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:27:26.208Z",
+        "fim": "2026-12-10T17:42:26.208Z",
+        "tipo": "PRIMEIRA",
+        "status": "FALTOU",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:27:06.215Z",
+        "updatedAt": "2026-12-10T17:27:27.725Z",
+        "__v": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "CT-036",
+  "requisitos": "RN08, RF06",
+  "titulo": "Paciente agenda pelo portal com 2h00 de antecedência",
+  "tecnica": "Análise de valor limite (no limite de 2 horas)",
+  "precondicoes": "Paciente QA com conta, logado; médico de teste com agenda em todos os dias.",
+  "passos": [
+    "Calcular o horário atual + 2h00min30s",
+    "POST /api/consultas como paciente"
+  ],
+  "esperado": "201; consulta criada para o próprio paciente.",
+  "executadoEm": "2026-12-10 14:26:24",
+  "duracaoMs": 179,
+  "situacao": "Passou",
+  "obtido": "Antecedência no envio: 2h00min30s (consulta às 10/12/2026, 16:26). Resposta: 201.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:24",
+      "conta": "qa.paciente.121017262315@teste.dev",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "medicoId": "6b1ae0c0f5c56447933843ca",
+        "inicio": "2026-12-10T19:26:54.967Z"
+      },
+      "status": 201,
+      "ms": 21,
+      "resposta": {
+        "_id": "6b1ae0c0f5c56447933843f2",
+        "paciente": {
+          "_id": "6b1ae0c0f5c56447933843e6",
+          "nome": "QA Paciente 121017262314",
+          "cpf": "131.407.435-05",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T19:26:54.967Z",
+        "fim": "2026-12-10T19:41:54.967Z",
+        "tipo": "PRIMEIRA",
+        "status": "AGENDADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0c0f5c56447933843eb",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:24.977Z",
+        "updatedAt": "2026-12-10T17:26:24.977Z",
+        "__v": 0
+      }
+    }
+  ]
+}

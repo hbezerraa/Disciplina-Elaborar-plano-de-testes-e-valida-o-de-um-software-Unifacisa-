@@ -1,0 +1,5 @@
+Bateria de interface iniciada em 2026-12-10 14:58:33 contra http://localhost:8080
+✖ CT-136 · Com o servidor fora do ar, o assistente avisa em português claro e libera o envio (65.9 s)
+    aviso sem explicação em português (Erro 504)
+
+Fim: 14:59:40. 1 falhou.

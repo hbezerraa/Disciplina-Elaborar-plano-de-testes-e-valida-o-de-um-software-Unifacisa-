@@ -1,0 +1,147 @@
+{
+  "id": "CT-054",
+  "requisitos": "RN11, RF08",
+  "titulo": "Finalizar atendimento sem diagnóstico no prontuário é recusado",
+  "tecnica": "Transição de estados (Em atendimento → Realizada sem diagnóstico, inválida)",
+  "precondicoes": "Consulta de hoje em atendimento no médico de teste.",
+  "passos": [
+    "PATCH /api/consultas/{id}/finalizar sem prontuário registrado",
+    "PUT /api/consultas/{id}/prontuario só com a queixa (sem diagnóstico)",
+    "PATCH /api/consultas/{id}/finalizar de novo"
+  ],
+  "esperado": "As duas tentativas de finalizar: 422 \"Registre o prontuário com diagnóstico antes de finalizar\"; a consulta continua EM_ATENDIMENTO.",
+  "executadoEm": "2026-12-10 14:26:49",
+  "duracaoMs": 100,
+  "situacao": "Passou",
+  "obtido": "Sem prontuário: 422 \"Registre o prontuário com diagnóstico antes de finalizar\". Prontuário sem diagnóstico: 200. Nova tentativa: 422 \"Registre o prontuário com diagnóstico antes de finalizar\". Situação final: EM_ATENDIMENTO.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:49",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae0d9f5c5644793384670/finalizar",
+      "corpo": {},
+      "status": 422,
+      "ms": 7,
+      "resposta": {
+        "erro": "Registre o prontuário com diagnóstico antes de finalizar"
+      }
+    },
+    {
+      "hora": "14:26:49",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae0d9f5c5644793384670/prontuario",
+      "corpo": {
+        "queixa": "Dor de garganta"
+      },
+      "status": 200,
+      "ms": 8,
+      "resposta": {
+        "_id": "6b1ae0d9f5c5644793384670",
+        "paciente": {
+          "_id": "6b1ae0d9f5c5644793384666",
+          "nome": "QA Paciente 121017264804",
+          "cpf": "944.835.091-01",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:33:00.000Z",
+        "fim": "2026-12-10T17:48:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "Dor de garganta",
+          "anamnese": "",
+          "diagnostico": "",
+          "conduta": "",
+          "prescricao": [],
+          "atestadoDias": 0,
+          "registradoPor": "6b1ae0c0f5c56447933843ca",
+          "registradoEm": "2026-12-10T17:26:49.193Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:49.149Z",
+        "updatedAt": "2026-12-10T17:26:49.194Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:26:49",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae0d9f5c5644793384670/finalizar",
+      "corpo": {},
+      "status": 422,
+      "ms": 8,
+      "resposta": {
+        "erro": "Registre o prontuário com diagnóstico antes de finalizar"
+      }
+    },
+    {
+      "hora": "14:26:49",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1ae0d9f5c5644793384670",
+      "status": 200,
+      "ms": 7,
+      "resposta": {
+        "_id": "6b1ae0d9f5c5644793384670",
+        "paciente": {
+          "_id": "6b1ae0d9f5c5644793384666",
+          "nome": "QA Paciente 121017264804",
+          "cpf": "944.835.091-01",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:33:00.000Z",
+        "fim": "2026-12-10T17:48:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "Dor de garganta",
+          "anamnese": "",
+          "diagnostico": "",
+          "conduta": "",
+          "prescricao": [],
+          "atestadoDias": 0,
+          "registradoPor": "6b1ae0c0f5c56447933843ca",
+          "registradoEm": "2026-12-10T17:26:49.193Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:49.149Z",
+        "updatedAt": "2026-12-10T17:26:49.194Z",
+        "__v": 0
+      }
+    }
+  ]
+}

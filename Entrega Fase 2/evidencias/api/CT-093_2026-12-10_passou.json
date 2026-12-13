@@ -1,0 +1,120 @@
+{
+  "id": "CT-093",
+  "requisitos": "RN18, RF13",
+  "titulo": "Mensagem com sinal de urgência em letras minúsculas orienta ligar para o SAMU (192)",
+  "tecnica": "Partição de equivalência (cada sinal de urgência escrito em minúsculas)",
+  "precondicoes": "Logada como ana.souza.",
+  "passos": [
+    "POST /api/chat com cada frase: \"estou com dor no peito\", \"sinto falta de ar\", \"tive um desmaio\", \"sangramento no nariz\", \"meu filho teve uma convulsão\""
+  ],
+  "esperado": "201 e resposta com \"SAMU (192)\" nas cinco mensagens.",
+  "executadoEm": "2026-12-10 14:27:48",
+  "duracaoMs": 151,
+  "situacao": "Passou",
+  "obtido": "\"estou com dor no peito\": 201, orienta o 192; \"sinto falta de ar\": 201, orienta o 192; \"tive um desmaio\": 201, orienta o 192; \"sangramento no nariz\": 201, orienta o 192; \"meu filho teve uma convulsão\": 201, orienta o 192.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "estou com dor no peito"
+      },
+      "status": 201,
+      "ms": 10,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência.",
+        "_id": "6b1ae114f5c5644793384b03",
+        "createdAt": "2026-12-10T17:27:48.454Z",
+        "updatedAt": "2026-12-10T17:27:48.454Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "sinto falta de ar"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência.",
+        "_id": "6b1ae114f5c5644793384b07",
+        "createdAt": "2026-12-10T17:27:48.460Z",
+        "updatedAt": "2026-12-10T17:27:48.460Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "tive um desmaio"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência.",
+        "_id": "6b1ae114f5c5644793384b0b",
+        "createdAt": "2026-12-10T17:27:48.466Z",
+        "updatedAt": "2026-12-10T17:27:48.466Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "sangramento no nariz"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência.",
+        "_id": "6b1ae114f5c5644793384b0f",
+        "createdAt": "2026-12-10T17:27:48.472Z",
+        "updatedAt": "2026-12-10T17:27:48.472Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:27:48",
+      "conta": "ana",
+      "metodo": "POST",
+      "caminho": "/chat",
+      "corpo": {
+        "mensagem": "meu filho teve uma convulsão"
+      },
+      "status": 201,
+      "ms": 6,
+      "resposta": {
+        "usuario": "6b1ae0b312b16e0232b253a3",
+        "autor": "ASSISTENTE",
+        "texto": "Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência.",
+        "_id": "6b1ae114f5c5644793384b13",
+        "createdAt": "2026-12-10T17:27:48.478Z",
+        "updatedAt": "2026-12-10T17:27:48.478Z",
+        "__v": 0
+      }
+    }
+  ]
+}

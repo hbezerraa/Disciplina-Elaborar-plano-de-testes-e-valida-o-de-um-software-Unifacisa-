@@ -1,0 +1,95 @@
+{
+  "id": "CT-023",
+  "requisitos": "RF03",
+  "titulo": "Recepção busca ficha por parte do nome e por CPF e edita o telefone",
+  "tecnica": "Partição de equivalência (busca por nome, por CPF formatado e por CPF só com dígitos)",
+  "precondicoes": "Logado como joana.lima; ficha QA criada no teste.",
+  "passos": [
+    "GET /api/pacientes?busca=souza",
+    "GET /api/pacientes?busca=<CPF da Ana como está na ficha, com pontos e hífen>",
+    "GET /api/pacientes?busca=<CPF da Ana só com os 11 dígitos>",
+    "PUT /api/pacientes/{ficha QA} com telefone (83) 98888-7777"
+  ],
+  "esperado": "As três buscas trazem Ana Beatriz Souza; a edição responde 200 com o telefone novo.",
+  "executadoEm": "2026-12-10 14:26:23",
+  "duracaoMs": 34,
+  "situacao": "Falhou",
+  "obtido": "Busca \"souza\": encontrou a Ana. Busca \"123.456.700-88\": não encontrou a Ana (0 resultados). Busca \"12345670088\": não encontrou a Ana (0 resultados). Edição: 200, telefone (83) 98888-7777.",
+  "falha": "busca por CPF formatado",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/pacientes?busca=souza",
+      "status": 200,
+      "ms": 6,
+      "resposta": [
+        {
+          "_id": "6b1ae0b312b16e0232b253a1",
+          "nome": "Ana Beatriz Souza",
+          "cpf": "123.456.700-88",
+          "dataNascimento": "1990-03-14T15:00:00.000Z",
+          "sexo": "F",
+          "telefone": "(83) 99901-1001",
+          "email": "ana.souza@email.dev",
+          "convenio": "Plano Saúde Vida",
+          "carteirinha": "PSV-004512",
+          "alergias": "Dipirona",
+          "observacoes": "",
+          "createdAt": "2026-12-10T17:26:11.851Z",
+          "updatedAt": "2026-12-10T17:26:11.851Z",
+          "__v": 0,
+          "temConta": true
+        }
+      ]
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/pacientes?busca=123.456.700-88",
+      "status": 200,
+      "ms": 5,
+      "resposta": []
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/pacientes?busca=12345670088",
+      "status": 200,
+      "ms": 5,
+      "resposta": []
+    },
+    {
+      "hora": "14:26:23",
+      "conta": "joana",
+      "metodo": "PUT",
+      "caminho": "/pacientes/6b1ae0bff5c56447933842f0",
+      "corpo": {
+        "telefone": "(83) 98888-7777"
+      },
+      "status": 200,
+      "ms": 5,
+      "resposta": {
+        "_id": "6b1ae0bff5c56447933842f0",
+        "nome": "QA Paciente 121017262301",
+        "cpf": "138.481.137-08",
+        "dataNascimento": "1992-04-15T00:00:00.000Z",
+        "sexo": "F",
+        "telefone": "(83) 98888-7777",
+        "email": "",
+        "convenio": "Particular",
+        "carteirinha": "",
+        "alergias": "",
+        "observacoes": "",
+        "createdAt": "2026-12-10T17:26:23.393Z",
+        "updatedAt": "2026-12-10T17:26:23.398Z",
+        "__v": 0
+      }
+    }
+  ]
+}

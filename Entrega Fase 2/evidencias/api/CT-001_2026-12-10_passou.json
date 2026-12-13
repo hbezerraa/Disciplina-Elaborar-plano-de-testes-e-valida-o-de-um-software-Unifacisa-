@@ -1,0 +1,164 @@
+{
+  "id": "CT-001",
+  "requisitos": "RF01, RNF02",
+  "titulo": "Login válido dos quatro perfis devolve o token e não devolve a senha",
+  "tecnica": "Partição de equivalência (credenciais válidas)",
+  "precondicoes": "Dados iniciais restaurados (seed).",
+  "passos": [
+    "Enviar POST /api/auth/login com as contas admin, joana.lima, helena.costa e ana.souza e as senhas do guia",
+    "Conferir o código, o perfil devolvido e os campos do usuário"
+  ],
+  "esperado": "200 nas quatro contas, com token e perfil correto (ADMIN, SECRETARIA, MEDICO, PACIENTE); nenhum campo de senha ou hash na resposta.",
+  "executadoEm": "2026-12-10 14:26:20",
+  "duracaoMs": 407,
+  "situacao": "Passou",
+  "obtido": "admin: 200 (ADMIN); joana: 200 (SECRETARIA); helena: 200 (MEDICO); ana: 200 (PACIENTE). Nenhuma resposta trouxe senha ou hash.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:20",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "admin@medagenda.dev",
+        "senha": "Admin@2026"
+      },
+      "status": 200,
+      "ms": 161,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1ae0b312b16e0232b25395",
+          "nome": "Administrador do Sistema",
+          "email": "admin@medagenda.dev",
+          "perfil": "ADMIN",
+          "telefone": "(83) 3333-0000",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-10T17:26:11.624Z",
+          "updatedAt": "2026-12-10T17:26:11.624Z"
+        }
+      }
+    },
+    {
+      "hora": "14:26:20",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "joana.lima@medagenda.dev",
+        "senha": "Secretaria@2026"
+      },
+      "status": 200,
+      "ms": 83,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1ae0b312b16e0232b2539d",
+          "nome": "Joana Lima",
+          "email": "joana.lima@medagenda.dev",
+          "perfil": "SECRETARIA",
+          "telefone": "(83) 98822-3001",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "agenda": [],
+          "createdAt": "2026-12-10T17:26:11.779Z",
+          "updatedAt": "2026-12-10T17:26:11.779Z"
+        }
+      }
+    },
+    {
+      "hora": "14:26:20",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "helena.costa@medagenda.dev",
+        "senha": "Medico@2026"
+      },
+      "status": 200,
+      "ms": 78,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1ae0b312b16e0232b25397",
+          "nome": "Dra. Helena Costa",
+          "email": "helena.costa@medagenda.dev",
+          "perfil": "MEDICO",
+          "telefone": "(83) 98811-2001",
+          "ativo": true,
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral",
+          "valorConsulta": 200,
+          "duracaoConsulta": 30,
+          "agenda": [
+            {
+              "diaSemana": 1,
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "diaSemana": 1,
+              "inicio": "14:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "14:00",
+              "fim": "18:00"
+            },
+            "... mais 6 itens (total 10)"
+          ],
+          "createdAt": "2026-12-10T17:26:11.699Z",
+          "updatedAt": "2026-12-10T17:26:11.699Z"
+        }
+      }
+    },
+    {
+      "hora": "14:26:20",
+      "conta": "anônimo",
+      "metodo": "POST",
+      "caminho": "/auth/login",
+      "corpo": {
+        "email": "ana.souza@email.dev",
+        "senha": "Paciente@2026"
+      },
+      "status": 200,
+      "ms": 83,
+      "resposta": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+        "usuario": {
+          "_id": "6b1ae0b312b16e0232b253a3",
+          "nome": "Ana Beatriz Souza",
+          "email": "ana.souza@email.dev",
+          "perfil": "PACIENTE",
+          "telefone": "(83) 99901-1001",
+          "ativo": true,
+          "crm": "",
+          "especialidade": "",
+          "valorConsulta": 0,
+          "duracaoConsulta": 30,
+          "paciente": "6b1ae0b312b16e0232b253a1",
+          "agenda": [],
+          "createdAt": "2026-12-10T17:26:11.853Z",
+          "updatedAt": "2026-12-10T17:26:11.853Z"
+        }
+      }
+    }
+  ]
+}

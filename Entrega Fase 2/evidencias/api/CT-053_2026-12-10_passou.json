@@ -1,0 +1,198 @@
+{
+  "id": "CT-053",
+  "requisitos": "RF08, RN11, RN13",
+  "titulo": "Médico registra o prontuário com diagnóstico e finaliza o atendimento",
+  "tecnica": "Transição de estados (Em atendimento → Realizada, válida)",
+  "precondicoes": "Consulta de hoje em atendimento no médico de teste.",
+  "passos": [
+    "PUT /api/consultas/{id}/prontuario com queixa, anamnese, diagnóstico \"Faringite viral\", conduta, 1 medicamento e 2 dias de atestado",
+    "PATCH /api/consultas/{id}/finalizar",
+    "GET /api/consultas/{id} como administrador"
+  ],
+  "esperado": "Prontuário: 200. Finalizar: 200 e situação REALIZADA. O prontuário fica gravado com o diagnóstico, a prescrição e os dias de atestado.",
+  "executadoEm": "2026-12-10 14:26:49",
+  "duracaoMs": 92,
+  "situacao": "Passou",
+  "obtido": "Prontuário: 200. Finalizar: 200, situação REALIZADA. Gravado: diagnóstico \"Faringite viral\", 1 medicamento(s), 2 dia(s) de atestado.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:49",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PUT",
+      "caminho": "/consultas/6b1ae0d9f5c564479338463f/prontuario",
+      "corpo": {
+        "queixa": "Dor de garganta há dois dias",
+        "anamnese": "Sem febre. Nega alergias além das registradas.",
+        "diagnostico": "Faringite viral",
+        "conduta": "Hidratação e repouso",
+        "prescricao": [
+          {
+            "medicamento": "Paracetamol 500 mg",
+            "posologia": "1 comprimido de 6/6 h se dor, por até 3 dias"
+          }
+        ],
+        "atestadoDias": 2
+      },
+      "status": 200,
+      "ms": 9,
+      "resposta": {
+        "_id": "6b1ae0d9f5c564479338463f",
+        "paciente": {
+          "_id": "6b1ae0d9f5c5644793384635",
+          "nome": "QA Paciente 121017264803",
+          "cpf": "939.599.684-69",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:33:00.000Z",
+        "fim": "2026-12-10T17:48:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "Dor de garganta há dois dias",
+          "anamnese": "Sem febre. Nega alergias além das registradas.",
+          "diagnostico": "Faringite viral",
+          "conduta": "Hidratação e repouso",
+          "prescricao": [
+            {
+              "medicamento": "Paracetamol 500 mg",
+              "posologia": "1 comprimido de 6/6 h se dor, por até 3 dias"
+            }
+          ],
+          "atestadoDias": 2,
+          "registradoPor": "6b1ae0c0f5c56447933843ca",
+          "registradoEm": "2026-12-10T17:26:49.088Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:49.051Z",
+        "updatedAt": "2026-12-10T17:26:49.089Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:26:49",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae0d9f5c564479338463f/finalizar",
+      "corpo": {},
+      "status": 200,
+      "ms": 13,
+      "resposta": {
+        "_id": "6b1ae0d9f5c564479338463f",
+        "paciente": {
+          "_id": "6b1ae0d9f5c5644793384635",
+          "nome": "QA Paciente 121017264803",
+          "cpf": "939.599.684-69",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:33:00.000Z",
+        "fim": "2026-12-10T17:48:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "REALIZADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "Dor de garganta há dois dias",
+          "anamnese": "Sem febre. Nega alergias além das registradas.",
+          "diagnostico": "Faringite viral",
+          "conduta": "Hidratação e repouso",
+          "prescricao": [
+            {
+              "medicamento": "Paracetamol 500 mg",
+              "posologia": "1 comprimido de 6/6 h se dor, por até 3 dias"
+            }
+          ],
+          "atestadoDias": 2,
+          "registradoPor": "6b1ae0c0f5c56447933843ca",
+          "registradoEm": "2026-12-10T17:26:49.088Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:49.051Z",
+        "updatedAt": "2026-12-10T17:26:49.097Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "14:26:49",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas/6b1ae0d9f5c564479338463f",
+      "status": 200,
+      "ms": 7,
+      "resposta": {
+        "_id": "6b1ae0d9f5c564479338463f",
+        "paciente": {
+          "_id": "6b1ae0d9f5c5644793384635",
+          "nome": "QA Paciente 121017264803",
+          "cpf": "939.599.684-69",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-10T17:33:00.000Z",
+        "fim": "2026-12-10T17:48:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "REALIZADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": {
+          "queixa": "Dor de garganta há dois dias",
+          "anamnese": "Sem febre. Nega alergias além das registradas.",
+          "diagnostico": "Faringite viral",
+          "conduta": "Hidratação e repouso",
+          "prescricao": [
+            {
+              "medicamento": "Paracetamol 500 mg",
+              "posologia": "1 comprimido de 6/6 h se dor, por até 3 dias"
+            }
+          ],
+          "atestadoDias": 2,
+          "registradoPor": "6b1ae0c0f5c56447933843ca",
+          "registradoEm": "2026-12-10T17:26:49.088Z"
+        },
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:49.051Z",
+        "updatedAt": "2026-12-10T17:26:49.097Z",
+        "__v": 0
+      }
+    }
+  ]
+}

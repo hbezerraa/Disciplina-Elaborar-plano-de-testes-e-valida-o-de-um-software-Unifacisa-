@@ -1,0 +1,61 @@
+{
+  "id": "CT-051",
+  "requisitos": "RF07, RN11",
+  "titulo": "Recepção confirma consulta agendada",
+  "tecnica": "Transição de estados (Agendada → Confirmada, válida)",
+  "precondicoes": "Ficha QA com consulta agendada no médico de teste; logado como joana.lima.",
+  "passos": [
+    "PATCH /api/consultas/{id}/confirmar"
+  ],
+  "esperado": "200 e situação CONFIRMADA.",
+  "executadoEm": "2026-12-10 14:26:48",
+  "duracaoMs": 271,
+  "situacao": "Passou",
+  "obtido": "200; situação AGENDADA → CONFIRMADA.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:48",
+      "conta": "joana",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1ae0d8f5c56447933845fe/confirmar",
+      "corpo": {},
+      "status": 200,
+      "ms": 13,
+      "resposta": {
+        "_id": "6b1ae0d8f5c56447933845fe",
+        "paciente": {
+          "_id": "6b1ae0d8f5c56447933845f6",
+          "nome": "QA Paciente 121017264801",
+          "cpf": "763.992.363-80",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1ae0c0f5c56447933843ca",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-13T17:27:00.000Z",
+        "fim": "2026-12-13T17:42:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "CONFIRMADA",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1ae0b312b16e0232b2539d",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-10T17:26:48.828Z",
+        "updatedAt": "2026-12-10T17:26:48.845Z",
+        "__v": 0
+      }
+    }
+  ]
+}

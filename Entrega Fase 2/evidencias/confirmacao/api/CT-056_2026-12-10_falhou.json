@@ -1,0 +1,61 @@
+{
+  "id": "CT-056",
+  "requisitos": "RN11",
+  "titulo": "Médico não inicia atendimento em dia diferente do dia da consulta",
+  "tecnica": "Transição de estados (Confirmada → Em atendimento fora do dia, inválida)",
+  "precondicoes": "Consulta confirmada para amanhã no médico de teste.",
+  "passos": [
+    "PATCH /api/consultas/{id}/iniciar hoje, como o médico de teste"
+  ],
+  "esperado": "422 informando que o atendimento só pode ser iniciado no dia da consulta; a consulta continua CONFIRMADA.",
+  "executadoEm": "2026-12-10 21:48:16",
+  "duracaoMs": 332,
+  "situacao": "Falhou",
+  "obtido": "Consulta de 11/12/2026, 22:19, iniciada em 10/12/2026, 21:48: 200, situação EM_ATENDIMENTO.",
+  "falha": "esperado 422, recebido 200\n\n200 !== 422\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:17",
+      "conta": "qa.medico.agenda@teste.dev",
+      "metodo": "PATCH",
+      "caminho": "/consultas/6b1b4851f01808f5830216f6/iniciar",
+      "corpo": {},
+      "status": 200,
+      "ms": 8,
+      "resposta": {
+        "_id": "6b1b4851f01808f5830216f6",
+        "paciente": {
+          "_id": "6b1b4851f01808f5830216ee",
+          "nome": "QA Paciente 121100481601",
+          "cpf": "844.814.406-60",
+          "dataNascimento": "1992-04-15T00:00:00.000Z",
+          "telefone": "(83) 99876-5432",
+          "convenio": "Particular",
+          "alergias": ""
+        },
+        "medico": {
+          "_id": "6b1b483af01808f583021695",
+          "nome": "Dra. QA Agenda Ampla",
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral"
+        },
+        "inicio": "2026-12-12T01:19:00.000Z",
+        "fim": "2026-12-12T01:34:00.000Z",
+        "tipo": "PRIMEIRA",
+        "status": "EM_ATENDIMENTO",
+        "motivo": "",
+        "valor": 180,
+        "convenio": "Particular",
+        "criadaPor": "6b1b483488e79c8d35187223",
+        "motivoCancelamento": "",
+        "prontuario": null,
+        "lembreteEnviado": false,
+        "createdAt": "2026-12-11T00:48:17.120Z",
+        "updatedAt": "2026-12-11T00:48:17.220Z",
+        "__v": 0
+      }
+    }
+  ]
+}

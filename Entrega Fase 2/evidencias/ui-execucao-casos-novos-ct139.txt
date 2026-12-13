@@ -1,0 +1,5 @@
+Bateria de interface iniciada em 2026-12-10 15:30:22 contra http://localhost:8080
+✖ CT-139 · Secretária não vê o prontuário na tela de detalhe da consulta (3.2 s)
+    secretária vê o prontuário na tela (diagnóstico "Faringite viral")
+
+Fim: 15:30:27. 1 falhou.

@@ -1,0 +1,36 @@
+{
+  "id": "CT-042",
+  "requisitos": "RN09, RF05",
+  "titulo": "Limite de 3 consultas futuras vale também quando a recepção agenda",
+  "tecnica": "Tabela de decisão (quem agenda: recepção)",
+  "precondicoes": "Logado como joana.lima; ficha QA com 3 consultas futuras agendadas.",
+  "passos": [
+    "POST /api/consultas como secretária para a 4ª consulta da ficha"
+  ],
+  "esperado": "422 \"O paciente já tem 3 consultas futuras\".",
+  "executadoEm": "2026-12-10 14:26:25",
+  "duracaoMs": 144,
+  "situacao": "Passou",
+  "obtido": "4ª consulta pela recepção: 422 \"O paciente já tem 3 consultas futuras\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:25",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0c1f5c56447933844c4",
+        "medicoId": "6b1ae0c0f5c56447933843ca",
+        "inicio": "2027-01-06T13:30:00.000Z"
+      },
+      "status": 422,
+      "ms": 7,
+      "resposta": {
+        "erro": "O paciente já tem 3 consultas futuras"
+      }
+    }
+  ]
+}

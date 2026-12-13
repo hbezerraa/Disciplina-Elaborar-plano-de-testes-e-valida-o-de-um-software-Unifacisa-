@@ -1,0 +1,37 @@
+{
+  "id": "CT-047",
+  "requisitos": "RN10",
+  "titulo": "Retorno de paciente sem consulta anterior é recusado",
+  "tecnica": "Tabela de decisão (regra 4: sem consulta realizada, fora do prazo)",
+  "precondicoes": "Ficha QA nova, sem histórico; logado como joana.lima.",
+  "passos": [
+    "POST /api/consultas tipo RETORNO para a ficha nova com o médico de teste daqui a 3 dias"
+  ],
+  "esperado": "422 \"Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias\".",
+  "executadoEm": "2026-12-10 14:26:48",
+  "duracaoMs": 20,
+  "situacao": "Passou",
+  "obtido": "422 \"Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:26:48",
+      "conta": "joana",
+      "metodo": "POST",
+      "caminho": "/consultas",
+      "corpo": {
+        "pacienteId": "6b1ae0d8f5c564479338455a",
+        "medicoId": "6b1ae0c0f5c56447933843ca",
+        "inicio": "2026-12-13T14:15:00.000Z",
+        "tipo": "RETORNO"
+      },
+      "status": 422,
+      "ms": 9,
+      "resposta": {
+        "erro": "Retorno exige consulta realizada com o mesmo médico nos últimos 30 dias"
+      }
+    }
+  ]
+}

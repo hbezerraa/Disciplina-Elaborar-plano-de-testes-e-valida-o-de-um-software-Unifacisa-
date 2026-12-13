@@ -1,0 +1,182 @@
+{
+  "id": "CT-088",
+  "requisitos": "RN16, RF15, RNF01",
+  "titulo": "Médico vê só o próprio relatório; período invertido ou mal formatado é recusado",
+  "tecnica": "Tabela de decisão (perfil médico × médico pedido) e partição de equivalência (período inválido)",
+  "precondicoes": "Logada como helena.costa.",
+  "passos": [
+    "GET /api/relatorios/consultas?inicio=…&fim=…&medicoId={Dr. Ricardo}",
+    "GET /api/relatorios/consultas?inicio=2026-12-10&fim=2026-12-01",
+    "GET /api/relatorios/consultas?inicio=10/12/2026&fim=2026-12-31"
+  ],
+  "esperado": "1º: só consultas da Dra. Helena (o medicoId de outro médico é ignorado). 2º: 400 \"A data final deve ser igual ou posterior à inicial\". 3º: 400 \"Informe inicio e fim no formato AAAA-MM-DD\".",
+  "executadoEm": "2026-12-10 14:27:47",
+  "duracaoMs": 84,
+  "situacao": "Passou",
+  "obtido": "Pedindo o Dr. Ricardo: 200, 38 consultas, médicos no resultado: Dra. Helena Costa. Período invertido: 400 \"A data final deve ser igual ou posterior à inicial\". Formato errado: 400 \"Informe inicio e fim no formato AAAA-MM-DD\".",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "14:27:47",
+      "conta": "helena",
+      "metodo": "GET",
+      "caminho": "/relatorios/consultas?inicio=2026-11-09&fim=2026-12-06&medicoId=6b1ae0b312b16e0232b25399",
+      "status": 200,
+      "ms": 9,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-11-09",
+          "fim": "2026-12-06"
+        },
+        "total": 38,
+        "porStatus": {
+          "AGENDADA": 0,
+          "CONFIRMADA": 0,
+          "EM_ATENDIMENTO": 0,
+          "REALIZADA": 21,
+          "CANCELADA": 6,
+          "FALTOU": 11
+        },
+        "taxaFaltas": 0.2894736842105263,
+        "taxaCancelamento": 0.15789473684210525,
+        "porMedico": [
+          {
+            "medico": "Dra. Helena Costa",
+            "total": 38,
+            "realizadas": 21,
+            "faltas": 11
+          }
+        ],
+        "consultas": [
+          {
+            "_id": "6b1ae0b312b16e0232b25417",
+            "paciente": {
+              "_id": "6b1ae0b312b16e0232b253a9",
+              "nome": "Fernanda Rocha Alves"
+            },
+            "medico": {
+              "_id": "6b1ae0b312b16e0232b25397",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-09T12:00:00.000Z",
+            "fim": "2026-11-09T12:30:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "FALTOU",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Plano Saúde Vida",
+            "criadaPor": "6b1ae0b312b16e0232b2539d",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-10T17:26:11.963Z",
+            "updatedAt": "2026-12-10T17:26:11.963Z"
+          },
+          {
+            "_id": "6b1ae0b312b16e0232b25416",
+            "paciente": {
+              "_id": "6b1ae0b312b16e0232b253ad",
+              "nome": "Luíza Martins Costa"
+            },
+            "medico": {
+              "_id": "6b1ae0b312b16e0232b25397",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-09T14:30:00.000Z",
+            "fim": "2026-11-09T15:00:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "CANCELADA",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Particular",
+            "criadaPor": "6b1ae0b312b16e0232b2539d",
+            "canceladaPor": "6b1ae0b312b16e0232b2539d",
+            "motivoCancelamento": "Solicitado pelo paciente por telefone",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-10T17:26:11.963Z",
+            "updatedAt": "2026-12-10T17:26:11.963Z"
+          },
+          {
+            "_id": "6b1ae0b312b16e0232b25415",
+            "paciente": {
+              "_id": "6b1ae0b312b16e0232b253b7",
+              "nome": "Thiago Barbosa"
+            },
+            "medico": {
+              "_id": "6b1ae0b312b16e0232b25397",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-09T17:00:00.000Z",
+            "fim": "2026-11-09T17:30:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "REALIZADA",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Particular",
+            "criadaPor": "6b1ae0b312b16e0232b2539d",
+            "motivoCancelamento": "",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-10T17:26:11.963Z",
+            "updatedAt": "2026-12-10T17:26:11.963Z"
+          },
+          {
+            "_id": "6b1ae0b312b16e0232b25419",
+            "paciente": {
+              "_id": "6b1ae0b312b16e0232b253a5",
+              "nome": "Carlos Eduardo Lima"
+            },
+            "medico": {
+              "_id": "6b1ae0b312b16e0232b25397",
+              "nome": "Dra. Helena Costa",
+              "especialidade": "Clínica Geral"
+            },
+            "inicio": "2026-11-10T12:30:00.000Z",
+            "fim": "2026-11-10T13:00:00.000Z",
+            "tipo": "PRIMEIRA",
+            "status": "CANCELADA",
+            "motivo": "",
+            "valor": 200,
+            "convenio": "Particular",
+            "criadaPor": "6b1ae0b312b16e0232b2539d",
+            "canceladaPor": "6b1ae0b312b16e0232b2539d",
+            "motivoCancelamento": "Solicitado pelo paciente por telefone",
+            "lembreteEnviado": true,
+            "__v": 0,
+            "createdAt": "2026-12-10T17:26:11.963Z",
+            "updatedAt": "2026-12-10T17:26:11.963Z"
+          },
+          "... mais 34 itens (total 38)"
+        ]
+      }
+    },
+    {
+      "hora": "14:27:47",
+      "conta": "helena",
+      "metodo": "GET",
+      "caminho": "/relatorios/consultas?inicio=2026-12-10&fim=2026-12-01",
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "A data final deve ser igual ou posterior à inicial"
+      }
+    },
+    {
+      "hora": "14:27:47",
+      "conta": "helena",
+      "metodo": "GET",
+      "caminho": "/relatorios/consultas?inicio=10/12/2026&fim=2026-12-31",
+      "status": 400,
+      "ms": 3,
+      "resposta": {
+        "erro": "Informe inicio e fim no formato AAAA-MM-DD"
+      }
+    }
+  ]
+}

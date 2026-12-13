@@ -1,0 +1,23 @@
+{
+  "id": "CT-149",
+  "requisitos": "RF15",
+  "titulo": "Filtro de médico da tela de Relatórios oferece médico desativado que tem consultas no período",
+  "tecnica": "Suposição de erro (cadastro desativado depois das consultas)",
+  "precondicoes": "Caso criado na sessão SE-02. Dados iniciais; logado como administrador; o caso desativa o Dr. Ricardo Alves e o reativa no fim; Chrome 1280 × 800.",
+  "passos": [
+    "Pela API, desativar o Dr. Ricardo Alves (PATCH /api/usuarios/{id}/ativo)",
+    "Abrir Relatórios, aplicar 01/11/2026 a 30/11/2026, ler as opções do filtro Médico e a tabela Por médico",
+    "Reativar o Dr. Ricardo Alves"
+  ],
+  "esperado": "O Dr. Ricardo, que atendeu em novembro, continua disponível no filtro Médico, para o relatório daquele período só com as consultas dele (RF15: relatório por período e por médico).",
+  "ambiente": "Chrome/158.0.8127.108 sem janela (headless), Windows 11, 1280 × 800 salvo indicação no caso",
+  "executadoEm": "2026-12-10 15:53:14",
+  "duracaoMs": 4936,
+  "situacao": "Falhou",
+  "obtido": "Com o Dr. Ricardo desativado: opções do filtro Médico: Todos, Dra. Helena Costa, Dra. Marina Duarte, Dra. QA Agenda Ampla. Tabela Por médico de novembro com o Dr. Ricardo. Médico reativado no fim do caso.",
+  "falha": "o filtro não oferece o Dr. Ricardo Alves, que tem consultas no período",
+  "observacoes": [],
+  "telas": [
+    "telas/CT-149_relatorios-filtro-sem-medico-desativado.png"
+  ]
+}

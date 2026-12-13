@@ -1,0 +1,67 @@
+✖ CT-140 · Texto do atestado termina a data sem pontuação solta (263.135ms)
+✖ CT-141 · Comprovante mostra a situação da consulta por extenso, como na tela, e não o código interno (124.7299ms)
+✖ CT-142 · Lista do PDF do relatório de consultas mostra data e hora de Brasília no formato dd/mm/aaaa hh:mm (64.6606ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 554.5114
+
+✖ failing tests:
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-140 · Texto do atestado termina a data sem pontuação solta (263.135ms)
+  AssertionError [ERR_ASSERTION]: pontuação solta depois da data: "necessita de 3 dia(s) de afastamento de suas atividades a partir de 14/10/2026,."
+      at file:///C:/projetos/medagenda-testes/tests/api/11-casos-das-sessoes.test.mjs:137:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-141 · Comprovante mostra a situação da consulta por extenso, como na tela, e não o código interno (124.7299ms)
+  AssertionError [ERR_ASSERTION]: situação com o código interno: AGENDADA, CONFIRMADA, REALIZADA, CANCELADA, FALTOU
+  
+  5 !== 0
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/11-casos-das-sessoes.test.mjs:161:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\apoio\evidencia.mjs:118:3
+✖ CT-142 · Lista do PDF do relatório de consultas mostra data e hora de Brasília no formato dd/mm/aaaa hh:mm (64.6606ms)
+  AssertionError [ERR_ASSERTION]: 5 de 5 consultas sem a data e hora de Brasília no formato dd/mm/aaaa hh:mm
+  
+  5 !== 0
+  
+      at file:///C:/projetos/medagenda-testes/tests/api/11-casos-das-sessoes.test.mjs:184:10
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///C:/projetos/medagenda-testes/tests/api/apoio/evidencia.mjs:121:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

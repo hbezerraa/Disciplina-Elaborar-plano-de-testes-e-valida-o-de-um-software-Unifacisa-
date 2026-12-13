@@ -1,0 +1,442 @@
+{
+  "id": "CT-147",
+  "requisitos": "RN17, RF15",
+  "titulo": "Mudar o valor do médico e o convênio do paciente não altera o financeiro de um período passado",
+  "tecnica": "Suposição de erro (dado de cadastro alterado depois das consultas)",
+  "precondicoes": "Caso criado na sessão SE-02. Dados iniciais; administrador e secretária; período de 01/11/2026 a 30/11/2026. O caso devolve o valor e o convênio originais no fim.",
+  "passos": [
+    "GET /api/relatorios/financeiro de 01/11/2026 a 30/11/2026 (antes)",
+    "PUT /api/usuarios/{Dra. Helena} com valorConsulta 999 e PUT /api/pacientes/{Ana} com convênio Particular",
+    "GET /api/relatorios/financeiro com o mesmo período (depois) e devolver os dados originais"
+  ],
+  "esperado": "Receita, atendimentos e as quebras por médico e por convênio ficam iguais antes e depois: o valor e o convênio contam como estavam na consulta.",
+  "executadoEm": "2026-12-10 15:50:00",
+  "duracaoMs": 134,
+  "situacao": "Passou",
+  "obtido": "Antes: {\"receita\":17700,\"atendimentos\":71,\"porMedico\":[{\"medico\":\"Dra. Helena Costa\",\"atendimentos\":33,\"receita\":6600},{\"medico\":\"Dr. Ricardo Alves\",\"atendimentos\":16,\"receita\":5600},{\"medico\":\"Dra. Marina Duarte\",\"atendimentos\":22,\"receita\":5500}],\"porConvenio\":[{\"convenio\":\"Plano Saúde Vida\",\"atendimentos\":28,\"receita\":6850},{\"convenio\":\"Particular\",\"atendimentos\":24,\"receita\":6300},{\"convenio\":\"Bem Estar Saúde\",\"atendimentos\":19,\"receita\":4550}]}. Depois de mudar o valor da Dra. Helena (R$ 200 → R$ 999) e o convênio da Ana (Plano Saúde Vida → Particular): igual. Valor e convênio devolvidos.",
+  "falha": null,
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "15:50:00",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/usuarios?perfil=MEDICO",
+      "status": 200,
+      "ms": 5,
+      "resposta": [
+        {
+          "_id": "6b1aef18d0a3489dc7ef54d4",
+          "nome": "Dr. Ricardo Alves",
+          "email": "ricardo.alves@medagenda.dev",
+          "perfil": "MEDICO",
+          "telefone": "(83) 98811-2002",
+          "ativo": true,
+          "crm": "CRM/PB 20456",
+          "especialidade": "Cardiologia",
+          "valorConsulta": 350,
+          "duracaoConsulta": 40,
+          "agenda": [
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "17:00"
+            },
+            {
+              "diaSemana": 4,
+              "inicio": "08:00",
+              "fim": "17:00"
+            }
+          ],
+          "createdAt": "2026-12-10T18:27:36.364Z",
+          "updatedAt": "2026-12-10T18:27:36.364Z"
+        },
+        {
+          "_id": "6b1aef18d0a3489dc7ef54d2",
+          "nome": "Dra. Helena Costa",
+          "email": "helena.costa@medagenda.dev",
+          "perfil": "MEDICO",
+          "telefone": "(83) 98811-2001",
+          "ativo": true,
+          "crm": "CRM/PB 10234",
+          "especialidade": "Clínica Geral",
+          "valorConsulta": 200,
+          "duracaoConsulta": 30,
+          "agenda": [
+            {
+              "diaSemana": 1,
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "diaSemana": 1,
+              "inicio": "14:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "08:00",
+              "fim": "12:00"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "14:00",
+              "fim": "18:00"
+            },
+            "... mais 6 itens (total 10)"
+          ],
+          "createdAt": "2026-12-10T18:27:36.360Z",
+          "updatedAt": "2026-12-10T18:39:58.292Z"
+        },
+        {
+          "_id": "6b1aef18d0a3489dc7ef54d6",
+          "nome": "Dra. Marina Duarte",
+          "email": "marina.duarte@medagenda.dev",
+          "perfil": "MEDICO",
+          "telefone": "(83) 98811-2003",
+          "ativo": true,
+          "crm": "CRM/PB 30789",
+          "especialidade": "Pediatria",
+          "valorConsulta": 250,
+          "duracaoConsulta": 20,
+          "agenda": [
+            {
+              "diaSemana": 1,
+              "inicio": "13:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 3,
+              "inicio": "13:00",
+              "fim": "18:00"
+            },
+            {
+              "diaSemana": 5,
+              "inicio": "13:00",
+              "fim": "18:00"
+            }
+          ],
+          "createdAt": "2026-12-10T18:27:36.366Z",
+          "updatedAt": "2026-12-10T18:27:36.366Z"
+        },
+        {
+          "_id": "6b1af0b98543688902fd0edb",
+          "nome": "Dra. QA Agenda Ampla",
+          "email": "qa.medico.agenda@teste.dev",
+          "perfil": "MEDICO",
+          "telefone": "",
+          "ativo": true,
+          "crm": "CRM/PB 99001",
+          "especialidade": "Clínica Geral",
+          "valorConsulta": 180,
+          "duracaoConsulta": 15,
+          "agenda": [
+            {
+              "diaSemana": 0,
+              "inicio": "00:00",
+              "fim": "23:59"
+            },
+            {
+              "diaSemana": 1,
+              "inicio": "00:00",
+              "fim": "23:59"
+            },
+            {
+              "diaSemana": 2,
+              "inicio": "00:00",
+              "fim": "23:59"
+            },
+            {
+              "diaSemana": 3,
+              "inicio": "00:00",
+              "fim": "23:59"
+            },
+            "... mais 3 itens (total 7)"
+          ],
+          "createdAt": "2026-12-10T18:34:33.877Z",
+          "updatedAt": "2026-12-10T18:34:33.877Z"
+        }
+      ]
+    },
+    {
+      "hora": "15:50:00",
+      "conta": "joana",
+      "metodo": "GET",
+      "caminho": "/pacientes?busca=Ana%20Beatriz",
+      "status": 200,
+      "ms": 5,
+      "resposta": [
+        {
+          "_id": "6b1aef18d0a3489dc7ef54dc",
+          "nome": "Ana Beatriz Souza",
+          "cpf": "123.456.700-88",
+          "dataNascimento": "1990-03-14T15:00:00.000Z",
+          "sexo": "F",
+          "telefone": "(83) 99901-1001",
+          "email": "ana.souza@email.dev",
+          "convenio": "Plano Saúde Vida",
+          "carteirinha": "PSV-004512",
+          "alergias": "Dipirona",
+          "observacoes": "",
+          "createdAt": "2026-12-10T18:27:36.507Z",
+          "updatedAt": "2026-12-10T18:39:58.498Z",
+          "__v": 0,
+          "temConta": true
+        }
+      ]
+    },
+    {
+      "hora": "15:50:00",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2026-11-01&fim=2026-11-30",
+      "status": 200,
+      "ms": 15,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-11-01",
+          "fim": "2026-11-30"
+        },
+        "receita": 17700,
+        "atendimentos": 71,
+        "ticketMedio": 249.29577464788733,
+        "porMedico": [
+          {
+            "medico": "Dra. Helena Costa",
+            "atendimentos": 33,
+            "receita": 6600
+          },
+          {
+            "medico": "Dr. Ricardo Alves",
+            "atendimentos": 16,
+            "receita": 5600
+          },
+          {
+            "medico": "Dra. Marina Duarte",
+            "atendimentos": 22,
+            "receita": 5500
+          }
+        ],
+        "porConvenio": [
+          {
+            "convenio": "Plano Saúde Vida",
+            "atendimentos": 28,
+            "receita": 6850
+          },
+          {
+            "convenio": "Particular",
+            "atendimentos": 24,
+            "receita": 6300
+          },
+          {
+            "convenio": "Bem Estar Saúde",
+            "atendimentos": 19,
+            "receita": 4550
+          }
+        ]
+      }
+    },
+    {
+      "hora": "15:50:00",
+      "conta": "admin",
+      "metodo": "PUT",
+      "caminho": "/usuarios/6b1aef18d0a3489dc7ef54d2",
+      "corpo": {
+        "valorConsulta": 999
+      },
+      "status": 200,
+      "ms": 16,
+      "resposta": {
+        "_id": "6b1aef18d0a3489dc7ef54d2",
+        "nome": "Dra. Helena Costa",
+        "email": "helena.costa@medagenda.dev",
+        "perfil": "MEDICO",
+        "telefone": "(83) 98811-2001",
+        "ativo": true,
+        "crm": "CRM/PB 10234",
+        "especialidade": "Clínica Geral",
+        "valorConsulta": 999,
+        "duracaoConsulta": 30,
+        "agenda": [
+          {
+            "diaSemana": 1,
+            "inicio": "08:00",
+            "fim": "12:00"
+          },
+          {
+            "diaSemana": 1,
+            "inicio": "14:00",
+            "fim": "18:00"
+          },
+          {
+            "diaSemana": 2,
+            "inicio": "08:00",
+            "fim": "12:00"
+          },
+          {
+            "diaSemana": 2,
+            "inicio": "14:00",
+            "fim": "18:00"
+          },
+          "... mais 6 itens (total 10)"
+        ],
+        "createdAt": "2026-12-10T18:27:36.360Z",
+        "updatedAt": "2026-12-10T18:50:00.446Z"
+      }
+    },
+    {
+      "hora": "15:50:00",
+      "conta": "joana",
+      "metodo": "PUT",
+      "caminho": "/pacientes/6b1aef18d0a3489dc7ef54dc",
+      "corpo": {
+        "convenio": "Particular"
+      },
+      "status": 200,
+      "ms": 7,
+      "resposta": {
+        "_id": "6b1aef18d0a3489dc7ef54dc",
+        "nome": "Ana Beatriz Souza",
+        "cpf": "123.456.700-88",
+        "dataNascimento": "1990-03-14T15:00:00.000Z",
+        "sexo": "F",
+        "telefone": "(83) 99901-1001",
+        "email": "ana.souza@email.dev",
+        "convenio": "Particular",
+        "carteirinha": "PSV-004512",
+        "alergias": "Dipirona",
+        "observacoes": "",
+        "createdAt": "2026-12-10T18:27:36.507Z",
+        "updatedAt": "2026-12-10T18:50:00.454Z",
+        "__v": 0
+      }
+    },
+    {
+      "hora": "15:50:00",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2026-11-01&fim=2026-11-30",
+      "status": 200,
+      "ms": 12,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-11-01",
+          "fim": "2026-11-30"
+        },
+        "receita": 17700,
+        "atendimentos": 71,
+        "ticketMedio": 249.29577464788733,
+        "porMedico": [
+          {
+            "medico": "Dra. Helena Costa",
+            "atendimentos": 33,
+            "receita": 6600
+          },
+          {
+            "medico": "Dr. Ricardo Alves",
+            "atendimentos": 16,
+            "receita": 5600
+          },
+          {
+            "medico": "Dra. Marina Duarte",
+            "atendimentos": 22,
+            "receita": 5500
+          }
+        ],
+        "porConvenio": [
+          {
+            "convenio": "Plano Saúde Vida",
+            "atendimentos": 28,
+            "receita": 6850
+          },
+          {
+            "convenio": "Particular",
+            "atendimentos": 24,
+            "receita": 6300
+          },
+          {
+            "convenio": "Bem Estar Saúde",
+            "atendimentos": 19,
+            "receita": 4550
+          }
+        ]
+      }
+    },
+    {
+      "hora": "15:50:00",
+      "conta": "admin",
+      "metodo": "PUT",
+      "caminho": "/usuarios/6b1aef18d0a3489dc7ef54d2",
+      "corpo": {
+        "valorConsulta": 200
+      },
+      "status": 200,
+      "ms": 8,
+      "resposta": {
+        "_id": "6b1aef18d0a3489dc7ef54d2",
+        "nome": "Dra. Helena Costa",
+        "email": "helena.costa@medagenda.dev",
+        "perfil": "MEDICO",
+        "telefone": "(83) 98811-2001",
+        "ativo": true,
+        "crm": "CRM/PB 10234",
+        "especialidade": "Clínica Geral",
+        "valorConsulta": 200,
+        "duracaoConsulta": 30,
+        "agenda": [
+          {
+            "diaSemana": 1,
+            "inicio": "08:00",
+            "fim": "12:00"
+          },
+          {
+            "diaSemana": 1,
+            "inicio": "14:00",
+            "fim": "18:00"
+          },
+          {
+            "diaSemana": 2,
+            "inicio": "08:00",
+            "fim": "12:00"
+          },
+          {
+            "diaSemana": 2,
+            "inicio": "14:00",
+            "fim": "18:00"
+          },
+          "... mais 6 itens (total 10)"
+        ],
+        "createdAt": "2026-12-10T18:27:36.360Z",
+        "updatedAt": "2026-12-10T18:50:00.476Z"
+      }
+    },
+    {
+      "hora": "15:50:00",
+      "conta": "joana",
+      "metodo": "PUT",
+      "caminho": "/pacientes/6b1aef18d0a3489dc7ef54dc",
+      "corpo": {
+        "convenio": "Plano Saúde Vida"
+      },
+      "status": 200,
+      "ms": 5,
+      "resposta": {
+        "_id": "6b1aef18d0a3489dc7ef54dc",
+        "nome": "Ana Beatriz Souza",
+        "cpf": "123.456.700-88",
+        "dataNascimento": "1990-03-14T15:00:00.000Z",
+        "sexo": "F",
+        "telefone": "(83) 99901-1001",
+        "email": "ana.souza@email.dev",
+        "convenio": "Plano Saúde Vida",
+        "carteirinha": "PSV-004512",
+        "alergias": "Dipirona",
+        "observacoes": "",
+        "createdAt": "2026-12-10T18:27:36.507Z",
+        "updatedAt": "2026-12-10T18:50:00.481Z",
+        "__v": 0
+      }
+    }
+  ]
+}

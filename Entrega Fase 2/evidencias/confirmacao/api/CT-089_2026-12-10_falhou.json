@@ -1,0 +1,207 @@
+{
+  "id": "CT-089",
+  "requisitos": "RN17, RF15",
+  "titulo": "Receita, atendimentos e ticket médio consideram só consultas realizadas",
+  "tecnica": "Partição de equivalência (período com realizadas, canceladas e faltas)",
+  "precondicoes": "Dados iniciais; logado como admin; período de 4 semanas terminando no último domingo.",
+  "passos": [
+    "GET /api/relatorios/financeiro?inicio=…&fim=…",
+    "Somar à mão o valor das consultas realizadas do período e contar os atendimentos"
+  ],
+  "esperado": "Receita = soma das realizadas; atendimentos = quantidade de realizadas; ticket médio = receita ÷ atendimentos.",
+  "executadoEm": "2026-12-10 21:48:35",
+  "duracaoMs": 57,
+  "situacao": "Falhou",
+  "obtido": "Relatório: receita R$ 16.250,00, 64 atendimentos, ticket R$ 253,91. Cálculo manual: receita R$ 12.650,00, 50 atendimentos, ticket R$ 253,00. No período há 14 canceladas, que somam R$ 3.600,00.",
+  "falha": "receita\n\n16250 !== 12650\n",
+  "observacoes": [],
+  "anexos": [],
+  "chamadas": [
+    {
+      "hora": "21:48:35",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/relatorios/financeiro?inicio=2026-11-09&fim=2026-12-06",
+      "status": 200,
+      "ms": 19,
+      "resposta": {
+        "periodo": {
+          "inicio": "2026-11-09",
+          "fim": "2026-12-06"
+        },
+        "receita": 16250,
+        "atendimentos": 64,
+        "ticketMedio": 253.90625,
+        "porMedico": [
+          {
+            "medico": "Dr. Ricardo Alves",
+            "atendimentos": 16,
+            "receita": 5600
+          },
+          {
+            "medico": "Dra. Helena Costa",
+            "atendimentos": 27,
+            "receita": 5400
+          },
+          {
+            "medico": "Dra. Marina Duarte",
+            "atendimentos": 21,
+            "receita": 5250
+          }
+        ],
+        "porConvenio": [
+          {
+            "convenio": "Particular",
+            "atendimentos": 25,
+            "receita": 6650
+          },
+          {
+            "convenio": "Plano Saúde Vida",
+            "atendimentos": 21,
+            "receita": 5200
+          },
+          {
+            "convenio": "Bem Estar Saúde",
+            "atendimentos": 18,
+            "receita": 4400
+          }
+        ]
+      }
+    },
+    {
+      "hora": "21:48:35",
+      "conta": "admin",
+      "metodo": "GET",
+      "caminho": "/consultas",
+      "status": 200,
+      "ms": 34,
+      "resposta": [
+        {
+          "_id": "6b1b483488e79c8d35187243",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187227",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-12T12:30:00.000Z",
+          "fim": "2026-10-12T13:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.646Z",
+          "updatedAt": "2026-12-11T00:47:48.646Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d35187244",
+          "paciente": {
+            "_id": "6b1b483488e79c8d3518723f",
+            "nome": "Helena Vitória Ramos",
+            "cpf": "123.465.636-17",
+            "dataNascimento": "2021-08-01T15:00:00.000Z",
+            "telefone": "(83) 99901-1009",
+            "convenio": "Bem Estar Saúde",
+            "alergias": ""
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d35187221",
+            "nome": "Dra. Marina Duarte",
+            "crm": "CRM/PB 30789",
+            "especialidade": "Pediatria"
+          },
+          "inicio": "2026-10-12T16:40:00.000Z",
+          "fim": "2026-10-12T17:00:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "FALTOU",
+          "motivo": "",
+          "valor": 250,
+          "convenio": "Bem Estar Saúde",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.646Z",
+          "updatedAt": "2026-12-11T00:47:48.646Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d35187247",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187233",
+            "nome": "Luíza Martins Costa",
+            "cpf": "123.460.051-00",
+            "dataNascimento": "1962-01-30T15:00:00.000Z",
+            "telefone": "(83) 99901-1004",
+            "convenio": "Particular",
+            "alergias": "Penicilina"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721f",
+            "nome": "Dr. Ricardo Alves",
+            "crm": "CRM/PB 20456",
+            "especialidade": "Cardiologia"
+          },
+          "inicio": "2026-10-13T11:40:00.000Z",
+          "fim": "2026-10-13T12:20:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "FALTOU",
+          "motivo": "",
+          "valor": 350,
+          "convenio": "Particular",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.646Z",
+          "updatedAt": "2026-12-11T00:47:48.646Z"
+        },
+        {
+          "_id": "6b1b483488e79c8d35187245",
+          "paciente": {
+            "_id": "6b1b483488e79c8d35187227",
+            "nome": "Ana Beatriz Souza",
+            "cpf": "123.456.700-88",
+            "dataNascimento": "1990-03-14T15:00:00.000Z",
+            "telefone": "(83) 99901-1001",
+            "convenio": "Plano Saúde Vida",
+            "alergias": "Dipirona"
+          },
+          "medico": {
+            "_id": "6b1b483488e79c8d3518721d",
+            "nome": "Dra. Helena Costa",
+            "crm": "CRM/PB 10234",
+            "especialidade": "Clínica Geral"
+          },
+          "inicio": "2026-10-13T14:00:00.000Z",
+          "fim": "2026-10-13T14:30:00.000Z",
+          "tipo": "PRIMEIRA",
+          "status": "REALIZADA",
+          "motivo": "",
+          "valor": 200,
+          "convenio": "Plano Saúde Vida",
+          "criadaPor": "6b1b483488e79c8d35187223",
+          "motivoCancelamento": "",
+          "lembreteEnviado": true,
+          "__v": 0,
+          "createdAt": "2026-12-11T00:47:48.646Z",
+          "updatedAt": "2026-12-11T00:47:48.646Z"
+        },
+        "... mais 211 itens (total 215)"
+      ]
+    }
+  ]
+}
